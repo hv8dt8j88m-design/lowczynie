@@ -809,6 +809,11 @@ let VOICE=null;function pickVoice(){try{const vs=speechSynthesis.getVoices().fil
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 /* nagrane pochwały (Higgsfield, ElevenLabs v4, głos Sloane) – tylko gdy gracz to Hania */
 const VO={fast:['p01_super','p02_brawo','p03_tak_trzymaj','p04_gwiazda','p05_ekstra','p06_wow','p07_mistrzyni','p08_swietnie'],slow:['w01_dobrze','w02_jest'],bad:['b01_prawie','b02_nic_nie_szkodzi']};
+const VOTXT={p01_super:['SUPER!','Super Hania!'],p02_brawo:['BRAWO!','Brawo Hania!'],p03_tak_trzymaj:['TAK TRZYMAJ!','Tak trzymaj Hania!'],p04_gwiazda:['GWIAZDA!','Hania jesteś gwiazdą!'],p05_ekstra:['EKSTRA!','Ekstra Hania!'],p06_wow:['WOW!','Wow Hania!'],p07_mistrzyni:['MISTRZYNI!','Hania mistrzyni!'],p08_swietnie:['ŚWIETNIE!','Świetnie Hania!'],
+ w01_dobrze:['DOBRZE!','Dobrze Hania! Następnym razem szybciej.'],w02_jest:['JEST DOBRZE!','Jest dobrze Hania! Spróbuj troszkę szybciej.'],
+ b01_prawie:['','Prawie Hania! Spróbujemy jeszcze raz.'],b02_nic_nie_szkodzi:['','Nic nie szkodzi Hania! Następnym razem się uda.'],
+ n1_udany_koncert:['','Udany koncert Hania!'],n2_publicznosc:['','Publiczność szaleje Hania!'],n3_zloty_koncert:['','Złoty koncert Hania! Mistrzostwo!'],n4_nowe_karty:['','Nowe karty Hania!'],n5_puchar:['','Pokonałaś Bałaganika Hania! Puchar jest twój!'],n6_rekord:['','Nowy rekord Hania!'],n7_wszystkie_pary:['','Wszystkie pary Hania! Brawo!']};
+function voPick(kind){const opts=VO[kind].filter(x=>x!==voLast);const n=pick(opts.length?opts:VO[kind]);voLast=n;return n}
 const VOBUF={};let voLast='',voSrc=null;
 const isHania=()=>/^hania$/i.test(NM());
 function voLoad(n){if(VOBUF[n]||!AC)return Promise.resolve(VOBUF[n]);return fetch('glosy/'+n+'.wav').then(r=>r.arrayBuffer()).then(ab=>new Promise((ok,no)=>AC.decodeAudioData(ab,ok,no))).then(b=>VOBUF[n]=b).catch(()=>null)}
@@ -859,7 +864,7 @@ function confetti(){const it=['✦','✧','★','✦'];
 function burst(txt,sub){const w=el('div','praise');w.append(el('div','rays'),el('div','pt',txt));if(sub)w.append(el('div','ps',sub));
   for(let i=0;i<12;i++){const sp=el('i','sp');const ang=i/12*Math.PI*2;sp.style.setProperty('--x',Math.cos(ang)*(120+rnd(80))+'px');sp.style.setProperty('--y',Math.sin(ang)*(90+rnd(60))+'px');sp.style.animationDelay=(Math.random()*.15)+'s';w.append(sp)}
   document.body.append(w);setTimeout(()=>w.remove(),1250)}
-function praiseWord(fast){const n=NM();const A=fast?['SUPER','BRAWO','WOW','EKSTRA','MISTRZYNI','GWIAZDA']:['DOBRZE','JEST','BRAWO'];const t=pick(A);return {t:t+'!',s:n?(fast?pick(['Super, '+n+'!','Brawo, '+n+'!','Tak trzymaj, '+n+'!',n+', jesteś gwiazdą!']):'Dobrze, '+n+'! Następnym razem szybciej.'):''}}
+function praiseWord(fast){const n=NM();const A=fast?['SUPER','BRAWO','WOW','EKSTRA','MISTRZYNI','GWIAZDA']:['DOBRZE','JEST','BRAWO'];const t=pick(A);return {t:t+'!',s:n?(fast?pick(['Super '+n+'!','Brawo '+n+'!','Tak trzymaj '+n+'!',n+' jesteś gwiazdą!']):'Dobrze '+n+'! Następnym razem szybciej.'):''}}
 
 let CUPID=0;
 function cupSVG(){const id='cg'+(CUPID++);return '<svg class="cup" viewBox="0 0 160 190" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#f5c451"/><stop offset=".7" stop-color="#b8780f"/><stop offset="1" stop-color="#ffe39a"/></linearGradient><clipPath id="'+id+'c"><path d="M38 14 H122 V64 C122 100 104 120 80 124 C56 120 38 100 38 64 Z"/></clipPath></defs>'+
@@ -872,7 +877,7 @@ const IDOL=(a,b)=>['luna','kiki','sora'][(a*7+b)%3];
 function celebrate(o){const ov=el('div','cel');ov.setAttribute('role','dialog');
   ov.append(el('div','spot s1'),el('div','spot s2'));
   if(o.level>=2||o.trophy){const st=el('div','sticks');const C=['#ff2d87','#ffe39a','#9ef0ff','#c7b3ff'];for(let i=0;i<34;i++){const x=el('i');x.style.left=(i/34*100+rnd(3))+'%';x.style.color=pick(C);x.style.background='currentColor';x.style.animationDelay=(-Math.random()*1.1)+'s';x.style.height=(50+rnd(40))+'px';st.append(x)}ov.append(st)}
-  const sk=el('div','stack');const media=el('div','media');
+  const sk=el('div','stack');const media=el('div','media');if(o.vo&&isHania()&&VOTXT[o.vo]){o.title=VOTXT[o.vo][1];if(!o.info)o.sub=null}if(o.info)o.sub=o.info;
   if(o.trophy){const t=el('div','trophy-fly');t.innerHTML=cupSVG();media.append(t);
     setTimeout(()=>{if(!ov.isConnected)return;media.innerHTML='<video src="'+o.video+'" autoplay muted loop playsinline></video>'},2600)}
   else if(o.video)media.innerHTML='<video src="'+o.video+'" autoplay muted loop playsinline></video>';
@@ -892,8 +897,10 @@ function ask(host,a,b,form,onDone,opt){opt=opt||{};
   function finish(){done=true;const want=form==='m'?b:a*b;const ok=+v===want;const ms=Date.now()-t0;
     ans.classList.add(ok?'good':'bad');t.classList.add(ok?'pop':'shake');
     fb.className='fb '+(ok?'good':'bad');
-    const fastOk=ms<(opt.limit||6000);const pw=praiseWord(fastOk);fb.textContent=ok?(pw.s||(fastOk?'Super!':'Dobrze! Następnym razem szybciej.')):'Prawie'+(NM()?', '+NM():'')+'! '+a+' · '+b+' = '+(a*b);
-    ok?sGood():sBad();if(ok){burst(pw.t,pw.s);voice(fastOk?'fast':'slow',pw.s||pw.t)}else voice('bad');document.removeEventListener('keydown',kb);onDone(ok,ms)}
+    const fastOk=ms<(opt.limit||6000);const pw=praiseWord(fastOk);let vn=null;
+    if(isHania()){vn=voPick(ok?(fastOk?'fast':'slow'):'bad');const tx=VOTXT[vn];if(ok){pw.t=tx[0];pw.s=tx[1]}}
+    fb.textContent=ok?(pw.s||(fastOk?'Super!':'Dobrze! Następnym razem szybciej.')):(vn?VOTXT[vn][1]:'Prawie'+(NM()?' '+NM():'')+'!')+' '+a+' · '+b+' = '+(a*b);
+    ok?sGood():sBad();if(ok)burst(pw.t,pw.s);if(vn)voPlay(vn);else if(ok)say(pw.s||pw.t);document.removeEventListener('keydown',kb);onDone(ok,ms)}
   ['1','2','3','4','5','6','7','8','9','⌫','0','OK'].forEach(k=>{const x=el('button','key'+(k==='OK'?' ok':''),k);x.type='button';x.addEventListener('click',()=>press(k));pad.append(x)});
   function kb(e){if(!q.isConnected){document.removeEventListener('keydown',kb);return}
     if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('⌫');else if(e.key==='Enter'){e.preventDefault();press('OK')}}
@@ -998,7 +1005,7 @@ wyspa(n){n=+n;topbar(true);app.innerHTML='';const my=++token;
       if(i>=list.length){const stars=ok===10&&slow===0?3:ok>=9?2:ok>=7?1:0;const old=S.stars[n]||0;if(stars>old){S.stars[n]=stars;save()}
         const fresh=FACTS.filter(f=>hasCard(...f)&&!before.has(K(...f)));
         c.innerHTML='';const r=el('div','result');
-        const nmx=NM()?', '+NM():'';r.append(H('div','band',HEROES.join('')),el('h2',null,stars?['','Udany koncert'+nmx+'!','Publiczność szaleje'+nmx+'!','Złoty koncert'+nmx+'!'][stars]:'Jeszcze jedna próba'+nmx+' – dasz radę!'),el('div','bigstars','★'.repeat(stars)+'☆'.repeat(3-stars)),el('p',null,ok+' / 10 dobrze'+(slow?' · '+slow+' za wolno':'')));
+        const nmx=NM()?' '+NM():'';r.append(H('div','band',HEROES.join('')),el('h2',null,stars?['','Udany koncert'+nmx+'!','Publiczność szaleje'+nmx+'!','Złoty koncert'+nmx+'!'][stars]:'Jeszcze jedna próba'+nmx+' – dasz radę!'),el('div','bigstars','★'.repeat(stars)+'☆'.repeat(3-stars)),el('p',null,ok+' / 10 dobrze'+(slow?' · '+slow+' za wolno':'')));
         if(stars>old&&old===0){const idx=ORDER.indexOf(n);if(idx<ORDER.length-1)r.append(el('p','fb good','Nowa scena odblokowana: ×'+ORDER[idx+1]+' ('+CITIES[ORDER[idx+1]]+')!'))}
         if(fresh.length){r.append(el('p',null,'Nowe karty fotki:'));const ns=el('div','newst');fresh.forEach(f=>ns.append(el('span',null,f[0]+' · '+f[1]+' = '+(f[0]*f[1]))));r.append(ns)}
         const rr=el('div','row');const a1=B('Jeszcze raz');a1.onclick=()=>go('wyspa',n);const a2=B('Trasa','sec');a2.onclick=()=>go('mapa');rr.append(a1,a2);r.append(rr);c.append(r);
@@ -1035,7 +1042,7 @@ potwor(){topbar(true);app.innerHTML='';const my=++token;const c=el('div','card b
   const drawHp=()=>{hpEl.innerHTML='<i class="on"></i>'.repeat(hp)+'<i></i>'.repeat(MAX-hp)};drawHp();
   const next=()=>{if(my!==token)return;
     if(hp<=0||asked>=16){const win=hp<=0;area.innerHTML='';const r=el('div','result');
-      if(win){c.classList.add('won');const dd=new Date();S.trophies.push({d:dd.getDate()+'.'+(dd.getMonth()+1)+'.'+dd.getFullYear()});S.trophy=S.trophies.length;save();mon.innerHTML='<div class="poof">✦</div>';r.append(el('h2',null,'Bałaganik zamienił się w gwiazdki!'),el('p',null,'Puchar nr '+S.trophies.length+' trafił do gabloty.'));const gb=B('Zobacz gablotę','sec');gb.onclick=()=>go('puchary');r.append(gb);celebrate({vo:'n5_puchar',trophy:true,video:'postacie/wygrana.mp4',title:'Pokonałaś Bałaganika'+(NM()?', '+NM():'')+'!',sub:'Puchar nr '+S.trophies.length+' jest Twój!'})}
+      if(win){c.classList.add('won');const dd=new Date();S.trophies.push({d:dd.getDate()+'.'+(dd.getMonth()+1)+'.'+dd.getFullYear()});S.trophy=S.trophies.length;save();mon.innerHTML='<div class="poof">✦</div>';r.append(el('h2',null,'Bałaganik zamienił się w gwiazdki!'),el('p',null,'Puchar nr '+S.trophies.length+' trafił do gabloty.'));const gb=B('Zobacz gablotę','sec');gb.onclick=()=>go('puchary');r.append(gb);celebrate({vo:'n5_puchar',trophy:true,video:'postacie/wygrana.mp4',title:'Pokonałaś Bałaganika'+(NM()?' '+NM():'')+'! Puchar jest twój!',info:'Puchar nr '+S.trophies.length+' w gablocie'})}
       else r.append(el('h2',null,'Bałaganik uciekł za kulisy!'),el('p',null,'Spróbuj jeszcze raz – następnym razem go złapiesz.'));
       const rr=el('div','row');const a1=B('Jeszcze raz');a1.onclick=()=>go('potwor');const a2=B('Trasa','sec');a2.onclick=()=>go('mapa');rr.append(a1,a2);r.append(rr);area.append(r);topbar(true);return}
     const [a,b]=hard[asked%hard.length];asked++;const form=Math.random()<.25?'m':'n';const lim=limit(a,b);
@@ -1065,7 +1072,7 @@ memory(){topbar(true);app.innerHTML='';const c=el('div','card');app.append(c);
     if(open.length===2){moves++;info.textContent='Ruchy: '+moves;const [x,y]=open;lock=true;
       if(x.p===y.p&&x.t!==y.t){setTimeout(()=>{x.el.classList.add('done');y.el.classList.add('done');sGood();found++;open=[];lock=false;
         if(found===pairs){const key=String(pairs);const rec=!S.memRec[key]||moves<S.memRec[key];if(rec){S.memRec[key]=moves;save()}info.textContent='Wszystkie pary w '+moves+' ruchach!'+(rec?' Nowy rekord!':'');
-          celebrate({vo:rec?'n6_rekord':'n7_wszystkie_pary',level:rec?2:1,title:(rec?'Nowy rekord':'Wszystkie pary')+(NM()?', '+NM():'')+'!',sub:pairs+' par w '+moves+' ruchach.'});again.hidden=false}},250)}
+          celebrate({vo:rec?'n6_rekord':'n7_wszystkie_pary',level:rec?2:1,title:(rec?'Nowy rekord':'Wszystkie pary')+(NM()?' '+NM():'')+'!',info:pairs+' par w '+moves+' ruchach'});again.hidden=false}},250)}
       else{setTimeout(()=>{[x,y].forEach(z=>{z.el.classList.remove('open');z.el.textContent='✦'});open=[];lock=false},1000)}}};g.append(b)});
   c.append(g,info);if(S.memRec[String(pairs)])c.append(el('p','small','Rekord dla '+pairs+' par: '+S.memRec[String(pairs)]+' ruchów'));const r=el('div','row');r.append(again);c.append(r)},
 
