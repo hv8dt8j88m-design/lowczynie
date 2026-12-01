@@ -680,6 +680,9 @@ body{overflow:hidden}
 .qbig{text-align:center;font-family:var(--d);font-size:clamp(1.5rem,5vw,2.2rem);color:#fbf3e4;letter-spacing:.03em;margin:6px 0}
 
 .side .extras{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important}.side .ex{height:clamp(78px,11vh,124px)!important;padding:8px!important}.side .ex b{font-size:clamp(.78rem,1.75vh,1.1rem)!important}.side .ex .art{width:52%!important;max-width:70px!important}
+.mem{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))!important;container-type:inline-size;margin:0 auto}
+.mem .mc{min-width:0!important;min-height:0!important;width:100%!important;max-width:100%!important;aspect-ratio:3/4!important;height:auto!important;overflow:hidden!important;white-space:nowrap!important;transform:none!important;font-size:clamp(.8rem,calc(100cqw / var(--cols,4) * .26),2.1rem)!important;padding:0!important;box-sizing:border-box}
+.memset{gap:4px}.memset .seg button{padding:6px 10px;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -1188,7 +1191,10 @@ memory(){topbar(true);app.innerHTML='';const c=el('div','card');app.append(c);
         if(found===pairs){const key=String(pairs);const rec=!S.memRec[key]||moves<S.memRec[key];if(rec){S.memRec[key]=moves;save()}info.textContent='Wszystkie pary w '+moves+' ruchach!'+(rec?' Nowy rekord!':'');
           celebrate({vo:rec?'n6_rekord':'n7_wszystkie_pary',level:rec?2:1,title:(rec?'Nowy rekord':'Wszystkie pary')+(NM()?' '+NM():'')+'!',info:pairs+' par w '+moves+' ruchach'});again.hidden=false}},250)}
       else{setTimeout(()=>{[x,y].forEach(z=>{z.el.classList.remove('open');z.el.textContent='✦'});open=[];lock=false},1000)}}};g.append(b)});
-  c.append(g,info);if(S.memRec[String(pairs)])c.append(el('p','small','Rekord dla '+pairs+' par: '+S.memRec[String(pairs)]+' ruchów'));const r=el('div','row');r.append(again);c.append(r)},
+  c.append(g,info);
+  const fit=()=>{if(!g.isConnected){removeEventListener('resize',fit);return}const top=g.getBoundingClientRect().top+window.scrollY-window.scrollY;const avail=Math.max(200,innerHeight-g.getBoundingClientRect().top-90);g.style.maxWidth=Math.min(c.clientWidth-8,avail/rows*cols*.75)+'px'};
+  requestAnimationFrame(fit);setTimeout(fit,300);addEventListener('resize',fit);
+  if(S.memRec[String(pairs)])c.append(el('p','small','Rekord dla '+pairs+' par: '+S.memRec[String(pairs)]+' ruchów'));const r=el('div','row');r.append(again);c.append(r)},
 
 balony(){topbar(true);app.innerHTML='';const my=++token;const c=el('div','card');app.append(c);
   c.append(el('h2',null,'Świecące serca'),el('p','small','Stukaj tylko serca, których wynik to liczba na górze. Złe serce = minus punkt.'));
