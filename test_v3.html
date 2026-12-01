@@ -804,6 +804,10 @@ if(!S.hist)S.hist={};if(!Array.isArray(S.trophies))S.trophies=[];if(!S.memRec)S.
 if(S.trophy>S.trophies.length){while(S.trophies.length<S.trophy)S.trophies.push({d:null})}
 function freshState(){return {box:{},stars:{},trophy:0,mem:0,bal:0,sound:S.sound,fx:S.fx,musVol:S.musVol,fxVol:S.fxVol,intro:S.intro,name:S.name,hist:{},trophies:[],memRec:{},memPairs:S.memPairs,memTabs:S.memTabs}}
 const NM=()=>(S.name||'').trim();
+if(S.voice==null)S.voice=true;
+let VOICE=null;function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^pl/i.test(v.lang));VOICE=vs.find(v=>/zosia/i.test(v.name))||vs.find(v=>/google/i.test(v.name))||vs.find(v=>/paulina|ewa|female/i.test(v.name))||vs[0]||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t){if(S.voice===false||S.fx===false||!t||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/!+/g,'!'));u.lang='pl-PL';if(!VOICE)pickVoice();if(VOICE)u.voice=VOICE;u.rate=1.05;u.pitch=1.2;u.volume=Math.min(1,(S.fxVol==null?.9:S.fxVol)+.1);speechSynthesis.speak(u)}catch(e){}}
 function save(){try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}}
 const box=(a,b)=>S.box[K(a,b)]||0;
 const hasCard=(a,b)=>box(a,b)>=4;
@@ -867,7 +871,7 @@ function celebrate(o){const ov=el('div','cel');ov.setAttribute('role','dialog');
   if(o.stars!=null){const cs=el('div','cstars');for(let i=0;i<3;i++){const x=el('span',i<o.stars?'on':'','★');x.style.animationDelay=(.5+i*.35)+'s';cs.append(x);if(i<o.stars)setTimeout(()=>tone(880+i*220,.18,'triangle'),500+i*350)}sk.append(cs)}
   if(o.cards&&o.cards.length){sk.append(el('p','sub','Nowe karty fotki!'));const nc=el('div','newcards');o.cards.slice(0,6).forEach((f,i)=>{const c=el('div','ncard');c.style.animationDelay=(1.4+i*.25)+'s';const fc=el('div','face');fc.style.backgroundImage='url(postacie/'+IDOL(f[0],f[1])+'.jpg)';fc.append(el('b',null,f[0]+'·'+f[1]+'='+(f[0]*f[1])));c.append(fc);nc.append(c)});sk.append(nc)}
   const bt=B('Dalej','big');bt.onclick=()=>{ov.classList.add('out');setTimeout(()=>ov.remove(),400);o.onClose&&o.onClose()};sk.append(bt);
-  ov.append(sk);document.body.append(ov);if(o.level>=2||o.trophy){confetti();sWin()}else sGood()}
+  ov.append(sk);document.body.append(ov);if(o.level>=2||o.trophy){confetti();sWin()}else sGood();setTimeout(()=>say(o.title),600)}
 /* ---------- pytanie z klawiaturą ---------- */
 function ask(host,a,b,form,onDone,opt){opt=opt||{};
   const q=el('div','q');const t=el('div','task');const ans=el('span','ans',' ');
@@ -879,7 +883,7 @@ function ask(host,a,b,form,onDone,opt){opt=opt||{};
     ans.classList.add(ok?'good':'bad');t.classList.add(ok?'pop':'shake');
     fb.className='fb '+(ok?'good':'bad');
     const fastOk=ms<(opt.limit||6000);const pw=praiseWord(fastOk);fb.textContent=ok?(pw.s||(fastOk?'Super!':'Dobrze! Następnym razem szybciej.')):'Prawie'+(NM()?', '+NM():'')+'! '+a+' · '+b+' = '+(a*b);
-    ok?sGood():sBad();if(ok)burst(pw.t,pw.s);document.removeEventListener('keydown',kb);onDone(ok,ms)}
+    ok?sGood():sBad();if(ok){burst(pw.t,pw.s);say(pw.s||pw.t)}document.removeEventListener('keydown',kb);onDone(ok,ms)}
   ['1','2','3','4','5','6','7','8','9','⌫','0','OK'].forEach(k=>{const x=el('button','key'+(k==='OK'?' ok':''),k);x.type='button';x.addEventListener('click',()=>press(k));pad.append(x)});
   function kb(e){if(!q.isConnected){document.removeEventListener('keydown',kb);return}
     if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('⌫');else if(e.key==='Enter'){e.preventDefault();press('OK')}}
@@ -913,6 +917,7 @@ function openSettings(){MUS.init();
   row('Imię gracza',ni);
   row('Muzyka',sw(()=>S.sound!==false,v=>S.sound=v),sl(()=>S.musVol==null?.6:S.musVol,v=>S.musVol=v));
   row('Efekty dźwiękowe',sw(()=>S.fx!==false,v=>S.fx=v),sl(()=>S.fxVol==null?.9:S.fxVol,v=>S.fxVol=v,()=>sGood()));
+  row('Głos pochwał',sw(()=>S.voice!==false,v=>S.voice=v));
   row('Intro na starcie',sw(()=>S.intro!==false,v=>S.intro=v));
   p.append(el('p','small','Ustawienia zapisują się same. Głośność całości ustawiasz przyciskami w iPadzie.'));
   const r=el('div','row');const c=B('Zamknij');c.onclick=()=>o.remove();r.append(c);p.append(r);
