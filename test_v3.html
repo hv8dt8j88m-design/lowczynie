@@ -807,6 +807,16 @@ const NM=()=>(S.name||'').trim();
 if(S.voice==null)S.voice=true;
 let VOICE=null;function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^pl/i.test(v.lang));VOICE=vs.find(v=>/zosia/i.test(v.name))||vs.find(v=>/google/i.test(v.name))||vs.find(v=>/paulina|ewa|female/i.test(v.name))||vs[0]||null}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+/* nagrane pochwały (Higgsfield, ElevenLabs v4, głos Sloane) – tylko gdy gracz to Hania */
+const VO={fast:['p01_super','p02_brawo','p03_tak_trzymaj','p04_gwiazda','p05_ekstra','p06_wow','p07_mistrzyni','p08_swietnie'],slow:['w01_dobrze','w02_jest'],bad:['b01_prawie','b02_nic_nie_szkodzi']};
+const VOBUF={};let voLast='',voSrc=null;
+const isHania=()=>/^hania$/i.test(NM());
+function voLoad(n){if(VOBUF[n]||!AC)return Promise.resolve(VOBUF[n]);return fetch('glosy/'+n+'.wav').then(r=>r.arrayBuffer()).then(ab=>new Promise((ok,no)=>AC.decodeAudioData(ab,ok,no))).then(b=>VOBUF[n]=b).catch(()=>null)}
+function voPreload(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();[...VO.fast,...VO.slow,...VO.bad,'n1_udany_koncert','n2_publicznosc','n3_zloty_koncert','n4_nowe_karty','n5_puchar','n6_rekord','n7_wszystkie_pary'].forEach(voLoad)}catch(e){}}
+function voPlay(n){if(S.voice===false||S.fx===false)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  voLoad(n).then(b=>{if(!b)return;try{if(voSrc)voSrc.stop()}catch(e){}const src=AC.createBufferSource(),g=AC.createGain();g.gain.value=Math.min(1.2,(S.fxVol==null?.9:S.fxVol)+.25);src.buffer=b;src.connect(g);g.connect(AC.destination);src.start();voSrc=src})}catch(e){}}
+function voice(kind,text){if(isHania()&&VO[kind]){const opts=VO[kind].filter(x=>x!==voLast);const n=pick(opts.length?opts:VO[kind]);voLast=n;voPlay(n)}else if(kind!=='bad')say(text)}
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>voPreload(),{once:true,capture:true}));
 function say(t){if(S.voice===false||S.fx===false||!t||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/!+/g,'!'));u.lang='pl-PL';if(!VOICE)pickVoice();if(VOICE)u.voice=VOICE;u.rate=1.05;u.pitch=1.2;u.volume=Math.min(1,(S.fxVol==null?.9:S.fxVol)+.1);speechSynthesis.speak(u)}catch(e){}}
 function save(){try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}}
 const box=(a,b)=>S.box[K(a,b)]||0;
@@ -871,7 +881,7 @@ function celebrate(o){const ov=el('div','cel');ov.setAttribute('role','dialog');
   if(o.stars!=null){const cs=el('div','cstars');for(let i=0;i<3;i++){const x=el('span',i<o.stars?'on':'','★');x.style.animationDelay=(.5+i*.35)+'s';cs.append(x);if(i<o.stars)setTimeout(()=>tone(880+i*220,.18,'triangle'),500+i*350)}sk.append(cs)}
   if(o.cards&&o.cards.length){sk.append(el('p','sub','Nowe karty fotki!'));const nc=el('div','newcards');o.cards.slice(0,6).forEach((f,i)=>{const c=el('div','ncard');c.style.animationDelay=(1.4+i*.25)+'s';const fc=el('div','face');fc.style.backgroundImage='url(postacie/'+IDOL(f[0],f[1])+'.jpg)';fc.append(el('b',null,f[0]+'·'+f[1]+'='+(f[0]*f[1])));c.append(fc);nc.append(c)});sk.append(nc)}
   const bt=B('Dalej','big');bt.onclick=()=>{ov.classList.add('out');setTimeout(()=>ov.remove(),400);o.onClose&&o.onClose()};sk.append(bt);
-  ov.append(sk);document.body.append(ov);if(o.level>=2||o.trophy){confetti();sWin()}else sGood();setTimeout(()=>say(o.title),600)}
+  ov.append(sk);document.body.append(ov);if(o.level>=2||o.trophy){confetti();sWin()}else sGood();setTimeout(()=>{if(o.vo&&isHania())voPlay(o.vo);else say(o.title)},600)}
 /* ---------- pytanie z klawiaturą ---------- */
 function ask(host,a,b,form,onDone,opt){opt=opt||{};
   const q=el('div','q');const t=el('div','task');const ans=el('span','ans',' ');
@@ -883,7 +893,7 @@ function ask(host,a,b,form,onDone,opt){opt=opt||{};
     ans.classList.add(ok?'good':'bad');t.classList.add(ok?'pop':'shake');
     fb.className='fb '+(ok?'good':'bad');
     const fastOk=ms<(opt.limit||6000);const pw=praiseWord(fastOk);fb.textContent=ok?(pw.s||(fastOk?'Super!':'Dobrze! Następnym razem szybciej.')):'Prawie'+(NM()?', '+NM():'')+'! '+a+' · '+b+' = '+(a*b);
-    ok?sGood():sBad();if(ok){burst(pw.t,pw.s);say(pw.s||pw.t)}document.removeEventListener('keydown',kb);onDone(ok,ms)}
+    ok?sGood():sBad();if(ok){burst(pw.t,pw.s);voice(fastOk?'fast':'slow',pw.s||pw.t)}else voice('bad');document.removeEventListener('keydown',kb);onDone(ok,ms)}
   ['1','2','3','4','5','6','7','8','9','⌫','0','OK'].forEach(k=>{const x=el('button','key'+(k==='OK'?' ok':''),k);x.type='button';x.addEventListener('click',()=>press(k));pad.append(x)});
   function kb(e){if(!q.isConnected){document.removeEventListener('keydown',kb);return}
     if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('⌫');else if(e.key==='Enter'){e.preventDefault();press('OK')}}
@@ -992,7 +1002,7 @@ wyspa(n){n=+n;topbar(true);app.innerHTML='';const my=++token;
         if(stars>old&&old===0){const idx=ORDER.indexOf(n);if(idx<ORDER.length-1)r.append(el('p','fb good','Nowa scena odblokowana: ×'+ORDER[idx+1]+' ('+CITIES[ORDER[idx+1]]+')!'))}
         if(fresh.length){r.append(el('p',null,'Nowe karty fotki:'));const ns=el('div','newst');fresh.forEach(f=>ns.append(el('span',null,f[0]+' · '+f[1]+' = '+(f[0]*f[1]))));r.append(ns)}
         const rr=el('div','row');const a1=B('Jeszcze raz');a1.onclick=()=>go('wyspa',n);const a2=B('Trasa','sec');a2.onclick=()=>go('mapa');rr.append(a1,a2);r.append(rr);c.append(r);
-        topbar(true);if(stars>=1||fresh.length){const T=['Nowe karty'+nmx+'!','Udany koncert'+nmx+'!','Publiczność szaleje'+nmx+'!','Złoty koncert'+nmx+'!'];const SUB=['Zbierasz kolekcję!','Jedna gwiazdka – nowe miasto czeka!','Dwie gwiazdki! Jeszcze szybciej i będzie złoto!','Bez błędu i szybko – mistrzostwo!'];celebrate({level:stars,stars,title:T[stars],sub:SUB[stars],video:stars===3?'postacie/zloty_koncert.mp4':null,cards:fresh})}return}
+        topbar(true);if(stars>=1||fresh.length){const T=['Nowe karty'+nmx+'!','Udany koncert'+nmx+'!','Publiczność szaleje'+nmx+'!','Złoty koncert'+nmx+'!'];const SUB=['Zbierasz kolekcję!','Jedna gwiazdka – nowe miasto czeka!','Dwie gwiazdki! Jeszcze szybciej i będzie złoto!','Bez błędu i szybko – mistrzostwo!'];celebrate({vo:['n4_nowe_karty','n1_udany_koncert','n2_publicznosc','n3_zloty_koncert'][stars],level:stars,stars,title:T[stars],sub:SUB[stars],video:stars===3?'postacie/zloty_koncert.mp4':null,cards:fresh})}return}
       const [a,b]=list[i];
       ask(area,a,b,'n',(good,ms)=>{grade(a,b,good,ms);if(good){ok++;if(ms>=6000)slow++}dots.children[i].classList.add(good?'g':'b');i++;setTimeout(next,good?650:1900)})};
     next()};
@@ -1025,7 +1035,7 @@ potwor(){topbar(true);app.innerHTML='';const my=++token;const c=el('div','card b
   const drawHp=()=>{hpEl.innerHTML='<i class="on"></i>'.repeat(hp)+'<i></i>'.repeat(MAX-hp)};drawHp();
   const next=()=>{if(my!==token)return;
     if(hp<=0||asked>=16){const win=hp<=0;area.innerHTML='';const r=el('div','result');
-      if(win){c.classList.add('won');const dd=new Date();S.trophies.push({d:dd.getDate()+'.'+(dd.getMonth()+1)+'.'+dd.getFullYear()});S.trophy=S.trophies.length;save();mon.innerHTML='<div class="poof">✦</div>';r.append(el('h2',null,'Bałaganik zamienił się w gwiazdki!'),el('p',null,'Puchar nr '+S.trophies.length+' trafił do gabloty.'));const gb=B('Zobacz gablotę','sec');gb.onclick=()=>go('puchary');r.append(gb);celebrate({trophy:true,video:'postacie/wygrana.mp4',title:'Pokonałaś Bałaganika'+(NM()?', '+NM():'')+'!',sub:'Puchar nr '+S.trophies.length+' jest Twój!'})}
+      if(win){c.classList.add('won');const dd=new Date();S.trophies.push({d:dd.getDate()+'.'+(dd.getMonth()+1)+'.'+dd.getFullYear()});S.trophy=S.trophies.length;save();mon.innerHTML='<div class="poof">✦</div>';r.append(el('h2',null,'Bałaganik zamienił się w gwiazdki!'),el('p',null,'Puchar nr '+S.trophies.length+' trafił do gabloty.'));const gb=B('Zobacz gablotę','sec');gb.onclick=()=>go('puchary');r.append(gb);celebrate({vo:'n5_puchar',trophy:true,video:'postacie/wygrana.mp4',title:'Pokonałaś Bałaganika'+(NM()?', '+NM():'')+'!',sub:'Puchar nr '+S.trophies.length+' jest Twój!'})}
       else r.append(el('h2',null,'Bałaganik uciekł za kulisy!'),el('p',null,'Spróbuj jeszcze raz – następnym razem go złapiesz.'));
       const rr=el('div','row');const a1=B('Jeszcze raz');a1.onclick=()=>go('potwor');const a2=B('Trasa','sec');a2.onclick=()=>go('mapa');rr.append(a1,a2);r.append(rr);area.append(r);topbar(true);return}
     const [a,b]=hard[asked%hard.length];asked++;const form=Math.random()<.25?'m':'n';const lim=limit(a,b);
@@ -1055,7 +1065,7 @@ memory(){topbar(true);app.innerHTML='';const c=el('div','card');app.append(c);
     if(open.length===2){moves++;info.textContent='Ruchy: '+moves;const [x,y]=open;lock=true;
       if(x.p===y.p&&x.t!==y.t){setTimeout(()=>{x.el.classList.add('done');y.el.classList.add('done');sGood();found++;open=[];lock=false;
         if(found===pairs){const key=String(pairs);const rec=!S.memRec[key]||moves<S.memRec[key];if(rec){S.memRec[key]=moves;save()}info.textContent='Wszystkie pary w '+moves+' ruchach!'+(rec?' Nowy rekord!':'');
-          celebrate({level:rec?2:1,title:(rec?'Nowy rekord':'Wszystkie pary')+(NM()?', '+NM():'')+'!',sub:pairs+' par w '+moves+' ruchach.'});again.hidden=false}},250)}
+          celebrate({vo:rec?'n6_rekord':'n7_wszystkie_pary',level:rec?2:1,title:(rec?'Nowy rekord':'Wszystkie pary')+(NM()?', '+NM():'')+'!',sub:pairs+' par w '+moves+' ruchach.'});again.hidden=false}},250)}
       else{setTimeout(()=>{[x,y].forEach(z=>{z.el.classList.remove('open');z.el.textContent='✦'});open=[];lock=false},1000)}}};g.append(b)});
   c.append(g,info);if(S.memRec[String(pairs)])c.append(el('p','small','Rekord dla '+pairs+' par: '+S.memRec[String(pairs)]+' ruchów'));const r=el('div','row');r.append(again);c.append(r)},
 
