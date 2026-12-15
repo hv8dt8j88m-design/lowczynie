@@ -1047,6 +1047,14 @@ body.v4 .bgfx{display:none}
 .v4 .sett-panel>.row{display:flex;justify-content:center;width:100%;margin:6px auto 0}
 .v4 .sett-panel>p.small{text-align:center}
 .find.q4{font-size:1.5rem;color:var(--g1);text-shadow:0 0 12px rgba(245,196,81,.5)}
+/* karty poziomów */
+.k4.p{box-shadow:0 0 0 2px #9ef0ff,0 0 18px rgba(158,240,255,.45)}
+.k4.p .tag{background:linear-gradient(90deg,#9ef0ff,#c7b3ff);color:#140b2e}
+/* rewers karty: wspólny obrazek dla zakrytych kart i tło podczas wczytywania */
+.k4{background:#0c0718 url(v4/ui/cardback.webp) center/cover no-repeat}
+.k4.lock{background:#0c0718 url(v4/ui/cardback.webp) center/cover no-repeat}
+.k4.lock::before{content:none}
+.k4.lock small{left:0;right:0;bottom:0;padding:22px 8px 9px;background:linear-gradient(transparent,rgba(8,4,18,.92) 45%);color:#f3dfae;font-size:.7rem}
 
 </style>
 </head>
@@ -1659,6 +1667,7 @@ const IDOLS=['luna','kiki','sora'];
 const idolOf=n=>ORDER.indexOf(n)%3;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const plDate=()=>{const d=new Date();return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear()};
+const CITY_T={};const tabsOf=n=>CITY_T[n]||[n];const cityX=n=>'×'+tabsOf(n).join('·');
 const CITY_GEN={1:'Seulu',2:'Busan',3:'Londynu',4:'Nowego Jorku',5:'Paryża',6:'Rzymu',7:'Sydney',8:'Rio',9:'Warszawy',10:'Tokio'};
 
 /* --- zakres tabliczki --- */
@@ -1724,18 +1733,18 @@ ROUTES.mapa=function(){topbar(false);topEl.classList.add('onmap');app.innerHTML=
   const lvb=H('div','lvl','<small>'+(NM()||'Gracz')+' · poziom</small><b>'+lv.name+'</b><div class="bar"><i style="width:'+Math.round(lv.frac*100)+'%"></i></div><small>'+(lv.next?'Jeszcze '+lv.need+' ★ do: '+lv.next:'Najwyższy poziom!')+'</small>');top.append(lvb);
   const stg=el('div','h4-stage');stg.innerHTML='<div class="glowfloor"></div><div class="trio"><img src="v4/idol/luna.webp" alt="Luna"><img src="v4/idol/kiki.webp" alt="Kiki"><img src="v4/idol/sora.webp" alt="Sora"></div>';
   const cta=el('button','cta4');cta.type='button';
-  cta.innerHTML='<span class="pl" aria-hidden="true"><svg viewBox="0 0 20 20" width="26" height="26"><path d="M5 2.5v15l13-7.5z" fill="#ffe39a"/></svg></span><span><small>'+(starCount()?'Graj dalej':'Pierwszy koncert')+' · razy '+nn+' · tabliczka do '+S.range+'</small><b>'+CITIES[nn]+'</b></span>';
+  cta.innerHTML='<span class="pl" aria-hidden="true"><svg viewBox="0 0 20 20" width="26" height="26"><path d="M5 2.5v15l13-7.5z" fill="#ffe39a"/></svg></span><span><small>'+(starCount()?'Graj dalej':'Pierwszy koncert')+' · razy '+tabsOf(nn).join(', ')+' · tabliczka do '+S.range+'</small><b>'+CITIES[nn]+'</b></span>';
   cta.onclick=()=>go('wyspa',nn);
   const tour=el('div','tour');ORDER.forEach((n,i)=>{const open=unlocked(i),st=S.stars[n]||0;const t=el('button','tile'+(open?'':' lock')+(n===nn?' now':''));t.type='button';t.style.backgroundImage='url(v4/bg/'+n+'.webp)';
-    t.innerHTML='<span class="x">×'+n+'</span>'+(S.cups4[n]?'<img class="cupi" src="v4/cup/'+n+'.webp" alt="">':'')+'<span>'+CITIES[n]+'<em>'+(open?'★'.repeat(st)+'☆'.repeat(3-st):'')+'</em></span>';
-    t.setAttribute('aria-label',CITIES[n]+', razy '+n+(open?', gwiazdki '+st:', zamknięte'));
+    t.innerHTML='<span class="x">'+cityX(n)+'</span>'+(S.cups4[n]?'<img class="cupi" src="v4/cup/'+n+'.webp" alt="">':'')+'<span>'+CITIES[n]+'<em>'+(open?'★'.repeat(st)+'☆'.repeat(3-st):'')+'</em></span>';
+    t.setAttribute('aria-label',CITIES[n]+', razy '+tabsOf(n).join(', ')+(open?', gwiazdki '+st:', zamknięte'));
     t.onclick=()=>{if(open)go('wyspa',n);else{t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');sBad();toastMsg('Zdobądź gwiazdkę w poprzednim mieście!')}};tour.append(t)});
   const mn=el('div','menu4');
   const m=(t,s,id,ic,cls,dot)=>{const b=el('button','m4'+(cls?' '+cls:''));b.type='button';b.innerHTML=(dot?'<span class="dot">'+dot+'</span>':'')+'<span class="ic">'+ic+'</span>'+t+(s?'<small>'+s+'</small>':'');b.onclick=()=>typeof id==='function'?id():go(id);mn.append(b)};
   const ml=misLeft();
   m('Misje dnia',ml?ml+' do zrobienia':'Gotowe ✓','misje','📜',ml?'hot':'',ml||'');
   m('Album kart',count4()+' / '+CARDS4.length,'album','<img class="ic" src="v4/card/c1a.webp" style="border-radius:4px;object-fit:cover;width:30px;height:44px">');
-  m('Gablota',Object.keys(S.cups4).length+' / 10','puchary','<img class="ic" src="v4/cup/1.webp">');
+  m('Gablota',Object.keys(S.cups4).length+' / '+ORDER.length,'puchary','<img class="ic" src="v4/cup/1.webp">');
   m('Wielki koncert','Król Bałaganików','potwor','<img class="ic" src="v4/ui/boss.webp">','hot');
   m('Memory','Pary działań','memory','<img class="ic" src="v4/ui/card_back.webp">');
   m('Rytm','Stukaj nuty','rytm','<img class="ic" src="v4/ui/note.webp">');m('Sprint 60 s','Rekord '+(S.sprintRec||0),'sprint','<img class="ic" src="v4/ui/watch.webp">');m('Światła','Mnożenie lampek','swiatla','<img class="ic" src="v4/ui/lamp.webp">');m('Serca','Łap wyniki','balony','<img class="ic" src="v4/ui/heart.webp">');
@@ -1749,10 +1758,10 @@ const _openSettings=openSettings;openSettings=function(){_openSettings();const p
 /* --- koncert w mieście --- */
 ROUTES.wyspa=function(n){n=+n;topbar(true);app.innerHTML='';const my=++token;setBg(n);
   const hi=idolOf(n),idol=IDOLS[hi];
-  const set=new Map();FACTS.forEach(([a,b])=>{if(a===n){set.set(K(a,b),[a,b]);set.set(K(b,a),[b,a])}});const pool=[...set.values()];
+  const set=new Map();FACTS.forEach(([a,b])=>{if(tabsOf(n).includes(a)){set.set(K(a,b),[a,b]);set.set(K(b,a),[b,a])}});const pool=[...set.values()];
   document.querySelectorAll('.idol-side').forEach(x=>x.remove());const side=el('img','idol-side');side.src='v4/idol/'+idol+'.webp';side.alt='';document.body.append(side);
   const c=el('div','card city4');app.append(c);
-  const head=()=>H('div','c4head','<img class="face" src="v4/idol/'+idol+'.webp" alt=""><div><small>KONCERT '+(ORDER.indexOf(n)+1)+' Z 10</small><h2>'+CITIES[n]+' · ×'+n+'</h2><p>śpiewa '+HERO_NAMES[hi]+'</p></div>');
+  const head=()=>H('div','c4head','<img class="face" src="v4/idol/'+idol+'.webp" alt=""><div><small>KONCERT '+(ORDER.indexOf(n)+1)+' Z '+ORDER.length+'</small><h2>'+CITIES[n]+' · '+cityX(n)+'</h2><p>śpiewa '+HERO_NAMES[hi]+'</p></div>');
   const st=S.stars[n]||0;
   c.append(head(),el('p','trick',TRICK[n]));
   const pv=el('div','prev4');['a','b','r'].forEach((s,i)=>{const cd=card4('c'+n+s);const d=el('div','mini'+(s==='r'?' r':'')+(own4(cd.id)?'':' lock'));if(own4(cd.id))d.style.backgroundImage='url(v4/card/'+cd.id+'.webp)';else d.textContent='?';d.append(el('em',null,'★'.repeat(i+1)));pv.append(d)});
@@ -1799,7 +1808,7 @@ function cityFinale(n,nx,onDone){const o=el('div','fin4');o.setAttribute('role',
     const cd=el('div','cupdrop');cd.innerHTML='<img src="v4/cup/'+n+'.webp" alt="Puchar">';o.append(cd);setTimeout(()=>{[523,659,784,1046].forEach((f,i)=>tone(f,.22,'triangle',i*.12))},900);
     btn.textContent='Dalej';o.append(btn)};
   const s3=()=>{stage=3;clearInterval(iv);const cd=o.querySelector('.cupdrop');if(cd){cd.style.transition='all .6s';cd.style.transform='translate(-50%,-30%) scale(.55)';cd.style.opacity='.0'}
-    t.innerHTML=(nx?'W TRASĘ!':'KONIEC TRASY!')+'<small>'+(nx?'Następny przystanek: '+CITIES[nx]+' (×'+nx+')':'Wszystkie miasta odwiedzone – jesteś legendą!')+'</small>';
+    t.innerHTML=(nx?'W TRASĘ!':'KONIEC TRASY!')+'<small>'+(nx?'Następny przystanek: '+CITIES[nx]+' ('+cityX(nx)+')':'Wszystkie miasta odwiedzone – jesteś legendą!')+'</small>';
     const bus=el('div','bus');bus.innerHTML='<img src="v4/bus.webp" alt="Autobus trasy">';o.append(bus);tone(90,.5,'sawtooth');setTimeout(()=>tone(120,.4,'sawtooth'),300);
     btn.textContent='Dalej';};
   const end=()=>{o.classList.add('out');setTimeout(()=>o.remove(),350);onDone&&onDone()};
@@ -1822,7 +1831,7 @@ ROUTES.album=function(){topbar(true);app.innerHTML='';const c=el('div','card');c
   const a=el('div','alb4');
   const sec=(t,list,cls)=>{const s=el('section');s.append(H('h3',null,t));const g=el('div',cls);list.forEach(cd=>{const b=k4(cd);b.onclick=()=>bigCard(cd);g.append(b)});s.append(g);a.append(s)};
   sec('✦ Unikaty',CARDS4.filter(x=>x.rar==='u'),'row4');
-  ORDER.forEach((n,i)=>sec(CITIES[n]+' <small style="font-family:var(--f);color:#e6d8ff;font-size:.8rem">×'+n+'</small>',CARDS4.filter(x=>x.city===n),'row3'));
+  ORDER.forEach((n,i)=>sec(CITIES[n]+' <small style="font-family:var(--f);color:#e6d8ff;font-size:.8rem">'+cityX(n)+'</small>',CARDS4.filter(x=>x.city===n),'row3'));
   c.append(a)};
 function bigCard(cd){const o=el('div','ov4');const w=el('div','bigk');const k=k4(cd,own4(cd.id)?true:false);w.append(k);
   if(own4(cd.id)){w.append(el('span','rar '+cd.rar,RARN[cd.rar].toUpperCase()),el('h2',null,cd.name),el('p',null,'Zdobyta '+S.cards4[cd.id]));
@@ -1833,19 +1842,19 @@ function bigCard(cd){const o=el('div','ov4');const w=el('div','bigk');const k=k4
 
 /* --- gablota --- */
 ROUTES.puchary=function(){topbar(true);app.innerHTML='';const c=el('div','card');c.style.justifyContent='flex-start';app.append(c);
-  const nn=Object.keys(S.cups4).length;c.append(el('h2',null,'Gablota z pucharami · '+nn+' / 10'),el('p','small','Każde miasto ma swój puchar – zdobywasz go za pierwszą gwiazdkę w mieście. Stuknij puchar, żeby go obejrzeć.'));
-  const g=el('div','gab4');ORDER.forEach(n=>{const on=!!S.cups4[n];const b=el('button','shelf'+(on?'':' lock'));b.type='button';b.innerHTML='<img src="v4/cup/'+n+'.webp" alt=""><b>'+CITIES[n]+'</b><small>'+(on?S.cups4[n]:'×'+n+' · czeka')+'</small>';
+  const nn=Object.keys(S.cups4).length;c.append(el('h2',null,'Gablota z pucharami · '+nn+' / '+ORDER.length),el('p','small','Każde miasto ma swój puchar – zdobywasz go za pierwszą gwiazdkę w mieście. Stuknij puchar, żeby go obejrzeć.'));
+  const g=el('div','gab4');ORDER.forEach(n=>{const on=!!S.cups4[n];const b=el('button','shelf'+(on?'':' lock'));b.type='button';b.innerHTML='<img src="v4/cup/'+n+'.webp" alt=""><b>'+CITIES[n]+'</b><small>'+(on?S.cups4[n]:cityX(n)+' · czeka')+'</small>';
     b.onclick=()=>{if(!on){sBad();toastMsg('Zagraj koncert w mieście '+CITIES[n]+'!');return}bigCup(n)};g.append(b)});
   if(S.trophies.length){const b=el('div','shelf');b.innerHTML='<div style="width:100px">'+cupSVG()+'</div><b>Król Bałaganików</b><small>× '+S.trophies.length+'</small>';g.append(b)}
   c.append(g)};
-function bigCup(n){const o=el('div','ov4');const w=el('div','bigcup');w.innerHTML='<div class="cw"><img src="v4/cup/'+n+'.webp" alt="Puchar '+CITY_GEN[n]+'"></div>';w.append(el('h2',null,'Puchar '+CITY_GEN[n]),el('p',null,'Zdobyty '+S.cups4[n]+' · tabliczka ×'+n));const b=B('Zamknij','sec');b.onclick=()=>o.remove();w.append(b);o.append(w);o.addEventListener('click',e=>{if(e.target===o)o.remove()});document.body.append(o);sWin()}
+function bigCup(n){const o=el('div','ov4');const w=el('div','bigcup');w.innerHTML='<div class="cw"><img src="v4/cup/'+n+'.webp" alt="Puchar '+CITY_GEN[n]+'"></div>';w.append(el('h2',null,'Puchar '+CITY_GEN[n]),el('p',null,'Zdobyty '+S.cups4[n]+' · tabliczka '+cityX(n)));const b=B('Zamknij','sec');b.onclick=()=>o.remove();w.append(b);o.append(w);o.addEventListener('click',e=>{if(e.target===o)o.remove()});document.body.append(o);sWin()}
 
 /* --- misje --- */
 ROUTES.misje=function(){topbar(true);app.innerHTML='';const c=el('div','card');app.append(c);const m=misToday();
   c.append(el('h2',null,'Misje dnia'),el('p','small','Codziennie trzy nowe misje. Wykonaj wszystkie, a dostaniesz kartę niespodziankę. 7 dni z misjami = unikat Gwiazda Tygodnia (masz '+Math.min(7,S.misDays)+' / 7).'));
   const l=el('div','mis4');m.l.forEach(x=>{const d=MIS.find(z=>z.id===x.id);const done=x.p>=d.g;const r=el('div','mi'+(done?' done':''));r.innerHTML='<span class="ic">'+d.ic+'</span><div><b>'+d.t+'</b><div class="bar"><i style="width:'+Math.round(x.p/d.g*100)+'%"></i></div></div><span class="st">'+(done?'✓':x.p+' / '+d.g)+'</span>';l.append(r)});
   c.append(l);const r=el('div','row');const g1=B('Graj koncert','big');g1.onclick=()=>go('wyspa',nextCity());r.append(g1);c.append(r)};
-const _topbar=topbar;topbar=function(back){_topbar(back);const ch=topEl.querySelectorAll('.chip.tap');if(ch[0])ch[0].innerHTML='<small>Karty</small>'+count4()+' / '+CARDS4.length;if(ch[1])ch[1].innerHTML='<small>Puchary</small>'+Object.keys(S.cups4).length+' / 10'};
+const _topbar=topbar;topbar=function(back){_topbar(back);const ch=topEl.querySelectorAll('.chip.tap');if(ch[0])ch[0].innerHTML='<small>Karty</small>'+count4()+' / '+CARDS4.length;if(ch[1])ch[1].innerHTML='<small>Puchary</small>'+Object.keys(S.cups4).length+' / '+ORDER.length};
 
 /* ====== v4b: minigry w nowej grafice, filmy, medale ====== */
 const FILMS={intro:['intro_1','intro_2','intro_3'],1:['city_1a','city_1b'],2:['city_2'],3:['city_3'],4:['city_4'],5:['city_5'],6:['city_6'],7:['city_7'],8:['city_8'],9:['city_9'],10:['city_10']};
@@ -1881,7 +1890,7 @@ const _cityFinale=cityFinale;cityFinale=function(n,nx,onDone){playFilms(FILMS[n]
 
 /* --- nagrody minigier: medal (raz) + karta bonusowa (raz dziennie na grę) --- */
 function freeCard(){const open=ORDER.filter((n,i)=>unlocked(i));const c=CARDS4.filter(x=>x.rar==='z'&&open.includes(x.city)&&!own4(x.id));
-  const all=c.length?c:CARDS4.filter(x=>x.rar!=='u'&&!own4(x.id)&&open.includes(x.city));return all.length?pick(all).id:null}
+  const all=c.length?c:CARDS4.filter(x=>x.rar!=='u'&&x.rar!=='p'&&!own4(x.id)&&open.includes(x.city));return all.length?pick(all).id:null}
 function gameReward(id,ok,then){const md=MEDALS.find(m=>m[0]===id);let medal=false,card=null;
   if(ok&&!S.med4[id]){S.med4[id]=plDate();medal=true}
   if(ok&&S.gday[id]!==today()){const cid=freeCard();if(cid){S.gday[id]=today();earnCards([cid]);card=cid}}
@@ -2074,6 +2083,39 @@ const _openSettings4=openSettings;openSettings=function(){_openSettings4();const
 function cupSVG(){return '<img class="kingcup" src="v4/ui/kingcup.webp" alt="Puchar Króla Bałaganików">'}
 const _celebrate4=celebrate;celebrate=function(o){let k=false;if(o&&o.trophy&&!o.video){o=Object.assign({},o,{trophy:false,level:Math.max(o.level||0,3)});k=true}
   _celebrate4(o);if(k){const all=document.querySelectorAll('.cel');const m=all[all.length-1]&&all[all.length-1].querySelector('.media');if(m)m.innerHTML=cupSVG()}};
+
+/* ===================================================================
+   v4d: NOWE MIASTA – miejsce na dopisanie (instrukcja: JAK_DODAC_MIASTO.md)
+   addCity({id:11, name:'Madryt', gen:'Madrytu', tabs:[2,3,4], cards:['…','…','…'], film:['city_11']})
+   Pliki: v4/bg/11.webp, v4/cup/11.webp, v4/card/c11a|c11b|c11r.webp (+ p40_11 … p100_11), v4/film/city_11.mp4
+   =================================================================== */
+function addCity(c){const n=c.id;if(ORDER.includes(n))return;ORDER.push(n);CITIES[n]=c.name;CITY_GEN[n]=c.gen||c.name;CITY_T[n]=c.tabs||[n];
+  C4N[n]=c.cards||['Luna w mieście '+c.name,'Kiki w mieście '+c.name,'Sora w mieście '+c.name];if(c.film)FILMS[n]=c.film;
+  ['a','b','r'].forEach((x,i)=>CARDS4.push({id:'c'+n+x,city:n,rar:i<2?'z':'r',name:C4N[n][i],how:(i+1)+' '+(i?'gwiazdki':'gwiazdka')+' w mieście '+c.name}))}
+const MIASTA_DODATKOWE=[ /* tu dopisujemy kolejne miasta, np. {id:11,name:'Madryt',gen:'Madrytu',tabs:[2,3,4]} */ ];
+MIASTA_DODATKOWE.forEach(addCity);
+
+/* ===== v4d: karty poziomów – po 1 na miasto na każdym poziomie 40/50/60/80/100 ===== */
+const PLEV=[40,50,60,80,100];
+const LVN={40:'Srebrna trasa',50:'Neonowa trasa',60:'Złota gala',80:'Gwiezdna trasa',100:'Diamentowy finał'};
+RARN.p='Karta trasy';
+ORDER.forEach(n=>PLEV.forEach(L=>CARDS4.push({id:'p'+L+'_'+n,city:n,rar:'p',lvl:L,name:LVN[L]+' · '+CITIES[n],how:'Wygraj koncert w mieście '+CITIES[n]+' z tabliczką do '+L+' lub wyżej'})));
+/* wygrana w mieście = też karty poziomów tego miasta do obecnego poziomu (skok od razu na 100 = 5 kart) */
+function earnCards(ids){ids=ids.slice();ids.slice().forEach(id=>{const m=/^c(\d+)a$/.exec(id);if(m)PLEV.forEach(L=>{if(L<=S.range)ids.push('p'+L+'_'+m[1])})});
+  const fresh=[];ids.forEach(id=>{if(card4(id)&&!own4(id)){S.cards4[id]=plDate();fresh.push(id)}});if(fresh.length)save();return fresh}
+/* album: karty miast + osobne półki poziomów */
+ROUTES.album=function(){topbar(true);app.innerHTML='';const c=el('div','card');c.style.justifyContent='flex-start';app.append(c);
+  c.append(el('h2',null,'Album kart · '+count4()+' / '+CARDS4.length),el('p','small','Karty zdobywasz za gwiazdki w miastach, misje dnia i wielkie wyzwania. Na wyższych poziomach tabliczki czekają nowe karty. Stuknij kartę, żeby ją obejrzeć.'));
+  const a=el('div','alb4');
+  const sec=(t,list,cls)=>{const s=el('section');s.append(H('h3',null,t));const g=el('div',cls);list.forEach(cd=>{const b=k4(cd);b.onclick=()=>bigCard(cd);g.append(b)});s.append(g);a.append(s)};
+  const sm=t=>' <small style="font-family:var(--f);color:#e6d8ff;font-size:.8rem">'+t+'</small>';
+  sec('✦ Unikaty',CARDS4.filter(x=>x.rar==='u'),'row4');
+  ORDER.forEach(n=>sec(CITIES[n]+sm(cityX(n)),CARDS4.filter(x=>x.city===n&&x.rar!=='p'),'row3'));
+  PLEV.forEach(L=>{const l=CARDS4.filter(x=>x.rar==='p'&&x.lvl===L);sec('◆ '+LVN[L]+sm('tabliczka do '+L+' · '+l.filter(x=>own4(x.id)).length+' / '+l.length),l,'row3')});
+  c.append(a)};
+
+/* etykieta karty poziomu: zamiast „POZIOM” pokazuje próg, np. „DO 40” */
+const _k4p=k4;k4=function(c,big){const b=_k4p(c,big);const im=b.querySelector('img');if(im)im.alt='';if(c.rar==='p'){const t=b.querySelector('.tag');if(t)t.textContent='DO '+c.lvl}return b};
 
 boot();showIntro();
 </script>
