@@ -980,7 +980,9 @@ body.v4 .bgfx{display:none}
 .film4.out{opacity:0;transition:opacity .4s}
 @keyframes fade4{from{opacity:0}}
 .intro4{position:fixed;inset:0;z-index:8999;display:grid;place-items:center;align-content:end;gap:16px;padding:0 16px max(40px,env(safe-area-inset-bottom));background:#000}
-.intro4 .poster{position:absolute;inset:0;background:center/cover no-repeat}
+.intro4 .poster{position:absolute;inset:0;background:center top/cover no-repeat}
+.intro4 .bgblur{position:absolute;inset:0;background:url(v4/film/intro_poster_blur.jpg) center/cover no-repeat;display:none}
+@media (min-aspect-ratio:3/4){.intro4 .bgblur{display:block}.intro4 .poster{background-size:contain;background-position:center}}
 .intro4 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,.9) 100%);pointer-events:none}
 .intro4 .logo4{position:relative;font-family:var(--d);font-size:clamp(2.6rem,11vw,5rem);line-height:.95;text-align:center;color:var(--g1);text-shadow:0 0 24px rgba(245,196,81,.7),0 4px 10px #000;letter-spacing:.04em;text-transform:uppercase}
 .intro4 .logo4 i{font-style:normal;color:#fff}
@@ -1812,7 +1814,7 @@ function playFilms(list,onEnd,o){o=o||{};if(!list||!list.length){onEnd&&onEnd();
 
 /* --- intro: plakat + start (gest = dźwięk) + 3 klipy --- */
 showIntro=function(){if(S.intro===false)return;
-  const o=el('div','intro4');o.innerHTML='<div class="poster" style="background-image:url(v4/film/intro_poster.jpg)"></div><div class="shade"></div><div class="logo4">Łowczynie<br><i>Tabliczki</i></div>';
+  const o=el('div','intro4');o.innerHTML='<div class="bgblur"></div><div class="poster" style="background-image:url(v4/film/intro_poster.jpg)"></div><div class="shade"></div><div class="logo4">Łowczynie<br><i>Tabliczki</i></div>';
   const b=B('Zaczynamy!','big');const s=B('Pomiń intro','sec');const r=el('div','row');r.append(b,s);o.append(r);document.body.append(o);
   const close=()=>{o.classList.add('out');setTimeout(()=>o.remove(),400)};
   s.onclick=close;b.onclick=()=>{close();try{MUS.init()}catch(e){}playFilms(FILMS.intro,null,{sound:true})}};
