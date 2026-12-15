@@ -1806,6 +1806,7 @@ const MEDALS=[['balony','Serca','heart','Zdobądź 15 punktów w Sercach'],['ryt
 S.med4=S.med4||{};S.gday=S.gday||{};
 
 /* --- odtwarzacz filmów (lista klipów) --- */
+function pickClip(){const L=FILMS.intro.filter(x=>x!==S.lastClip);const c=L[Math.floor(Math.random()*L.length)];S.lastClip=c;try{save()}catch(e){}return c}
 function playFilms(list,onEnd,o){o=o||{};if(!list||!list.length){onEnd&&onEnd();return}
   const ov=el('div','film4');ov.setAttribute('role','dialog');let k=0,done=false;
   const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.muted=!o.sound;
@@ -1825,7 +1826,7 @@ showIntro=function(){if(S.intro===false)return;
   const o=el('div','intro4');o.innerHTML='<div class="bgblur"></div><div class="poster" style="background-image:url(v4/film/intro_poster.jpg)"></div><div class="shade"></div><div class="logo4">Łowczynie<br><i>Tabliczki</i></div>';
   const b=B('Zaczynamy!','big');const s=B('Pomiń intro','sec');const r=el('div','row');r.append(b,s);o.append(r);document.body.append(o);
   const close=()=>{o.classList.add('out');setTimeout(()=>o.remove(),400)};
-  s.onclick=close;b.onclick=()=>{close();try{MUS.init()}catch(e){}playFilms(FILMS.intro,null,{sound:true})}};
+  s.onclick=close;b.onclick=()=>{close();try{MUS.init()}catch(e){}playFilms([pickClip()],null,{sound:true})}};
 
 /* --- finał miasta: najpierw film, potem tłum/puchar/autobus --- */
 const _cityFinale=cityFinale;cityFinale=function(n,nx,onDone){playFilms(FILMS[n],()=>_cityFinale(n,nx,onDone),{sound:true,title:CITIES[n].toUpperCase()+' SZALEJE!'})};
@@ -1839,7 +1840,7 @@ function gameReward(id,ok,then){const md=MEDALS.find(m=>m[0]===id);let medal=fal
   save();const uni=checkUniques?checkUniques():[];
   const cards=[].concat(card?[card]:[],uni||[]);
   const after=()=>cards.length?cardReveal(cards,then,'Nagroda z minigry!'):then&&then();
-  if(medal)medalShow(md,after);else after()}
+  if(medal&&id==='potwor')medalShow(md,after);else if(medal)playFilms([pickClip()],()=>medalShow(md,after),{sound:true,title:'ZŁOTY MEDAL!'});else after()}
 function medalShow(md,onDone){const o=el('div','ov4');const w=el('div','bigcup medal4');w.innerHTML='<div class="cw"><img src="v4/ui/'+md[2]+'.webp" alt=""></div>';
   w.append(el('span','rar u','ZŁOTY MEDAL'),el('h2',null,'Medal: '+md[1]+'!'),el('p',null,'Trafia do gabloty. '+md[3]+' – udało się!'));
   const b=B('Super!','big');b.onclick=()=>{o.remove();onDone&&onDone()};w.append(b);o.append(w);document.body.append(o);confetti();sWin()}
@@ -1934,7 +1935,7 @@ ROUTES.potwor=function(){const my=++token;const c=shell('Wielki koncert','Król 
     if(hp<=0||asked>=16){const win=hp<=0;area.innerHTML='';
       if(win){const d=new Date();S.trophies.push({d:d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear()});S.trophy=S.trophies.length;save();king.classList.add('poof')}
       endPanel(c,win?'Król pokonany!':'Król uciekł za kulisy!',win?'Zamienił się w gwiazdki. Puchar Króla trafia do gabloty.':'Spróbuj jeszcze raz – już prawie!','potwor');
-      if(win)celebrate({vo:'n5_puchar',level:3,trophy:true,title:'Król Bałaganików pokonany!',info:'Puchar nr '+S.trophies.length,onClose:()=>gameReward('potwor',true)});return}
+      if(win)celebrate({vo:'n5_puchar',level:3,trophy:true,title:'Król Bałaganików pokonany!',info:'Puchar nr '+S.trophies.length,onClose:()=>playFilms([pickClip()],()=>gameReward('potwor',true),{sound:true,title:'KONCERT WYGRANY!'})});return}
     const [a,b]=hard[asked%hard.length];asked++;const lim=limit(a,b);
     ask(area,a,b,Math.random()<.2?'m':'n',(good,ms)=>{const slow=good&&ms>lim;grade(a,b,good,ms);
       if(good&&!slow){hp--;const bm=el('i','beam');stg.append(bm);setTimeout(()=>bm.remove(),650);king.classList.remove('hit');void king.offsetWidth;king.classList.add('hit')}
@@ -1976,7 +1977,7 @@ ROUTES.swiatla=function(){const my=++token;const c=shell('Światła sceny','Mno�
 
 /* ===== gablota: puchary miast z filmem + medale minigier ===== */
 const _puchary=ROUTES.puchary;ROUTES.puchary=function(){_puchary();const c=app.querySelector('.card');
-  const top=el('div','row');const iv=B('▶ Obejrzyj intro','sec');iv.onclick=()=>playFilms(FILMS.intro,null,{sound:true});top.append(iv);c.insertBefore(top,c.children[2]);
+  const top=el('div','row');const iv=B('▶ Obejrzyj intro','sec');iv.onclick=()=>playFilms([pickClip()],null,{sound:true});top.append(iv);c.insertBefore(top,c.children[2]);
   c.append(H('h3','g4sub','Złote medale minigier · '+Object.keys(S.med4).length+' / '+MEDALS.length));
   const g=el('div','gab4 med');MEDALS.forEach(m=>{const on=!!S.med4[m[0]];const b=el('button','shelf'+(on?'':' lock'));b.type='button';b.innerHTML='<img src="v4/ui/'+m[2]+'.webp" alt=""><b>'+m[1]+'</b><small>'+(on?S.med4[m[0]]:'czeka')+'</small>';
     b.onclick=()=>{if(on)medalShow(m);else{sBad();toastMsg(m[3]+'!')}};g.append(b)});c.append(g)};
