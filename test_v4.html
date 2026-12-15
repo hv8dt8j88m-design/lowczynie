@@ -1988,6 +1988,8 @@ function goFull(){if(isFull())return;const d=document.documentElement;try{const 
 document.addEventListener('pointerdown',goFull,true);
 document.addEventListener('touchend',goFull,true);
 document.addEventListener('keydown',goFull,true);
+document.addEventListener('pointerup',goFull,true);
+document.addEventListener('click',goFull,true);
 
 boot();showIntro();
 </script>
