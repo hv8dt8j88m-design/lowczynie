@@ -1001,6 +1001,48 @@ body.v4 .bgfx{display:none}
 #rot{z-index:2147483000!important}
 @media (orientation:landscape) and (pointer:coarse){.film4 video{visibility:hidden}}
 
+/* ===== v4c ===== */
+/* ustawienia: całe okno widoczne, przewijanie w środku */
+.sett{overflow:auto;align-items:start}
+.v4 .sett-panel{max-height:calc(100dvh - 32px);overflow-y:auto;margin:auto 0}
+.v4 .sett-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.v4 .sett-row>b{flex:0 0 170px}
+.v4 .sett-row .rng{flex:1 1 260px;display:flex;flex-wrap:wrap;gap:6px}
+.v4 .sett-row .rng button{min-width:58px;padding:8px 10px;font-size:1rem}
+.v4 .sett-row .sl[type=range]{flex:1 1 140px;min-width:120px;width:auto}
+.v4 .sett-row input[type=text]{flex:1 1 160px}
+.v4 .sett-row .btn{min-width:150px}
+.sett-info{margin:4px 0 8px;opacity:.85}
+/* plansza wygranej: zawsze w ekranie, Dalej widoczne */
+.cel .stack{max-height:100dvh;overflow-y:auto;justify-content:center;z-index:3}
+.cel .media img.trio{height:min(38dvh,80vw)}
+.cel .media video{height:min(42dvh,90vw)}
+.cel img.kingcup,.shelf img.kingcup{display:block;width:auto;max-width:100%;height:min(40dvh,80vw);filter:drop-shadow(0 0 30px rgba(255,45,135,.55));animation:pop4 .6s ease-out}
+.shelf img.kingcup{height:100px;animation:none}
+.cel .sticks{z-index:1;pointer-events:none}
+.cel .btn{position:relative;z-index:4}
+/* rytm: łagodne znikanie na dole */
+.orb4.gone{opacity:0;transition:opacity .3s}
+/* serca: duża szukana liczba + plansza zmiany */
+.hearts4 .g4hud{flex-wrap:wrap;justify-content:center}
+.hearts4 .find{font-size:1.4rem}
+.hearts4 .find b{display:inline-block;min-width:1.6em;font-size:clamp(3.2rem,11vw,5.2rem);line-height:1;padding:.05em .25em;margin-left:10px;border-radius:14px;background:rgba(20,10,40,.75);border:2px solid var(--g2);vertical-align:middle}
+.hearts4 .find.flash b{animation:pop4 .6s ease-out}
+.hgrid{position:relative}
+.newT{position:absolute;inset:-6px;z-index:5;display:grid;place-content:center;justify-items:center;gap:4px;border-radius:18px;background:rgba(8,4,20,.86);font-family:var(--d);color:#fff7e0;text-align:center;animation:pop4 .35s ease-out}
+.newT small{font-size:1.1rem;letter-spacing:.08em;color:#ff7cbd}
+.newT span{font-size:1.6rem}
+.newT b{font-size:clamp(5rem,20vw,9rem);line-height:1;color:var(--g2);text-shadow:0 0 24px rgba(245,196,81,.8)}
+/* światła: wyraźne polecenie */
+.find.big4{font-size:1.6rem}
+.hint4{text-align:center;max-width:46ch;margin:0 auto}
+.lights4 .qarea{width:100%}
+.lgrid i{min-width:22px}
+.v4 .step4 .btn.sec{min-width:76px;min-height:58px;padding:0 14px;font-size:2rem;line-height:1}
+.step4 span{font-size:1.2rem;min-width:7.5em;text-align:center}
+.hearts4 .g4hud{position:sticky;top:0;z-index:6;padding:4px 0;background:linear-gradient(rgba(10,6,24,.92),rgba(10,6,24,.75))}
+.hearts4 .hgrid{width:min(100%,600px,calc((100dvh - 230px) * 1.05))}
+
 </style>
 </head>
 <body>
@@ -1825,8 +1867,9 @@ function playFilms(list,onEnd,o){o=o||{};if(!list||!list.length){onEnd&&onEnd();
 showIntro=function(){if(S.intro===false)return;
   const o=el('div','intro4');o.innerHTML='<div class="bgblur"></div><div class="poster" style="background-image:url(v4/film/intro_poster.jpg)"></div><div class="shade"></div><div class="logo4">Łowczynie<br><i>Tabliczki</i></div>';
   const b=B('Zaczynamy!','big');const s=B('Pomiń intro','sec');const r=el('div','row');r.append(b,s);o.append(r);document.body.append(o);
-  const close=()=>{o.classList.add('out');setTimeout(()=>o.remove(),400)};
-  s.onclick=close;b.onclick=()=>{close();try{MUS.init()}catch(e){}playFilms([pickClip()],null,{sound:true})}};
+  let gone=false;const close=()=>{if(gone)return;gone=true;o.remove()};
+  s.addEventListener('pointerdown',e=>{e.stopPropagation();close()});s.onclick=close;
+  b.onclick=()=>{if(gone)return;close();try{MUS.init()}catch(e){}playFilms([pickClip()],null,{sound:true})}};
 
 /* --- finał miasta: najpierw film, potem tłum/puchar/autobus --- */
 const _cityFinale=cityFinale;cityFinale=function(n,nx,onDone){playFilms(FILMS[n],()=>_cityFinale(n,nx,onDone),{sound:true,title:CITIES[n].toUpperCase()+' SZALEJE!'})};
@@ -1867,8 +1910,11 @@ ROUTES.balony=function(){const my=++token;const c=shell('Świecące serca','Stuk
     if(s.ok){score++;s.busy=true;s.el.classList.add('hit');sGood();tone(880,.08,'triangle');setTimeout(()=>{s.busy=false;if(my!==token||!T)return;fill(s);ensure()},380)}
     else{score=Math.max(0,score-1);s.el.classList.remove('shake');void s.el.offsetWidth;s.el.classList.add('shake');sBad()}
     sc.innerHTML='Punkty <b>'+score+'</b>'}));
-  const round=i=>{if(my!==token)return;if(i>=targets.length){finish();return}T=targets[i];tg.innerHTML='Szukaj wyniku <b>'+T+'</b>';
-    slots.forEach(s=>fill(s));ensure();const end=Date.now()+15000;clearInterval(iv);
+  const round=i=>{if(my!==token)return;if(i>=targets.length){finish();return}const nT=targets[i];T=0;clearInterval(iv);slots.forEach(s=>{s.el.disabled=true});
+    const ov=el('div','newT');ov.innerHTML='<small>'+(i?'ZMIANA! ':'')+'Runda '+(i+1)+' z '+targets.length+'</small><span>Szukaj wyniku</span><b>'+nT+'</b>';grid.append(ov);
+    [660,880,1046].forEach((f,k)=>tone(f,.15,'triangle',k*.12));tg.innerHTML='Szukaj wyniku <b>'+nT+'</b>';tg.classList.remove('flash');void tg.offsetWidth;tg.classList.add('flash');
+    setTimeout(()=>{if(my!==token)return;ov.remove();T=nT;go2(i)},1800)};
+  const go2=i=>{slots.forEach(s=>fill(s));ensure();const end=Date.now()+15000;clearInterval(iv);
     iv=setInterval(()=>{if(my!==token){clearInterval(iv);return}const left=end-Date.now();tb.firstChild.style.transform='scaleX('+Math.max(0,left/15000)+')';tb.classList.toggle('late',left<4000);if(left<=0){clearInterval(iv);round(i+1)}},80)};
   st.onclick=()=>{r.remove();score=0;round(0)};
   function finish(){T=0;slots.forEach(s=>{s.el.disabled=true;s.el.className='heart4 off'});grid.remove();tb.remove();
@@ -1888,16 +1934,16 @@ ROUTES.rytm=function(){const my=++token;let n=S.rhyN||3;const c=shell('Rytm tabl
     const seq=[];for(let k=1;k<=10;k++)seq.push(n*k);
     const spawn=()=>{const good=Math.random()<.5;let v;if(good)v=pick(seq);else{do{v=1+rnd(n*10)}while(v%n===0)}
       let ln;do{ln=rnd(3)}while(ln===last&&Math.random()<.7);last=ln;
-      const b=el('button','orb4',String(v));b.type='button';const o={el:b,v,good,t0:performance.now(),dead:false};
+      const b=el('button','orb4',String(v));b.type='button';b.style.transform='translate(-50%,-120px)';const o={el:b,v,good,t0:performance.now(),dead:false};
       b.addEventListener('pointerdown',e=>{e.preventDefault();if(o.dead)return;o.dead=true;
         if(o.good){combo++;best=Math.max(best,combo);score+=10+Math.min(30,combo*2);b.classList.add('ok');tone(523*Math.pow(2,Math.min(combo,12)/12),.12,'triangle')}
         else{combo=0;b.classList.add('bad');sBad()}
         sc.innerHTML='Punkty <b>'+score+'</b>';cb.innerHTML='Combo <b>'+combo+'</b>';setTimeout(()=>b.remove(),300)});
       L[ln].append(b);notes.push(o)};
     const iv=setInterval(()=>{if(my!==token){clearInterval(iv);return}if(spawned<TOTAL){spawn();spawned++;tone(spawned%2?110:70,.08,'sine')}
-      if(spawned>=TOTAL&&notes.every(o=>o.dead)){clearInterval(iv);clearInterval(fr);finish()}},BEAT);
-    const fr=setInterval(()=>{if(my!==token){clearInterval(fr);return}const now=performance.now();notes.forEach(o=>{if(o.dead)return;const y=(now-o.t0)/FALL*(Hh+90)-90;o.el.style.transform='translate(-50%,'+y+'px)';
-      if(y>Hh){o.dead=true;o.el.remove();if(o.good){miss++;combo=0;cb.innerHTML='Combo <b>0</b>'}}})},30);
+      if(spawned>=TOTAL&&notes.every(o=>o.dead)){clearInterval(iv);cancelAnimationFrame(fr);finish()}},BEAT);
+    let fr=0;const loop=()=>{if(my!==token)return;const now=performance.now();notes.forEach(o=>{if(o.dead)return;const y=(now-o.t0)/FALL*(Hh+120)-120;o.el.style.transform='translate(-50%,'+y+'px)';
+      if(y>Hh-70){o.dead=true;o.el.classList.add('gone');setTimeout(()=>o.el.remove(),350);if(o.good){miss++;combo=0;cb.innerHTML='Combo <b>0</b>'}}});fr=requestAnimationFrame(loop)};fr=requestAnimationFrame(loop);
     function finish(){st.remove();const rec=score>(S.rhyRec[n]||0);if(rec){S.rhyRec[n]=score;save()}
       endPanel(c,score+' punktów','Najlepsze combo '+best+(miss?' · przepuszczone dobre: '+miss:''),'rytm');const ok=score>=250;
       celebrate({vo:rec?'n6_rekord':null,level:ok?2:1,title:rec?'Nowy rekord!':'Koniec rytmu!',info:score+' pkt · tabliczka ×'+n+(ok?'':' – medal od 250'),onClose:()=>gameReward('rytm',ok)})}}};
@@ -1950,8 +1996,9 @@ ROUTES.sprint=function(){const my=++token;const c=shell('Sprint 60 sekund','Ile 
   const sec=top.querySelector('b'),pts=top.querySelector('.pts b');
   go1.onclick=()=>{r.remove();let good=0,bad=0,over=false;const end=Date.now()+60000;
     const iv=setInterval(()=>{if(my!==token){clearInterval(iv);return}const left=Math.max(0,end-Date.now());sec.textContent=Math.ceil(left/1000);top.classList.toggle('late',left<10000);if(left<=0){clearInterval(iv);over=true;finish()}},100);
-    const pool=FACTS.filter(([a,b])=>a>1&&b>1);
-    const next=()=>{if(over||my!==token)return;const f=pick(pool);ask(area,f[0],f[1],'n',(ok,ms)=>{grade(f[0],f[1],ok,ms);ok?good++:bad++;pts.textContent=good;setTimeout(next,ok?250:900)})};next();
+    const pool=FACTS.filter(([a,b])=>a>1&&b>1&&a<=b);let deck=[],lastP=0;
+    const draw=()=>{if(!deck.length){deck=shuffle(pool.slice());if(deck.length>1&&deck[deck.length-1][0]*deck[deck.length-1][1]===lastP)deck.unshift(deck.pop())}const g=deck.pop();lastP=g[0]*g[1];return Math.random()<.5?g:[g[1],g[0]]};
+    const next=()=>{if(over||my!==token)return;const f=draw();ask(area,f[0],f[1],'n',(ok,ms)=>{grade(f[0],f[1],ok,ms);ok?good++:bad++;pts.textContent=good;setTimeout(next,ok?250:900)})};next();
     function finish(){area.remove();const rec=good>(S.sprintRec||0);if(rec){S.sprintRec=good;save()}const ok=good>=15;
       endPanel(c,good+' dobrych w minutę',(bad?'Pomyłki: '+bad+' · ':'')+(rec?'nowy rekord!':'rekord '+S.sprintRec),'sprint');
       celebrate({vo:rec?'n6_rekord':null,level:ok?2:1,title:rec?'Nowy rekord!':'Koniec sprintu!',info:good+' dobrych'+(ok?'':' – medal od 15'),onClose:()=>gameReward('sprint',ok)})}}};
@@ -1959,7 +2006,7 @@ ROUTES.sprint=function(){const my=++token;const c=shell('Sprint 60 sekund','Ile 
 /* ===== ŚWIATŁA SCENY: reflektory w rzędach ===== */
 ROUTES.swiatla=function(){const my=++token;const c=shell('Światła sceny','Mnożenie to rzędy reflektorów: 3 · 4 to 3 rzędy po 4. Policz albo zapal sama!','lights4');
   const area=el('div','qarea');c.append(area);let round=0,pts=0;const R8=8;
-  const grid=(rows,cols,MR,MC)=>{const g=el('div','lgrid');g.style.gridTemplateColumns='repeat('+MC+',1fr)';g.style.maxWidth=Math.min(100,MC*14)+'%';for(let y=0;y<MR;y++)for(let x=0;x<MC;x++){const i=el('i',y<rows&&x<cols?'on':'');g.append(i)}return g};
+  const grid=(rows,cols,MR,MC)=>{const g=el('div','lgrid');g.style.gridTemplateColumns='repeat('+MC+',1fr)';g.style.width='min(100%,'+(MC*64)+'px)';g.style.maxWidth='none';for(let y=0;y<MR;y++)for(let x=0;x<MC;x++){const i=el('i',y<rows&&x<cols?'on':'');g.append(i)}return g};
   const next=()=>{if(my!==token)return;
     if(round>=R8){area.remove();const rec=pts>(S.lightsRec||0);if(rec){S.lightsRec=pts;save()}const ok=pts>=7;
       endPanel(c,'Wynik: '+pts+' / '+R8,rec?'Nowy rekord!':'','swiatla');
@@ -1967,12 +2014,17 @@ ROUTES.swiatla=function(){const my=++token;const c=shell('Światła sceny','Mno�
     round++;area.innerHTML='';area.append(el('div','find','Runda '+round+' z '+R8));
     if(round%2){const a=2+rnd(4),b=2+rnd(5);area.append(el('div','find','Ile reflektorów świeci?'),grid(a,b,a,b));const h=el('div');area.append(h);
       ask(h,a,b,'n',(ok,ms)=>{grade(a,b,ok,ms);if(ok)pts++;setTimeout(next,ok?1200:2400)})}
-    else{const P=pick([6,8,10,12,15,16,18,20,24]);let R=1,C=1;area.append(H('div','find','Zapal <b>'+P+'</b> reflektorów w równych rzędach'));
-      const bx=el('div');const cnt=el('div','find');const draw=()=>{bx.innerHTML='';bx.append(grid(R,C,6,8));cnt.textContent=R+' · '+C+' = '+(R*C)};
-      const mk=(lab,get,set,max)=>{const w=el('div','step4');const m=B('−','sec'),p=B('+','sec'),v=el('span',null,lab+': '+get());m.onclick=()=>{set(Math.max(1,get()-1));v.textContent=lab+': '+get();draw();tone(500,.04)};p.onclick=()=>{set(Math.min(max,get()+1));v.textContent=lab+': '+get();draw();tone(700,.04)};w.append(m,v,p);return w};
-      const sr=el('div','row');sr.append(mk('Rzędy',()=>R,v=>R=v,6),mk('W rzędzie',()=>C,v=>C=v,8));const ck=B('Sprawdź','big');let tries=0;
-      ck.onclick=()=>{if(R*C===P){if(!tries)pts++;sGood();burst('JEST!',R+' · '+C+' = '+P);ck.disabled=true;setTimeout(next,1400)}else{tries++;sBad();cnt.textContent=R+' · '+C+' = '+(R*C)+' – a ma być '+P}};
-      const rr=el('div','row');rr.append(ck);area.append(bx,cnt,sr,rr);draw()}};
+    else{const [a,b]=pick(FACTS.filter(([x,y])=>x>1&&y>1&&x<=6&&y<=8));let R=1,C=1,done2=false;
+      area.append(H('div','find big4','Ułóż scenę: <b>'+a+'</b> '+plw(a,'rząd','rzędy','rzędów')+' po <b>'+b+'</b> '+plw(b,'reflektor','reflektory','reflektorów')),
+        el('p','small hint4','Rząd to jedna pozioma linia lampek. Przyciskami + i − dodawaj rzędy i lampki w rzędzie.'));
+      const bx=el('div');bx.style.width='100%';const cnt=el('div','find');const h=el('div');
+      const draw=()=>{bx.innerHTML='';bx.append(grid(R,C,6,8));cnt.innerHTML='Masz: <b>'+R+'</b> '+plw(R,'rząd','rzędy','rzędów')+' po <b>'+C+'</b>';
+        if(!done2&&R===a&&C===b){done2=true;sGood();sr.style.display='none';cnt.innerHTML='Świetnie! Scena gotowa. Teraz policz:';
+          ask(h,a,b,'n',(ok,ms)=>{grade(a,b,ok,ms);if(ok)pts++;setTimeout(next,ok?1200:2400)})}};
+      const mk=(lab,get,set,max)=>{const w=el('div','step4');const m=B('−','sec'),p=B('+','sec'),v=el('span',null,lab+': '+get());m.onclick=()=>{if(done2)return;set(Math.max(1,get()-1));v.textContent=lab+': '+get();draw();tone(500,.04)};p.onclick=()=>{if(done2)return;set(Math.min(max,get()+1));v.textContent=lab+': '+get();draw();tone(700,.04)};w.append(m,v,p);return w};
+      const sr=el('div','row');sr.append(mk('Rzędy',()=>R,v=>R=v,6),mk('Lampki w rzędzie',()=>C,v=>C=v,8));
+      area.append(bx,cnt,sr,h);draw()}};
+  const plw=(n,a1,a2,a5)=>n===1?a1:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?a2:a5;
   next()};
 
 /* ===== gablota: puchary miast z filmem + medale minigier ===== */
@@ -1995,6 +2047,28 @@ document.addEventListener('touchend',goFull,true);
 document.addEventListener('keydown',goFull,true);
 document.addEventListener('pointerup',goFull,true);
 document.addEventListener('click',goFull,true);
+
+/* ===== v4c: poziomy tabliczki (gwiazdki osobno dla każdego poziomu; karty, puchary, medale zostają) ===== */
+if(!S.starsBy)S.starsBy={};S.starsBy[S.range]=S.stars;
+function setRange(v){if(v===S.range)return;S.starsBy[S.range]=S.stars;S.range=v;S.stars=S.starsBy[v]||(S.starsBy[v]={});save();rebuildFacts()}
+function rangePicker(onPick){const r=el('div','rng');RANGES.forEach(v=>{const b=el('button',v===S.range?'on':'','do '+v);b.type='button';
+  b.onclick=()=>{if(v===S.range)return;setRange(v);[...r.children].forEach(x=>x.classList.toggle('on',x===b));sGood();
+    try{toastMsg('Poziom: tabliczka do '+v+'. Miasta od nowa – karty, puchary i medale zostają!')}catch(e){}onPick&&onPick(v)};r.append(b)});return r}
+
+/* ===== v4c: ustawienia – opis poziomu + Zagraj od nowa ===== */
+const _openSettings4=openSettings;openSettings=function(){_openSettings4();const p=document.querySelector('.sett-panel');if(!p)return;
+  const rr=p.querySelector('.rng');if(rr)rr.parentNode.after(el('p','small sett-info','Wyższy poziom = nowe, trudniejsze zadania, a miasta zaczynasz od nowa. Karty, puchary i medale zostają. Gwiazdki każdego poziomu są zapamiętane.'));
+  const zr=el('div','sett-row');const zb=B('Zagraj od nowa','sec');zr.append(el('b',null,'Nowa gra'),zb);const last=p.querySelector('.row:last-child');p.insertBefore(zr,last.previousSibling);
+  zb.onclick=()=>{const o=el('div','ov4');const c=el('div','card');c.style.maxWidth='520px';c.append(el('h2',null,'Zagrać od nowa?'),el('p',null,'Znikną wszystkie gwiazdki, karty, puchary i medale. Imię i ustawienia zostają. Tego nie da się cofnąć.'));
+    const r=el('div','row');const y=B('Tak, od nowa','big');const n=B('Anuluj','sec');n.onclick=()=>o.remove();
+    y.onclick=()=>{const keep={};['sound','fx','musVol','fxVol','intro','name','voice','range','memPairs','memTabs'].forEach(k=>{if(S[k]!==undefined)keep[k]=S[k]});
+      localStorage.setItem(SKEY,JSON.stringify(Object.assign({box:{},stars:{},hist:{},trophies:[],trophy:0,v4mig:1},keep)));location.reload()};
+    r.append(y,n);c.append(r);o.append(c);document.body.append(o)}};
+
+/* ===== v4c: puchar Króla Bałaganików (grafika) i plansza, która mieści się w ekranie ===== */
+function cupSVG(){return '<img class="kingcup" src="v4/ui/kingcup.webp" alt="Puchar Króla Bałaganików">'}
+const _celebrate4=celebrate;celebrate=function(o){let k=false;if(o&&o.trophy&&!o.video){o=Object.assign({},o,{trophy:false,level:Math.max(o.level||0,3)});k=true}
+  _celebrate4(o);if(k){const all=document.querySelectorAll('.cel');const m=all[all.length-1]&&all[all.length-1].querySelector('.media');if(m)m.innerHTML=cupSVG()}};
 
 boot();showIntro();
 </script>
