@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="v4/manifest.webmanifest">
+<link rel="apple-touch-icon" href="v4/ui/icon180.png">
 <meta name="apple-mobile-web-app-title" content="Łowczynie">
 <meta name="theme-color" content="#0b0920">
 <title>Łowczynie Tabliczki</title>
@@ -1977,6 +1981,13 @@ const _bigCup=bigCup;bigCup=function(n){_bigCup(n);const w=document.querySelecto
 /* próba blokady pionu (działa w trybie aplikacji na Androidzie; na iPadzie pilnuje plansza #rot) */
 function lockPortrait(){try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('portrait').catch(()=>{})}catch(e){}}
 lockPortrait();document.addEventListener('pointerdown',lockPortrait,{once:true});
+
+/* === Pełny ekran: przy każdym dotknięciu, gdy gra nie jest na pełnym ekranie === */
+function isFull(){return !!(document.fullscreenElement||document.webkitFullscreenElement)||(window.navigator.standalone===true)||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches}
+function goFull(){if(isFull())return;const d=document.documentElement;try{const p=(d.requestFullscreen&&d.requestFullscreen({navigationUI:'hide'}))||(d.webkitRequestFullscreen&&d.webkitRequestFullscreen());p&&p.then&&p.then(lockPortrait,()=>{})}catch(e){}}
+document.addEventListener('pointerdown',goFull,true);
+document.addEventListener('touchend',goFull,true);
+document.addEventListener('keydown',goFull,true);
 
 boot();showIntro();
 </script>
