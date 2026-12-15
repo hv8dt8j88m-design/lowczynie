@@ -1046,6 +1046,7 @@ body.v4 .bgfx{display:none}
 .lights4 .step4{flex:1 1 100%;justify-content:center}
 .v4 .sett-panel>.row{display:flex;justify-content:center;width:100%;margin:6px auto 0}
 .v4 .sett-panel>p.small{text-align:center}
+.find.q4{font-size:1.5rem;color:var(--g1);text-shadow:0 0 12px rgba(245,196,81,.5)}
 
 </style>
 </head>
@@ -2020,11 +2021,11 @@ ROUTES.swiatla=function(){const my=++token;const c=shell('Światła sceny','Mno�
       ask(h,a,b,'n',(ok,ms)=>{grade(a,b,ok,ms);if(ok)pts++;setTimeout(next,ok?1200:2400)})}
     else{const [a,b]=pick(FACTS.filter(([x,y])=>x>1&&y>1&&x<=6&&y<=8));let R=1,C=1,done2=false;
       area.append(H('div','find big4','Ułóż scenę: <b>'+a+'</b> '+plw(a,'rząd','rzędy','rzędów')+' po <b>'+b+'</b> '+plw(b,'reflektor','reflektory','reflektorów')),
-        el('p','small hint4','Rząd to jedna pozioma linia lampek. Przyciskami + i − dodawaj rzędy i lampki w rzędzie.'));
+        el('div','find q4','Ile reflektorów będzie świecić w sumie?'),el('p','small hint4','Najpierw ułóż scenę przyciskami + i − (rząd to jedna pozioma linia lampek), potem odpowiedz.'));
       const bx=el('div');bx.style.width='100%';const cnt=el('div','find');const h=el('div');
       const draw=()=>{bx.innerHTML='';bx.append(grid(R,C,6,8));cnt.innerHTML='Masz: <b>'+R+'</b> '+plw(R,'rząd','rzędy','rzędów')+' po <b>'+C+'</b>';
-        if(!done2&&R===a&&C===b){done2=true;sGood();sr.style.display='none';cnt.innerHTML='Świetnie! Scena gotowa. Teraz policz:';
-          ask(h,a,b,'n',(ok,ms)=>{grade(a,b,ok,ms);if(ok)pts++;setTimeout(next,ok?1200:2400)})}};
+        if(!done2&&R===a&&C===b){done2=true;sGood();sr.style.display='none';cnt.innerHTML='Scena gotowa! <b>'+a+'</b> '+plw(a,'rząd','rzędy','rzędów')+' po <b>'+b+'</b>. Ile reflektorów świeci w sumie?';
+          ask(h,a,b,'n',(ok,ms)=>{grade(a,b,ok,ms);if(ok)pts++;setTimeout(next,ok?1200:2400)});setTimeout(()=>{try{cnt.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},50)}};
       const mk=(lab,get,set,max)=>{const w=el('div','step4');const m=B('−','sec'),p=B('+','sec'),v=el('span',null,lab+': '+get());m.onclick=()=>{if(done2)return;set(Math.max(1,get()-1));v.textContent=lab+': '+get();draw();tone(500,.04)};p.onclick=()=>{if(done2)return;set(Math.min(max,get()+1));v.textContent=lab+': '+get();draw();tone(700,.04)};w.append(m,v,p);return w};
       const sr=el('div','row');sr.append(mk('Rzędy',()=>R,v=>R=v,6),mk('Lampki w rzędzie',()=>C,v=>C=v,8));
       area.append(bx,cnt,sr,h);draw()}};
