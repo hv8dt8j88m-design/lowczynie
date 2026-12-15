@@ -980,8 +980,8 @@ body.v4 .bgfx{display:none}
 .film4.out{opacity:0;transition:opacity .4s}
 @keyframes fade4{from{opacity:0}}
 .intro4{position:fixed;inset:0;z-index:8999;display:grid;place-items:center;align-content:end;gap:16px;padding:0 16px max(40px,env(safe-area-inset-bottom));background:#000}
-.intro4 .poster{position:absolute;inset:0;background:center/cover no-repeat;filter:brightness(.75)}
-.intro4 .poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 40%,rgba(0,0,0,.85))}
+.intro4 .poster{position:absolute;inset:0;background:center/cover no-repeat}
+.intro4 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,.9) 100%);pointer-events:none}
 .intro4 .logo4{position:relative;font-family:var(--d);font-size:clamp(2.6rem,11vw,5rem);line-height:.95;text-align:center;color:var(--g1);text-shadow:0 0 24px rgba(245,196,81,.7),0 4px 10px #000;letter-spacing:.04em;text-transform:uppercase}
 .intro4 .logo4 i{font-style:normal;color:#fff}
 .intro4 .row{position:relative}
@@ -989,6 +989,10 @@ body.v4 .bgfx{display:none}
 .gab4.med img{object-fit:contain}
 .medal4 .cw img{max-height:40vh;object-fit:contain}
 .gab4.med{max-height:none!important;overflow:visible!important}
+
+/* pion: plansza „Obróć iPada” zawsze na samej górze */
+#rot{z-index:2147483000!important}
+@media (orientation:landscape) and (pointer:coarse){.film4 video{visibility:hidden}}
 
 </style>
 </head>
@@ -1808,7 +1812,7 @@ function playFilms(list,onEnd,o){o=o||{};if(!list||!list.length){onEnd&&onEnd();
 
 /* --- intro: plakat + start (gest = dźwięk) + 3 klipy --- */
 showIntro=function(){if(S.intro===false)return;
-  const o=el('div','intro4');o.innerHTML='<div class="poster" style="background-image:url(v4/film/intro_poster.jpg)"></div><div class="logo4">Łowczynie<br><i>Tabliczki</i></div>';
+  const o=el('div','intro4');o.innerHTML='<div class="poster" style="background-image:url(v4/film/intro_poster.jpg)"></div><div class="shade"></div><div class="logo4">Łowczynie<br><i>Tabliczki</i></div>';
   const b=B('Zaczynamy!','big');const s=B('Pomiń intro','sec');const r=el('div','row');r.append(b,s);o.append(r);document.body.append(o);
   const close=()=>{o.classList.add('out');setTimeout(()=>o.remove(),400)};
   s.onclick=close;b.onclick=()=>{close();try{MUS.init()}catch(e){}playFilms(FILMS.intro,null,{sound:true})}};
@@ -1967,6 +1971,10 @@ const _puchary=ROUTES.puchary;ROUTES.puchary=function(){_puchary();const c=app.q
   const g=el('div','gab4 med');MEDALS.forEach(m=>{const on=!!S.med4[m[0]];const b=el('button','shelf'+(on?'':' lock'));b.type='button';b.innerHTML='<img src="v4/ui/'+m[2]+'.webp" alt=""><b>'+m[1]+'</b><small>'+(on?S.med4[m[0]]:'czeka')+'</small>';
     b.onclick=()=>{if(on)medalShow(m);else{sBad();toastMsg(m[3]+'!')}};g.append(b)});c.append(g)};
 const _bigCup=bigCup;bigCup=function(n){_bigCup(n);const w=document.querySelector('.ov4 .bigcup');if(!w)return;const b=B('▶ Film z koncertu','big');b.onclick=()=>{w.parentNode.remove();playFilms(FILMS[n],null,{sound:true,title:CITIES[n].toUpperCase()})};w.insertBefore(b,w.lastChild)};
+
+/* próba blokady pionu (działa w trybie aplikacji na Androidzie; na iPadzie pilnuje plansza #rot) */
+function lockPortrait(){try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('portrait').catch(()=>{})}catch(e){}}
+lockPortrait();document.addEventListener('pointerdown',lockPortrait,{once:true});
 
 boot();showIntro();
 </script>
