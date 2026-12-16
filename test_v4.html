@@ -1109,6 +1109,11 @@ html,body{height:100%}
 .v4 #app > .card:has(> .cupxsec){min-height:auto;flex-shrink:0}
 .v4 #app > .card:has(> .cupxsec) > .gab4{max-height:none;overflow:visible}
 
+/* tajemniczy puchar zamiast znaku ? (16.12) */
+.cupxq .qq img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(255,200,90,.35)) saturate(.9);animation:cupxQ 3.2s ease-in-out infinite}
+@keyframes cupxQ{0%,100%{transform:translateY(0);filter:drop-shadow(0 4px 12px rgba(255,200,90,.25)) saturate(.85)}50%{transform:translateY(-4px);filter:drop-shadow(0 6px 20px rgba(255,200,90,.55)) saturate(1)}}
+@media (prefers-reduced-motion:reduce){.cupxq .qq img{animation:none}}
+
 </style>
 </head>
 <body>
@@ -2221,7 +2226,7 @@ const _puchX=ROUTES.puchary;ROUTES.puchary=function(){_puchX();const c=document.
   sec.append(H('h3','g4sub','Kolekcja pucharów · '+nn+' / '+CUPX.length),el('p','small',nn?'Za każdy wygrany koncert w mieście dostajesz losowy nowy puchar. Stuknij, żeby obejrzeć.':'Za każdy wygrany koncert w mieście dostaniesz losowy puchar – jest ich aż '+CUPX.length+'!'));
   const g=el('div','gab4 cupxg');S.cupx.slice().reverse().forEach(e=>{const cd=CUPX.find(x=>x.id===e.id);if(!cd)return;const b=el('button','shelf');b.type='button';
     b.innerHTML='<img src="v4/cupx/'+e.id+'.webp" alt="" loading="lazy"><b>'+cd.n+'</b><small>'+CITIES[e.c]+'</small>';b.onclick=()=>bigCupX(e);g.append(b)});
-  const left=CUPX.length-nn;if(left>0){const q=el('div','shelf lock cupxq');q.innerHTML='<span class="qq">?</span><b>Jeszcze '+left+'</b><small>do zdobycia</small>';g.append(q)}
+  const left=CUPX.length-nn;if(left>0){const q=el('div','shelf lock cupxq');q.innerHTML='<span class="qq"><img src="v4/cupx/q.webp" alt="Tajemniczy puchar" loading="lazy"></span><b>Jeszcze '+left+'</b><small>do zdobycia</small>';g.append(q)}
   sec.append(g);c.append(sec)};
 const _topX=topbar;topbar=function(back){_topX(back);const ch=topEl.querySelectorAll('.chip.tap');if(ch[1])ch[1].innerHTML='<small>Puchary</small>'+(Object.keys(S.cups4).length+S.cupx.length)};
 
