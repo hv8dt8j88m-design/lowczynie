@@ -1061,6 +1061,9 @@ body.v4 .bgfx{display:none}
 /* rytm: tempo */
 .tempo4{align-items:center}
 .tempo4 .tl{font-family:var(--f);font-weight:800;color:#f3dfae;margin-right:6px}
+/* rogi ramki zawsze w rogach widocznej ramki (także gdy treść się przewija) */
+.card{background:var(--corners),rgba(16,9,34,.66)}
+.card::before{content:none!important}
 
 </style>
 </head>
@@ -1996,7 +1999,7 @@ ROUTES.potwor=function(){const my=++token;const c=shell('Wielki koncert','Król 
   const need=f=>{const h=S.hist[K(...f)]||{t:[],e:0};const lt=h.t&&h.t.length?h.t[h.t.length-1]:null;return (h.e||0)*6+(lt!=null&&lt>limit(...f)?4:0)+(avgT(f)||0)/1500+(5-box(...f))*1.2+Math.random()*2};
   const hard=FACTS.filter(([a,b])=>a>1&&b>1).map(f=>({f,w:need(f)})).sort((x,y)=>y.w-x.w).slice(0,16).map(x=>x.f);shuffle(hard);
   const idol=pick(['luna','kiki','sora']);
-  const stg=el('div','arena4');stg.innerHTML='<img class="hero" src="v4/idol/'+idol+'.webp" alt=""><img class="king" src="v4/ui/boss.webp" alt="Król Bałaganików">';
+  const stg=el('div','arena4');stg.innerHTML='<img class="hero" src="v4/idol/'+idol+'.webp" alt=""><img class="king" src="v4/ui/boss.webp?v=2" alt="Król Bałaganików">';
   const hpw=el('div','hpw');hpw.innerHTML='<span>KRÓL BAŁAGANIKÓW</span><div class="hp4"><i></i></div>';const area=el('div','qarea');c.append(stg,hpw,area);
   const king=stg.querySelector('.king'),bar=hpw.querySelector('i');const draw=()=>{bar.style.width=(hp/MAX*100)+'%'};draw();
   const next=()=>{if(my!==token)return;
