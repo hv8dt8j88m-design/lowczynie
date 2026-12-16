@@ -2342,7 +2342,7 @@ const _wyspaT=ROUTES.wyspa;ROUTES.wyspa=function(n){_wyspaT.apply(this,arguments
     const a=b.getBoundingClientRect(),z=t.getBoundingClientRect();const dx=(z.left+z.width/2)-(a.left+a.width/2),dy=(z.top+z.height/2)-(a.top+a.height/2),sc=Math.min(z.width/a.width,z.height/a.height);
     o.classList.add('out');if(!RM4&&b.animate)b.animate([{transform:'none',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+')',opacity:.25}],{duration:650,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});
     setTimeout(()=>{o.remove();t.style.visibility='';t.classList.add('tipin')},RM4?0:620)};
-  o.addEventListener('click',fin);setTimeout(fin,4200);window.addEventListener('hashchange',()=>{done=true;o.remove();t.style.visibility=''},{once:true})};
+  o.addEventListener('click',fin);setTimeout(fin,4200);const gone=()=>{if(!o.isConnected){window.removeEventListener('hashchange',gone);return}setTimeout(()=>{if(!t.isConnected){done=true;o.remove();window.removeEventListener('hashchange',gone)}},0)};window.addEventListener('hashchange',gone)};
 
 boot();showIntro();
 </script>
