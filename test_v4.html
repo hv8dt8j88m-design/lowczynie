@@ -2226,7 +2226,7 @@ const _puchX=ROUTES.puchary;ROUTES.puchary=function(){_puchX();const c=document.
   sec.append(H('h3','g4sub','Kolekcja pucharów · '+nn+' / '+CUPX.length),el('p','small',nn?'Za każdy wygrany koncert w mieście dostajesz losowy nowy puchar. Stuknij, żeby obejrzeć.':'Za każdy wygrany koncert w mieście dostaniesz losowy puchar – jest ich aż '+CUPX.length+'!'));
   const g=el('div','gab4 cupxg');S.cupx.slice().reverse().forEach(e=>{const cd=CUPX.find(x=>x.id===e.id);if(!cd)return;const b=el('button','shelf');b.type='button';
     b.innerHTML='<img src="v4/cupx/'+e.id+'.webp" alt="" loading="lazy"><b>'+cd.n+'</b><small>'+CITIES[e.c]+'</small>';b.onclick=()=>bigCupX(e);g.append(b)});
-  const left=CUPX.length-nn;if(left>0){const q=el('div','shelf lock cupxq');q.innerHTML='<span class="qq"><img src="v4/cupx/q.webp" alt="Tajemniczy puchar" loading="lazy"></span><b>Jeszcze '+left+'</b><small>do zdobycia</small>';g.append(q)}
+  const left=CUPX.length-nn;if(left>0){const q=el('div','shelf lock cupxq');q.innerHTML='<span class="qq"><img src="v4/cupx/q2.webp" alt="Zakryty puchar" loading="lazy"></span><b>Jeszcze '+left+'</b><small>do zdobycia</small>';g.append(q)}
   sec.append(g);c.append(sec)};
 const _topX=topbar;topbar=function(back){_topX(back);const ch=topEl.querySelectorAll('.chip.tap');if(ch[1])ch[1].innerHTML='<small>Puchary</small>'+(Object.keys(S.cups4).length+S.cupx.length)};
 
