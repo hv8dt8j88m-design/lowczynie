@@ -1097,6 +1097,80 @@ html,body{height:100%}
 @keyframes new4{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .newc4{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 10px;border-radius:10px;background:#d4246f;color:#fff;font-family:var(--f);font-size:.8rem;font-weight:800;letter-spacing:.03em;box-shadow:0 0 0 1px #ffe39a}
 @media (prefers-reduced-motion:reduce){.k4 .new4{animation:none}}
+/* kolekcja pucharów */
+.cupxsec{margin-top:18px}
+.cupxg{max-height:none!important;overflow:visible!important}
+.cupxg .shelf img{width:100%;max-width:120px;height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(245,196,81,.25))}
+.cupxq .qq{display:grid;place-items:center;width:100%;max-width:120px;aspect-ratio:1;font-family:var(--d);font-size:3rem;color:rgba(255,214,120,.4)}
+.cupx4 .cw img{animation:cupxIn .9s cubic-bezier(.2,1.3,.4,1) both;filter:drop-shadow(0 0 30px rgba(245,196,81,.55))}
+.cupx4 .cx4k{font-family:var(--d);color:#ff8fc8;letter-spacing:.06em;text-transform:uppercase;margin:0}
+@keyframes cupxIn{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.cupx4 .cw img{animation:none}}
+.v4 #app > .card:has(> .cupxsec){min-height:auto;flex-shrink:0}
+.v4 #app > .card:has(> .cupxsec) > .gab4{max-height:none;overflow:visible}
+
+/* tajemniczy puchar zamiast znaku ? (16.12) */
+.cupxq .qq img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(255,200,90,.35)) saturate(.9);animation:cupxQ 3.2s ease-in-out infinite}
+@keyframes cupxQ{0%,100%{transform:translateY(0);filter:drop-shadow(0 4px 12px rgba(255,200,90,.25)) saturate(.85)}50%{transform:translateY(-4px);filter:drop-shadow(0 6px 20px rgba(255,200,90,.55)) saturate(1)}}
+@media (prefers-reduced-motion:reduce){.cupxq .qq img{animation:none}}
+
+/* ===== WOW (16.12): odwracanie karty / odsłanianie pucharu ===== */
+.fw4{position:fixed;inset:0;width:100vw;height:100vh;z-index:130;pointer-events:none}
+.rev4{cursor:pointer;overflow:hidden;z-index:95}
+.rev4::after{content:'';position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,#fffbe8,#ffe39a 40%,rgba(255,214,120,0) 75%);opacity:0;pointer-events:none}
+.rev4.open::after{animation:flash4 .8s ease-out .3s}
+.rv4{position:relative;display:grid;justify-items:center;gap:18px;perspective:1400px}
+.rays4{position:absolute;left:50%;top:45%;width:160vmax;height:160vmax;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:.35;transition:opacity .5s;
+  background:repeating-conic-gradient(rgba(255,214,120,0) 0 8deg,rgba(255,214,120,.18) 8deg 14deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%);animation:spin4 16s linear infinite}
+.rev4.open .rays4{opacity:1}
+.rev4.lv3 .rays4{background:repeating-conic-gradient(rgba(255,45,135,0) 0 6deg,rgba(255,214,120,.3) 6deg 11deg,rgba(255,45,135,0) 11deg 18deg,rgba(255,95,162,.25) 18deg 23deg)}
+.flip4{position:relative;width:min(66vw,380px,calc(58dvh*2/3));aspect-ratio:2/3;transform-style:preserve-3d;animation:rvIn4 .6s cubic-bezier(.2,1.4,.4,1) both,rvShake4 .45s ease-in-out .7s infinite}
+.fb4,.ff4{position:absolute;inset:0;border-radius:18px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 2px rgba(255,214,120,.7),0 0 40px rgba(255,200,90,.35)}
+.fb4{background:#0c0718 url(v4/ui/cardback.webp) center/cover}
+.fb4::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,240,200,.55) 50%,transparent 65%);background-size:250% 100%;animation:gl4 1.3s linear infinite}
+.ff4{transform:rotateY(180deg)}.ff4 img{width:100%;height:100%;object-fit:cover;display:block}
+.rev4.open .flip4{animation:rvFlip4 .9s cubic-bezier(.3,1.3,.5,1) forwards}
+.uv4{position:relative;width:min(66vw,400px,50dvh);aspect-ratio:1;animation:rvIn4 .6s cubic-bezier(.2,1.4,.4,1) both}
+.uv4 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.uv4 .real{opacity:0;transform:scale(.6);filter:drop-shadow(0 20px 40px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(255,200,90,.5))}
+.uv4 .veil{animation:rvShake4 .45s ease-in-out .7s infinite;filter:drop-shadow(0 16px 30px rgba(0,0,0,.6))}
+.rev4.open .uv4 .veil{animation:veilOff4 .8s cubic-bezier(.5,0,.7,.4) forwards}
+.rev4.open .uv4 .real{animation:realIn4 .8s cubic-bezier(.2,1.5,.4,1) .35s forwards}
+.rvh4{margin:0;font-family:var(--d);color:#ffe39a;font-size:clamp(1.1rem,3.4vw,1.5rem);letter-spacing:.03em;text-shadow:0 0 18px rgba(255,200,90,.6);animation:hint4 1s ease-in-out infinite}
+.rvt4{margin:0;font-family:var(--d);font-size:clamp(1.7rem,6vw,2.8rem);letter-spacing:.04em;line-height:1.05;text-align:center;
+  background:linear-gradient(180deg,#fff6cf,#ffd76a 50%,#e09a2a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,200,90,.6));animation:pop4 .6s cubic-bezier(.2,1.5,.4,1)}
+.rvt4.lv3{background:linear-gradient(90deg,#ff7ac2,#ffd76a,#b98cff,#ffd76a,#ff7ac2);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:pop4 .6s cubic-bezier(.2,1.5,.4,1),gl4 2.4s linear infinite}
+.ov4.wow4{animation:none}
+.bigk .k4.wowin{animation:wowIn4 .7s cubic-bezier(.2,1.4,.4,1);box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 70px rgba(255,200,90,.55)}
+.shelf .new4{position:absolute;top:6px;right:6px;z-index:3;padding:3px 8px;border-radius:7px;background:linear-gradient(180deg,#ff5fa2,#d4246f);color:#fff;font-weight:900;font-size:.62rem;letter-spacing:.08em;box-shadow:0 0 0 1px #ffe39a,0 0 12px rgba(255,95,162,.8);animation:new4 1.6s ease-in-out infinite}
+.shelf.isnew img{filter:drop-shadow(0 0 16px rgba(255,200,90,.75)) drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+@keyframes rvIn4{from{transform:scale(.3) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes rvShake4{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.5deg) scale(1.02)}75%{transform:rotate(2.5deg) scale(1.02)}}
+@keyframes rvFlip4{0%{transform:rotateY(0)}45%{transform:rotateY(100deg) scale(1.15)}100%{transform:rotateY(180deg) scale(1.04)}}
+@keyframes veilOff4{0%{transform:none;opacity:1}30%{transform:translateY(4%) scale(1.04,.96)}100%{transform:translateY(-75%) rotate(-14deg) scale(1.1);opacity:0}}
+@keyframes realIn4{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes flash4{0%{opacity:0}18%{opacity:.9}100%{opacity:0}}
+@keyframes gl4{from{background-position:150% 0}to{background-position:-100% 0}}
+@keyframes spin4{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes hint4{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes wowIn4{from{transform:scale(.86)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.flip4,.rays4,.rvh4,.uv4,.uv4 .veil,.fb4::after,.shelf .new4{animation:none!important}.rev4.open .uv4 .real{opacity:1;transform:none}}
+.ov4.wow4 .bigk{gap:10px}.ov4.wow4 .bigk .k4{width:min(74vw,440px,calc(54dvh*2/3))}
+.ov4.wow4 .bigcup .cw{width:min(66vw,400px,42dvh)}
+
+/* ===== wskazówka miasta – duża na start (16.12) ===== */
+.tip4{position:fixed;inset:0;z-index:92;display:grid;place-items:center;padding:24px;cursor:pointer;background:rgba(5,2,12,.74);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:tipBg4 .45s ease-out;transition:background .55s,backdrop-filter .55s,-webkit-backdrop-filter .55s}
+.tip4.out{background:rgba(5,2,12,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}
+.tip4b{max-width:min(92vw,760px);text-align:center;padding:26px 30px 22px;border-radius:22px;background:linear-gradient(180deg,rgba(44,20,66,.96),rgba(14,6,24,.96));box-shadow:0 0 0 2px rgba(255,214,120,.75),0 0 60px rgba(255,200,90,.35),0 30px 80px rgba(0,0,0,.7);animation:tipIn4 .55s cubic-bezier(.2,1.4,.4,1)}
+.tip4b small{display:block;font-family:var(--d);letter-spacing:.16em;color:#ff7ac2;font-size:clamp(.9rem,2.4vw,1.1rem);margin-bottom:10px}
+.tip4b .tt{font-family:var(--d);color:#fff3cf;font-size:clamp(1.7rem,5.4vw,2.9rem);line-height:1.12;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.tip4b .tx{margin-top:14px;font-family:var(--d);font-size:clamp(2.1rem,7.4vw,3.8rem);line-height:1.05;background:linear-gradient(180deg,#fff6cf,#ffd76a 55%,#e09a2a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,200,90,.55))}
+.tip4b .tg{margin-top:18px;color:#cdb9f0;font-weight:700;font-size:.9rem;animation:hint4 1.2s ease-in-out infinite}
+.trick.tipin{animation:tipFlash4 1.2s ease-out}
+@keyframes tipIn4{from{transform:scale(.55);opacity:0}to{transform:none;opacity:1}}
+@keyframes tipBg4{from{background:rgba(5,2,12,0)}}
+@keyframes tipFlash4{0%{box-shadow:0 0 0 2px rgba(255,214,120,.95),0 0 44px rgba(255,200,90,.75);transform:scale(1.05)}100%{box-shadow:0 0 0 0 rgba(255,214,120,0);transform:none}}
+@media (prefers-reduced-motion:reduce){.tip4b,.tip4b .tg,.trick.tipin{animation:none}}
 
 </style>
 </head>
@@ -1819,7 +1893,7 @@ ROUTES.wyspa=function(n){n=+n;topbar(true);app.innerHTML='';const my=++token;set
     function finish(){const stars=ok===10&&slow===0?3:ok>=9?2:ok>=7?1:0;const old=S.stars[n]||0;if(stars>old){S.stars[n]=stars;save()}
       mis('conc');if(stars===3)mis('star3');
       const ids=[];if(stars>=1)ids.push('c'+n+'a');if(stars>=2)ids.push('c'+n+'b');if(stars>=3)ids.push('c'+n+'r');
-      const fresh=earnCards(ids);const firstWin=stars>=1&&!S.cups4[n];if(firstWin){S.cups4[n]=plDate();save()}
+      const fresh=earnCards(ids);const firstWin=stars>=1&&!S.cups4[n];if(firstWin){S.cups4[n]=plDate();save()}const ncx=stars>=1?winCupX(n):null;
       const nmx=NM()?' '+NM():'';
       c.innerHTML='';const r=el('div','result');
       r.append(head(),el('h2',null,stars?['','Udany koncert'+nmx+'!','Publiczność szaleje'+nmx+'!','Złoty koncert'+nmx+'!'][stars]:'Jeszcze jedna próba'+nmx+' – dasz radę!'),el('div','bigstars','★'.repeat(stars)+'☆'.repeat(3-stars)),el('p',null,ok+' / 10 dobrze'+(slow?' · '+slow+' za wolno':'')));
@@ -1828,9 +1902,9 @@ ROUTES.wyspa=function(n){n=+n;topbar(true);app.innerHTML='';const my=++token;set
       if(nx&&stars>=1){const a3=B('Jedź do: '+CITIES[nx],'big');a3.onclick=()=>go('wyspa',nx);rr.prepend(a3)}
       r.append(rr);c.append(r);topbar(true);
       const showCards=()=>{if(fresh.length)cardReveal(fresh,()=>{const u=checkUniques();if(u.length)cardReveal(u)});else{const u=checkUniques();if(u.length)cardReveal(u)}};
-      if(firstWin)cityFinale(n,nx,showCards);
-      else if(fresh.length)showCards();
-      else if(stars>=1){const T=['','Udany koncert'+nmx+'!','Publiczność szaleje'+nmx+'!','Złoty koncert'+nmx+'!'];celebrate({vo:['','n1_udany_koncert','n2_publicznosc','n3_zloty_koncert'][stars],level:stars,stars,title:T[stars],sub:stars<3?'Za 3 gwiazdki: karta rzadka!':'Mistrzostwo!'})}}
+      if(firstWin)cityFinale(n,nx,()=>cupXReveal(ncx,showCards));
+      else if(fresh.length)cupXReveal(ncx,showCards);
+      else if(stars>=1){const T=['','Udany koncert'+nmx+'!','Publiczność szaleje'+nmx+'!','Złoty koncert'+nmx+'!'];celebrate({vo:['','n1_udany_koncert','n2_publicznosc','n3_zloty_koncert'][stars],level:stars,stars,title:T[stars],sub:stars<3?'Za 3 gwiazdki: karta rzadka!':'Mistrzostwo!',onClose:()=>cupXReveal(ncx)})}}
     next()}};
 
 /* --- finał miasta: tłum, puchar, autobus --- */
@@ -2189,6 +2263,86 @@ const _albN=ROUTES.album;ROUTES.album=function(){
 const _mapN=ROUTES.mapa;ROUTES.mapa=function(){_mapN.apply(this,arguments);const n=newCount4();if(!n)return;
   const b=[...document.querySelectorAll('.menu4 .m4')].find(x=>/Album kart/.test(x.textContent));
   if(b&&!b.querySelector('.dot')){const d=el('span','dot',String(n));d.title='Nowe karty do obejrzenia';b.prepend(d)}};
+
+/* ===== kolekcja pucharów: za każdą wygraną w mieście losowy nowy puchar (99 wzorów, v4/cupx/pNN.webp) ===== */
+const CUPX_N=["Złoty mikrofon", "Nutka wiolinowa", "Kryształowa gitara", "Lira gwiazd", "Fortepianowy kielich", "Słuchawki gwiazdy", "Puchar perkusji", "Skrzypcowy kielich", "Winylowa płyta", "Półksiężyc", "Słońce", "Kometa", "Gwiazda polarna", "Saturn", "Zorza", "Tęcza", "Obłoczek", "Konstelacja", "Róża", "Lotos", "Sakura", "Tulipan", "Słonecznik", "Lilia", "Orchidea", "Piwonia", "Fiołek", "Feniks", "Smok", "Jednorożec", "Pegaz", "Łabędź", "Motyl", "Lis", "Paw", "Sowa", "Diament", "Rubin", "Szafir", "Szmaragd", "Ametyst", "Perła", "Opal", "Topaz", "Kryształ lodu", "Serce", "Podwójne serce", "Korona królowej", "Diadem", "Tiara", "Berło", "Wachlarz", "Kokarda", "Lusterko", "Reflektor", "Bilet VIP", "Gwiazda sceny", "Lightstick", "Brokatowa kula", "Kurtyna", "Konfetti", "Fajerwerk", "Balonik", "Płomień", "Fala", "Lodowy kielich", "Błyskawica", "Wicher", "Leśny kielich", "Wulkan", "Śnieżynka", "Kropla", "Tort", "Babeczka", "Lizak", "Lody", "Makaronik", "Cukierek", "Pączek", "Czekoladka", "Truskawka", "Zamek", "Złoty klucz", "Klepsydra", "Kompas", "Księga zaklęć", "Różdżka", "Kryształowa kula", "Lampion", "Kryształowy pantofelek", "Muszla", "Ogon syreny", "Kotwica", "Żaglowiec", "Latarnia morska", "Rozgwiazda", "Balon", "Papierowy samolot", "Globus"];
+const CUPX=CUPX_N.map((n,i)=>({id:'p'+String(i+1).padStart(2,'0'),n}));
+if(!Array.isArray(S.cupx))S.cupx=[];
+const cupxOwn=id=>S.cupx.some(x=>x.id===id);
+function winCupX(n){const free=CUPX.filter(c=>!cupxOwn(c.id));if(!free.length)return null;const c=free[Math.floor(Math.random()*free.length)];
+  const e={id:c.id,c:n,d:plDate()};S.cupx.push(e);save();return e}
+function cupXReveal(e,onDone){if(!e){onDone&&onDone();return}const cd=CUPX.find(x=>x.id===e.id);
+  const o=el('div','ov4 cupx4');const w=el('div','bigcup');w.innerHTML='<div class="cw"><img src="v4/cupx/'+e.id+'.webp" alt=""></div>';
+  w.append(el('p','cx4k','Nowy puchar do kolekcji!'),el('h2',null,cd.n),el('p',null,'Zdobyty w mieście '+CITIES[e.c]+' · '+S.cupx.length+' / '+CUPX.length+' w gablocie'));
+  const close=()=>{o.remove();onDone&&onDone()};const b=B('Dalej','big');b.onclick=close;w.append(b);o.append(w);document.body.append(o);
+  try{confetti()}catch(_){}sWin()}
+function bigCupX(e){const cd=CUPX.find(x=>x.id===e.id);const o=el('div','ov4');const w=el('div','bigcup');w.innerHTML='<div class="cw"><img src="v4/cupx/'+e.id+'.webp" alt=""></div>';
+  w.append(el('h2',null,cd.n),el('p',null,'Zdobyty '+e.d+' · '+CITIES[e.c]));const b=B('Zamknij','sec');b.onclick=()=>o.remove();w.append(b);o.append(w);
+  o.addEventListener('click',ev=>{if(ev.target===o)o.remove()});document.body.append(o);sWin()}
+const _puchX=ROUTES.puchary;ROUTES.puchary=function(){_puchX();const c=document.querySelector('#app > .card');if(!c)return;
+  const sec=el('section','cupxsec');const nn=S.cupx.length;
+  sec.append(H('h3','g4sub','Kolekcja pucharów · '+nn+' / '+CUPX.length),el('p','small',nn?'Za każdy wygrany koncert w mieście dostajesz losowy nowy puchar. Stuknij, żeby obejrzeć.':'Za każdy wygrany koncert w mieście dostaniesz losowy puchar – jest ich aż '+CUPX.length+'!'));
+  const g=el('div','gab4 cupxg');S.cupx.slice().reverse().forEach(e=>{const cd=CUPX.find(x=>x.id===e.id);if(!cd)return;const b=el('button','shelf');b.type='button';
+    b.innerHTML='<img src="v4/cupx/'+e.id+'.webp" alt="" loading="lazy"><b>'+cd.n+'</b><small>'+CITIES[e.c]+'</small>';b.onclick=()=>bigCupX(e);g.append(b)});
+  const left=CUPX.length-nn;if(left>0){const q=el('div','shelf lock cupxq');q.innerHTML='<span class="qq"><img src="v4/cupx/q2.webp" alt="Zakryty puchar" loading="lazy"></span><b>Jeszcze '+left+'</b><small>do zdobycia</small>';g.append(q)}
+  sec.append(g);c.append(sec)};
+const _topX=topbar;topbar=function(back){_topX(back);const ch=topEl.querySelectorAll('.chip.tap');if(ch[1])ch[1].innerHTML='<small>Puchary</small>'+(Object.keys(S.cups4).length+S.cupx.length)};
+
+/* ===== WOW (16.12): pierwsze otwarcie nowej karty / pucharu – odwracanie, odsłanianie, fajerwerki ===== */
+const RM4=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function snd4(f,d,t,w){try{tone(f,d,t,w)}catch(_){}}
+function fw4(lvl){if(RM4)return;const cv=el('canvas','fw4');document.body.append(cv);const d=Math.min(2,devicePixelRatio||1),W=innerWidth,Hh=innerHeight;
+  cv.width=W*d;cv.height=Hh*d;const g=cv.getContext('2d');g.scale(d,d);const P=[];const COL=['#ffd76a','#fff1b8','#ff2d87','#ffb3d6','#b98cff','#7fe3ff'];
+  const boom=(x,y,n,sp)=>{const c=[pick(COL),pick(COL),'#fff6d8'];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=sp*(.35+Math.random()*.75);
+    P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,dc:.007+Math.random()*.009,c:c[i%3],s:1.3+Math.random()*2.2})}};
+  const nb=lvl>=3?9:lvl==2?5:3,gap=lvl>=3?260:340;boom(W/2,Hh*.42,lvl>=3?170:110,lvl>=3?9:7.5);
+  for(let i=1;i<=nb;i++)setTimeout(()=>{boom(W*(.12+Math.random()*.76),Hh*(.1+Math.random()*.45),lvl>=3?90:60,lvl>=3?7:5.5);snd4(700+Math.random()*500,.08,'sine')},i*gap);
+  const t0=performance.now(),dur=nb*gap+2400;
+  (function fr(t){g.clearRect(0,0,W,Hh);g.globalCompositeOperation='lighter';
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.vx*=.985;p.vy=p.vy*.985+.07;p.x+=p.vx;p.y+=p.vy;p.l-=p.dc;if(p.l<=0){P.splice(i,1);continue}
+      g.globalAlpha=p.l;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.s*(.5+p.l*.6),0,7);g.fill()}
+    if(t-t0<dur||P.length)requestAnimationFrame(fr);else cv.remove()})(t0)}
+function lastOv4(){const os=document.querySelectorAll('.ov4');return os[os.length-1]}
+/* wspólna scena: rozbieg (drży) -> stuknięcie/auto -> błysk + fajerwerki -> pokaz */
+function stage4(cls,lv,inner,hintTxt,show){const o=el('div','ov4 rev4 '+cls+' lv'+lv);const st=el('div','rv4');st.innerHTML='<div class="rays4"></div>'+inner;
+  const hint=el('p','rvh4',hintTxt);st.append(hint);o.append(st);document.body.append(o);
+  if(!RM4)for(let i=0;i<12;i++)snd4(110+i*16,.07,'square',i*.08);
+  let done=false;const go=()=>{if(done)return;done=true;hint.remove();o.classList.add('open');[392,523,659,784,1046].forEach((f,i)=>snd4(f,.14,'triangle',.25+i*.06));
+    setTimeout(()=>{fw4(lv);try{sWin()}catch(_){};if(lv>=3)setTimeout(()=>{try{sWin()}catch(_){}},500)},420);
+    setTimeout(()=>{o.remove();show();const n=lastOv4();if(n)n.classList.add('wow4')},RM4?300:(lv>=3?2200:1700))};
+  o.addEventListener('click',go);setTimeout(go,RM4?300:2600)}
+const RLV4=c=>c.rar==='u'?3:(c.rar==='r'||c.rar==='p')?2:1;
+const RTX4=['','Nowa karta!','Rzadka karta!','UNIKAT!'];
+const _bigW=bigCard;bigCard=function(cd){if(!isNew4(cd.id))return _bigW(cd);const lv=RLV4(cd);
+  stage4('card4',lv,'<div class="flip4"><div class="fb4"></div><div class="ff4"><img src="v4/card/'+cd.id+'.webp" alt=""></div></div>','Stuknij, żeby odkryć!',()=>{
+    _bigW(cd);const w=document.querySelector('.ov4.wow4 .bigk, .ov4:last-of-type .bigk')||(lastOv4()&&lastOv4().querySelector('.bigk'));
+    if(w){w.prepend(el('p','rvt4 lv'+lv,RTX4[lv]));const k=w.querySelector('.k4');if(k)k.classList.add('wowin')}})};
+/* puchary: odsłanianie spod jedwabiu */
+if(!S.seenC4)S.seenC4={};if(!S.seenX)S.seenX={};
+const unveil4=(src,lv,show)=>stage4('cup4',lv,'<div class="uv4"><img class="real" src="'+src+'" alt=""><img class="veil" src="v4/cupx/q2.webp" alt=""></div>','Stuknij, żeby odsłonić!',show);
+function unbadge4(key){document.querySelectorAll('.shelf[data-nk="'+key+'"] .new4').forEach(x=>x.remove())}
+const _bigCupW=bigCup;bigCup=function(n){if(!S.cups4[n]||S.seenC4[n])return _bigCupW(n);S.seenC4[n]=1;save();unbadge4('c'+n);
+  unveil4('v4/cup/'+n+'.webp',3,()=>{_bigCupW(n);const w=lastOv4()&&lastOv4().querySelector('.bigcup');if(w)w.prepend(el('p','rvt4 lv3','Puchar '+CITY_GEN[n]+'!'))})};
+const _bigXW=bigCupX;bigCupX=function(e){if(S.seenX[e.id])return _bigXW(e);S.seenX[e.id]=1;save();unbadge4('x'+e.id);
+  unveil4('v4/cupx/'+e.id+'.webp',2,()=>{_bigXW(e);const w=lastOv4()&&lastOv4().querySelector('.bigcup');if(w)w.prepend(el('p','rvt4 lv2','Nowy puchar!'))})};
+const _cxRevW=cupXReveal;cupXReveal=function(e,onDone){if(!e||S.seenX[e.id])return _cxRevW(e,onDone);S.seenX[e.id]=1;save();
+  unveil4('v4/cupx/'+e.id+'.webp',2,()=>_cxRevW(e,onDone))};
+const _puchW=ROUTES.puchary;ROUTES.puchary=function(){_puchW.apply(this,arguments);
+  document.querySelectorAll('#app .shelf img').forEach(im=>{const s=im.getAttribute('src')||'';let m=s.match(/v4\/cup\/(\w+)\.webp$/),key=null,isN=false;
+    if(m&&S.cups4[m[1]]){key='c'+m[1];isN=!S.seenC4[m[1]]}else if((m=s.match(/v4\/cupx\/(p\d+)\.webp$/))){key='x'+m[1];isN=!S.seenX[m[1]]}
+    const b=im.closest('.shelf');if(!key||!b)return;b.dataset.nk=key;if(isN&&!b.querySelector('.new4')){b.classList.add('isnew');b.append(el('span','new4','NOWY'))}})};
+
+/* ===== wskazówka miasta (16.12): najpierw DUŻA na przyciemnionym tle, potem wskakuje na swoje miejsce ===== */
+const _wyspaT=ROUTES.wyspa;ROUTES.wyspa=function(n){_wyspaT.apply(this,arguments);document.querySelectorAll('.tip4').forEach(x=>x.remove());
+  const t=document.querySelector('#app .city4 > .trick');if(!t||!t.textContent)return;
+  const txt=t.textContent,i=txt.indexOf(':');const o=el('div','tip4'),b=el('div','tip4b');
+  b.append(el('small',null,'SZTUCZKA · '+cityX(+n)),el('div','tt',i>0?txt.slice(0,i):txt));if(i>0)b.append(el('div','tx',txt.slice(i+1).trim()));
+  b.append(el('div','tg','Stuknij, żeby grać'));o.append(b);t.style.visibility='hidden';document.body.append(o);snd4(523,.12,'triangle');snd4(784,.2,'triangle',.12);
+  let done=false;const fin=()=>{if(done)return;done=true;if(!t.isConnected){o.remove();return}
+    const a=b.getBoundingClientRect(),z=t.getBoundingClientRect();const dx=(z.left+z.width/2)-(a.left+a.width/2),dy=(z.top+z.height/2)-(a.top+a.height/2),sc=Math.min(z.width/a.width,z.height/a.height);
+    o.classList.add('out');if(!RM4&&b.animate)b.animate([{transform:'none',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+')',opacity:.25}],{duration:650,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});
+    setTimeout(()=>{o.remove();t.style.visibility='';t.classList.add('tipin')},RM4?0:620)};
+  o.addEventListener('click',fin);setTimeout(fin,4200);const gone=()=>{if(!o.isConnected){window.removeEventListener('hashchange',gone);return}setTimeout(()=>{if(!t.isConnected){done=true;o.remove();window.removeEventListener('hashchange',gone)}},0)};window.addEventListener('hashchange',gone)};
 
 boot();showIntro();
 </script>
