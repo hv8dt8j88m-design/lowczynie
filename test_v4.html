@@ -1091,6 +1091,12 @@ html,body{height:100%}
 .v4 #app > .card:has(> .alb4),.v4 #app > .card:has(> .gab4){min-height:0;flex-shrink:1}
 .lanes4{height:clamp(240px,calc(100dvh - 560px),720px)}
 .arena4{height:clamp(170px,calc(100dvh - 860px),340px)}
+/* znacznik NOWA na kartach, których Hania jeszcze nie obejrzała */
+.k4 .new4{position:absolute;top:6px;right:6px;z-index:3;padding:3px 7px;border-radius:7px;background:linear-gradient(180deg,#ff5fa2,#d4246f);color:#fff;font-weight:900;font-size:.62rem;letter-spacing:.08em;box-shadow:0 0 0 1px #ffe39a,0 0 12px rgba(255,95,162,.8);animation:new4 1.6s ease-in-out infinite}
+.k4.isnew{box-shadow:0 0 0 2px #ff8fc8,0 0 18px rgba(255,95,162,.55)}
+@keyframes new4{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.newc4{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 10px;border-radius:10px;background:#d4246f;color:#fff;font-family:var(--f);font-size:.8rem;font-weight:800;letter-spacing:.03em;box-shadow:0 0 0 1px #ffe39a}
+@media (prefers-reduced-motion:reduce){.k4 .new4{animation:none}}
 
 </style>
 </head>
@@ -2165,6 +2171,24 @@ const _puch4=ROUTES.puchary;ROUTES.puchary=function(){_puch4();const g=document.
     w.append(el('h2',null,'Puchar Króla Bałaganików'),el('p',null,'Wielki koncert wygrany '+n+' '+(n===1?'raz':'razy')));
     const z=B('Zamknij','sec');z.onclick=()=>o.remove();w.append(z);o.append(w);o.addEventListener('click',e=>{if(e.target===o)o.remove()});document.body.append(o);sWin()};
   g.append(b)};
+
+/* ===== znacznik NOWA: karty zdobyte, których Hania jeszcze nie obejrzała w powiększeniu ===== */
+if(!S.seen4)S.seen4={};
+const isNew4=id=>own4(id)&&!S.seen4[id];
+const newCount4=()=>CARDS4.filter(c=>isNew4(c.id)).length;
+const _k4n=k4;k4=function(c,big){const b=_k4n(c,big);if(!big&&isNew4(c.id)){b.classList.add('isnew');b.append(el('span','new4','NOWA'))}return b};
+const _bigN=bigCard;bigCard=function(cd){if(isNew4(cd.id)){S.seen4[cd.id]=1;save();
+    document.querySelectorAll('.alb4 .k4.isnew').forEach(k=>{if(k.dataset.cid===cd.id){k.classList.remove('isnew');const n=k.querySelector('.new4');if(n)n.remove()}});
+    const h=document.querySelector('#app h2');if(h&&/^Album kart/.test(h.textContent))h.innerHTML=albTitle4()}
+  return _bigN(cd)};
+function albTitle4(){const n=newCount4();return 'Album kart · '+count4()+' / '+CARDS4.length+(n?' <span class="newc4">'+n+' '+(n===1?'nowa':(n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'nowe':'nowych'))+'</span>':'')}
+const _albN=ROUTES.album;ROUTES.album=function(){
+  const k0=k4;k4=function(c,big){const b=k0(c,big);b.dataset.cid=c.id;return b};
+  try{_albN()}finally{k4=k0}
+  const h=document.querySelector('#app h2');if(h)h.innerHTML=albTitle4()};
+const _mapN=ROUTES.mapa;ROUTES.mapa=function(){_mapN.apply(this,arguments);const n=newCount4();if(!n)return;
+  const b=[...document.querySelectorAll('.menu4 .m4')].find(x=>/Album kart/.test(x.textContent));
+  if(b&&!b.querySelector('.dot')){const d=el('span','dot',String(n));d.title='Nowe karty do obejrzenia';b.prepend(d)}};
 
 boot();showIntro();
 </script>
