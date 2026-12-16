@@ -2284,7 +2284,7 @@ const _puchX=ROUTES.puchary;ROUTES.puchary=function(){_puchX();const c=document.
   sec.append(H('h3','g4sub','Kolekcja pucharów · '+nn+' / '+CUPX.length),el('p','small',nn?'Za każdy wygrany koncert w mieście dostajesz losowy nowy puchar. Stuknij, żeby obejrzeć.':'Za każdy wygrany koncert w mieście dostaniesz losowy puchar – jest ich aż '+CUPX.length+'!'));
   const g=el('div','gab4 cupxg');S.cupx.slice().reverse().forEach(e=>{const cd=CUPX.find(x=>x.id===e.id);if(!cd)return;const b=el('button','shelf');b.type='button';
     b.innerHTML='<img src="v4/cupx/'+e.id+'.webp" alt="" loading="lazy"><b>'+cd.n+'</b><small>'+CITIES[e.c]+'</small>';b.onclick=()=>bigCupX(e);g.append(b)});
-  const left=CUPX.length-nn;if(left>0){const q=el('div','shelf lock cupxq');q.innerHTML='<span class="qq"><img src="v4/cupx/q2.webp" alt="Zakryty puchar" loading="lazy"></span><b>Jeszcze '+left+'</b><small>do zdobycia</small>';g.append(q)}
+  const left=CUPX.length-nn;if(left>0){const q=el('div','shelf lock cupxq');q.innerHTML='<span class="qq"><img src="v4/cupx/q3.webp" alt="Zakryty puchar" loading="lazy"></span><b>Jeszcze '+left+'</b><small>do zdobycia</small>';g.append(q)}
   sec.append(g);c.append(sec)};
 const _topX=topbar;topbar=function(back){_topX(back);const ch=topEl.querySelectorAll('.chip.tap');if(ch[1])ch[1].innerHTML='<small>Puchary</small>'+(Object.keys(S.cups4).length+S.cupx.length)};
 
@@ -2319,7 +2319,7 @@ const _bigW=bigCard;bigCard=function(cd){if(!isNew4(cd.id))return _bigW(cd);cons
     if(w){w.prepend(el('p','rvt4 lv'+lv,RTX4[lv]));const k=w.querySelector('.k4');if(k)k.classList.add('wowin')}})};
 /* puchary: odsłanianie spod jedwabiu */
 if(!S.seenC4)S.seenC4={};if(!S.seenX)S.seenX={};
-const unveil4=(src,lv,show)=>stage4('cup4',lv,'<div class="uv4"><img class="real" src="'+src+'" alt=""><img class="veil" src="v4/cupx/q2.webp" alt=""></div>','Stuknij, żeby odsłonić!',show);
+const unveil4=(src,lv,show)=>stage4('cup4',lv,'<div class="uv4"><img class="real" src="'+src+'" alt=""><img class="veil" src="v4/cupx/q3.webp" alt=""></div>','Stuknij, żeby odsłonić!',show);
 function unbadge4(key){document.querySelectorAll('.shelf[data-nk="'+key+'"] .new4').forEach(x=>x.remove())}
 const _bigCupW=bigCup;bigCup=function(n){if(!S.cups4[n]||S.seenC4[n])return _bigCupW(n);S.seenC4[n]=1;save();unbadge4('c'+n);
   unveil4('v4/cup/'+n+'.webp',3,()=>{_bigCupW(n);const w=lastOv4()&&lastOv4().querySelector('.bigcup');if(w)w.prepend(el('p','rvt4 lv3','Puchar '+CITY_GEN[n]+'!'))})};
@@ -2343,6 +2343,11 @@ const _wyspaT=ROUTES.wyspa;ROUTES.wyspa=function(n){_wyspaT.apply(this,arguments
     o.classList.add('out');if(!RM4&&b.animate)b.animate([{transform:'none',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+')',opacity:.25}],{duration:650,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});
     setTimeout(()=>{o.remove();t.style.visibility='';t.classList.add('tipin')},RM4?0:620)};
   o.addEventListener('click',fin);setTimeout(fin,4200);const gone=()=>{if(!o.isConnected){window.removeEventListener('hashchange',gone);return}setTimeout(()=>{if(!t.isConnected){done=true;o.remove();window.removeEventListener('hashchange',gone)}},0)};window.addEventListener('hashchange',gone)};
+
+/* ===== Rytm (16.12): start od tabliczki z „Graj dalej”, a nie zawsze od ×3; ręczny wybór zostaje ===== */
+let rhyUser4=false;
+const _rytmW=ROUTES.rytm;ROUTES.rytm=function(){if(!rhyUser4){try{const t=Math.max(...tabsOf(nextCity()));S.rhyN=Math.min(10,Math.max(2,t))}catch(_){}}rhyUser4=false;
+  _rytmW.apply(this,arguments);document.querySelectorAll('#app .seg4 button').forEach(b=>{const f=b.onclick;if(f)b.onclick=e=>{rhyUser4=true;f.call(b,e)}})};
 
 boot();showIntro();
 </script>
