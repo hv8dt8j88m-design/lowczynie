@@ -2349,6 +2349,19 @@ let rhyUser4=false;
 const _rytmW=ROUTES.rytm;ROUTES.rytm=function(){if(!rhyUser4){try{const t=Math.max(...tabsOf(nextCity()));S.rhyN=Math.min(10,Math.max(2,t))}catch(_){}}rhyUser4=false;
   _rytmW.apply(this,arguments);document.querySelectorAll('#app .seg4 button').forEach(b=>{const f=b.onclick;if(f)b.onclick=e=>{rhyUser4=true;f.call(b,e)}})};
 
+/* ===== auto-aktualizacja (16.12): po powrocie z tła gra sprawdza, czy na GitHubie jest nowsza wersja, i sama się przeładowuje ===== */
+(function(){const URL0=location.origin+location.pathname;let base=null,hidAt=0,pending=null;
+  const tag=async()=>{try{const r=await fetch(URL0+'?chk='+Date.now(),{method:'HEAD',cache:'no-store'});if(!r.ok)return null;return r.headers.get('etag')||r.headers.get('last-modified')}catch(_){return null}};
+  const safe=()=>/^#?(mapa|album|puchary)?(-|$)/.test(location.hash.replace(/^#/,''))&&!document.querySelector('.ov4,.rev4,.tip4,.fin4');
+  const reload=t=>{try{if(sessionStorage.getItem('upd4')===t)return;sessionStorage.setItem('upd4',t)}catch(_){}
+    location.replace(URL0+'?v='+encodeURIComponent(t).replace(/%/g,'').slice(0,24)+(location.hash.startsWith('#mapa')||!location.hash?'#mapa':'#mapa'))};
+  tag().then(t=>{base=t});window.__upd4={get base(){return base},set base(v){base=v},check:()=>check(true)};
+  async function check(force){if(!base)return;if(!force&&Date.now()-hidAt<20000)return;const t=await tag();if(!t||t===base)return;
+    if(safe())reload(t);else pending=t}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else check(false)});
+  window.addEventListener('pageshow',e=>{if(e.persisted)check(true)});
+  const _goU=go;go=function(id){if(pending&&(id==='mapa'||!id)){const t=pending;pending=null;reload(t);return}return _goU.apply(this,arguments)}})();
+
 boot();showIntro();
 </script>
 </body>
