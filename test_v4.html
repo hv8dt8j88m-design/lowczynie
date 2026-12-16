@@ -1068,6 +1068,14 @@ body.v4 .bgfx{display:none}
 .arena4{height:min(34vh,340px);background:radial-gradient(ellipse 46% 9% at 24% 97%,rgba(245,196,81,.35),transparent 70%),radial-gradient(ellipse 46% 9% at 76% 97%,rgba(255,45,135,.32),transparent 70%)}
 .arena4 .hero{background:none!important;padding:0;height:100%;width:44%;object-fit:contain;object-position:bottom;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 0 16px rgba(245,196,81,.5)) drop-shadow(0 8px 10px rgba(0,0,0,.6))}
 .arena4 .king{height:100%;width:50%}
+/* łowczyni rusza się jak Bałaganik: unosi się w rytmie, przy ciosie wypad naprzód, przy pomyłce odskok */
+@keyframes heroBob4{0%,100%{translate:0 0;rotate:0deg}25%{rotate:-1.2deg}50%{translate:0 -7px;rotate:0deg}75%{rotate:1.2deg}}
+@keyframes heroCast4{0%{transform:none}35%{transform:translateX(18px) scale(1.06);filter:drop-shadow(0 0 26px rgba(158,240,255,.9)) drop-shadow(0 8px 10px rgba(0,0,0,.6))}100%{transform:none}}
+@keyframes heroOuch4{0%,100%{transform:none}30%{transform:translateX(-14px) rotate(-3deg)}60%{transform:translateX(6px)}}
+.arena4 .hero{transform-origin:50% 100%;animation:heroBob4 2.6s ease-in-out -1.3s infinite}
+.arena4 .hero.cast{animation:heroBob4 2.6s ease-in-out -1.3s infinite,heroCast4 .5s ease-out}
+.arena4 .hero.ouch{animation:heroBob4 2.6s ease-in-out -1.3s infinite,heroOuch4 .45s ease-out}
+@media (prefers-reduced-motion:reduce){.arena4 .hero,.arena4 .hero.cast,.arena4 .hero.ouch{animation:none}}
 
 </style>
 </head>
@@ -2013,9 +2021,9 @@ ROUTES.potwor=function(){const my=++token;const c=shell('Wielki koncert','Król 
       if(win)celebrate({vo:'n5_puchar',level:3,trophy:true,title:'Król Bałaganików pokonany!',info:'Puchar nr '+S.trophies.length,onClose:()=>playFilms([pickClip()],()=>gameReward('potwor',true),{sound:true,title:'KONCERT WYGRANY!'})});return}
     const [a,b]=hard[asked%hard.length];asked++;const lim=limit(a,b);
     ask(area,a,b,Math.random()<.2?'m':'n',(good,ms)=>{const slow=good&&ms>lim;grade(a,b,good,ms);
-      if(good&&!slow){hp--;const bm=el('i','beam');stg.append(bm);setTimeout(()=>bm.remove(),650);king.classList.remove('hit');void king.offsetWidth;king.classList.add('hit')}
+      if(good&&!slow){hp--;const bm=el('i','beam');stg.append(bm);setTimeout(()=>bm.remove(),650);king.classList.remove('hit');void king.offsetWidth;king.classList.add('hit');const hr=stg.querySelector('.hero');if(hr){hr.classList.remove('cast');void hr.offsetWidth;hr.classList.add('cast')}}
       else if(slow){king.classList.remove('dodge');void king.offsetWidth;king.classList.add('dodge')}
-      if(!good){hp=Math.min(MAX,hp+1);king.classList.remove('grow');void king.offsetWidth;king.classList.add('grow')}draw();setTimeout(next,good?(slow?1100:650):1800)},{limit:lim})};
+      if(!good){hp=Math.min(MAX,hp+1);king.classList.remove('grow');void king.offsetWidth;king.classList.add('grow');const hr=stg.querySelector('.hero');if(hr){hr.classList.remove('ouch');void hr.offsetWidth;hr.classList.add('ouch')}}draw();setTimeout(next,good?(slow?1100:650):1800)},{limit:lim})};
   next()};
 
 /* ===== SPRINT: złoty stoper ===== */
