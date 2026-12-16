@@ -1158,6 +1158,20 @@ html,body{height:100%}
 .ov4.wow4 .bigk{gap:10px}.ov4.wow4 .bigk .k4{width:min(74vw,440px,calc(54dvh*2/3))}
 .ov4.wow4 .bigcup .cw{width:min(66vw,400px,42dvh)}
 
+/* ===== wskazówka miasta – duża na start (16.12) ===== */
+.tip4{position:fixed;inset:0;z-index:92;display:grid;place-items:center;padding:24px;cursor:pointer;background:rgba(5,2,12,.74);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:tipBg4 .45s ease-out;transition:background .55s,backdrop-filter .55s,-webkit-backdrop-filter .55s}
+.tip4.out{background:rgba(5,2,12,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}
+.tip4b{max-width:min(92vw,760px);text-align:center;padding:26px 30px 22px;border-radius:22px;background:linear-gradient(180deg,rgba(44,20,66,.96),rgba(14,6,24,.96));box-shadow:0 0 0 2px rgba(255,214,120,.75),0 0 60px rgba(255,200,90,.35),0 30px 80px rgba(0,0,0,.7);animation:tipIn4 .55s cubic-bezier(.2,1.4,.4,1)}
+.tip4b small{display:block;font-family:var(--d);letter-spacing:.16em;color:#ff7ac2;font-size:clamp(.9rem,2.4vw,1.1rem);margin-bottom:10px}
+.tip4b .tt{font-family:var(--d);color:#fff3cf;font-size:clamp(1.7rem,5.4vw,2.9rem);line-height:1.12;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.tip4b .tx{margin-top:14px;font-family:var(--d);font-size:clamp(2.1rem,7.4vw,3.8rem);line-height:1.05;background:linear-gradient(180deg,#fff6cf,#ffd76a 55%,#e09a2a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,200,90,.55))}
+.tip4b .tg{margin-top:18px;color:#cdb9f0;font-weight:700;font-size:.9rem;animation:hint4 1.2s ease-in-out infinite}
+.trick.tipin{animation:tipFlash4 1.2s ease-out}
+@keyframes tipIn4{from{transform:scale(.55);opacity:0}to{transform:none;opacity:1}}
+@keyframes tipBg4{from{background:rgba(5,2,12,0)}}
+@keyframes tipFlash4{0%{box-shadow:0 0 0 2px rgba(255,214,120,.95),0 0 44px rgba(255,200,90,.75);transform:scale(1.05)}100%{box-shadow:0 0 0 0 rgba(255,214,120,0);transform:none}}
+@media (prefers-reduced-motion:reduce){.tip4b,.tip4b .tg,.trick.tipin{animation:none}}
+
 </style>
 </head>
 <body>
@@ -2317,6 +2331,18 @@ const _puchW=ROUTES.puchary;ROUTES.puchary=function(){_puchW.apply(this,argument
   document.querySelectorAll('#app .shelf img').forEach(im=>{const s=im.getAttribute('src')||'';let m=s.match(/v4\/cup\/(\w+)\.webp$/),key=null,isN=false;
     if(m&&S.cups4[m[1]]){key='c'+m[1];isN=!S.seenC4[m[1]]}else if((m=s.match(/v4\/cupx\/(p\d+)\.webp$/))){key='x'+m[1];isN=!S.seenX[m[1]]}
     const b=im.closest('.shelf');if(!key||!b)return;b.dataset.nk=key;if(isN&&!b.querySelector('.new4')){b.classList.add('isnew');b.append(el('span','new4','NOWY'))}})};
+
+/* ===== wskazówka miasta (16.12): najpierw DUŻA na przyciemnionym tle, potem wskakuje na swoje miejsce ===== */
+const _wyspaT=ROUTES.wyspa;ROUTES.wyspa=function(n){_wyspaT.apply(this,arguments);document.querySelectorAll('.tip4').forEach(x=>x.remove());
+  const t=document.querySelector('#app .city4 > .trick');if(!t||!t.textContent)return;
+  const txt=t.textContent,i=txt.indexOf(':');const o=el('div','tip4'),b=el('div','tip4b');
+  b.append(el('small',null,'SZTUCZKA · '+cityX(+n)),el('div','tt',i>0?txt.slice(0,i):txt));if(i>0)b.append(el('div','tx',txt.slice(i+1).trim()));
+  b.append(el('div','tg','Stuknij, żeby grać'));o.append(b);t.style.visibility='hidden';document.body.append(o);snd4(523,.12,'triangle');snd4(784,.2,'triangle',.12);
+  let done=false;const fin=()=>{if(done)return;done=true;if(!t.isConnected){o.remove();return}
+    const a=b.getBoundingClientRect(),z=t.getBoundingClientRect();const dx=(z.left+z.width/2)-(a.left+a.width/2),dy=(z.top+z.height/2)-(a.top+a.height/2),sc=Math.min(z.width/a.width,z.height/a.height);
+    o.classList.add('out');if(!RM4&&b.animate)b.animate([{transform:'none',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+')',opacity:.25}],{duration:650,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});
+    setTimeout(()=>{o.remove();t.style.visibility='';t.classList.add('tipin')},RM4?0:620)};
+  o.addEventListener('click',fin);setTimeout(fin,4200);window.addEventListener('hashchange',()=>{done=true;o.remove();t.style.visibility=''},{once:true})};
 
 boot();showIntro();
 </script>
