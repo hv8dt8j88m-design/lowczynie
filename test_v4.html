@@ -1055,6 +1055,12 @@ body.v4 .bgfx{display:none}
 .k4.lock{background:#0c0718 url(v4/ui/cardback.webp) center/cover no-repeat}
 .k4.lock::before{content:none}
 .k4.lock small{left:0;right:0;bottom:0;padding:22px 8px 9px;background:linear-gradient(transparent,rgba(8,4,18,.92) 45%);color:#f3dfae;font-size:.7rem}
+/* puchar Króla w gablocie */
+.shelf.king4 img.kingcup{height:auto;width:100%;max-width:130px;aspect-ratio:1;object-fit:contain}
+.bigcup img.kingcup{height:auto;width:100%;max-width:none}
+/* rytm: tempo */
+.tempo4{align-items:center}
+.tempo4 .tl{font-family:var(--f);font-weight:800;color:#f3dfae;margin-right:6px}
 
 </style>
 </head>
@@ -1937,14 +1943,16 @@ ROUTES.balony=function(){const my=++token;const c=shell('Świecące serca','Stuk
     const ok=score>=15;celebrate({vo:rec?'n6_rekord':null,level:ok?2:1,title:ok?'Serca świecą!':'Koniec rundy!',info:score+' punktów'+(ok?'':' – medal od 15'),onClose:()=>gameReward('balony',ok)})}};
 
 /* ===== RYTM: 3 tory, kule-nuty w odstępach ===== */
+const TEMPA={w:['Wolno',1.7],s:['Średnio',1.35],z:['Szybko',1]};
 ROUTES.rytm=function(){const my=++token;let n=S.rhyN||3;const c=shell('Rytm tabliczki','Łap tylko liczby z tabliczki ×'+n+', gdy dojadą do złotej linii. Inne przepuść.','rhy4');
   const pr=el('div','seg4');[2,3,4,5,6,7,8,9,10].forEach(t=>{const b=el('button',t===n?'on':'','×'+t);b.type='button';b.onclick=()=>{S.rhyN=t;save();go('rytm')};pr.append(b)});
+  const tp=el('div','seg4 tempo4');tp.append(el('span','tl','Tempo:'));Object.keys(TEMPA).forEach(k=>{const b=el('button',(S.rhyT||'s')===k?'on':'',TEMPA[k][0]);b.type='button';b.onclick=()=>{S.rhyT=k;save();go('rytm')};tp.append(b)});
   const hud=el('div','g4hud');const sc=H('div','pts','Punkty <b>0</b>');const cb=H('div','pts','Combo <b>0</b>');hud.append(sc,cb);
   const st=el('div','lanes4');const L=[0,1,2].map(()=>{const l=el('div','lane4');st.append(l);return l});st.append(el('div','hit4'));
   const go1=B('Start!','big');const r=el('div','row');r.append(go1);
-  c.append(pr,hud,st,el('p','small',S.rhyRec[n]?'Rekord ×'+n+': '+S.rhyRec[n]+' pkt':'Jeszcze bez rekordu ×'+n),r);
-  go1.onclick=()=>{r.remove();pr.style.pointerEvents='none';pr.style.opacity=.5;
-    let score=0,combo=0,best=0,miss=0,spawned=0,last=-1;const notes=[];const TOTAL=36,BEAT=760,FALL=3600;const Hh=st.clientHeight;
+  c.append(pr,tp,hud,st,el('p','small',S.rhyRec[n]?'Rekord ×'+n+': '+S.rhyRec[n]+' pkt':'Jeszcze bez rekordu ×'+n),r);
+  go1.onclick=()=>{r.remove();pr.style.pointerEvents='none';pr.style.opacity=.5;tp.style.pointerEvents='none';tp.style.opacity=.5;
+    let score=0,combo=0,best=0,miss=0,spawned=0,last=-1;const notes=[];const TF=TEMPA[S.rhyT||'s'][1];const TOTAL=36,BEAT=Math.round(760*TF),FALL=Math.round(3600*TF);const Hh=st.clientHeight;
     const seq=[];for(let k=1;k<=10;k++)seq.push(n*k);
     const spawn=()=>{const good=Math.random()<.5;let v;if(good)v=pick(seq);else{do{v=1+rnd(n*10)}while(v%n===0)}
       let ln;do{ln=rnd(3)}while(ln===last&&Math.random()<.7);last=ln;
@@ -2116,6 +2124,17 @@ ROUTES.album=function(){topbar(true);app.innerHTML='';const c=el('div','card');c
 
 /* etykieta karty poziomu: zamiast „POZIOM” pokazuje próg, np. „DO 40” */
 const _k4p=k4;k4=function(c,big){const b=_k4p(c,big);const im=b.querySelector('img');if(im)im.alt='';if(c.rar==='p'){const t=b.querySelector('.tag');if(t)t.textContent='DO '+c.lvl}return b};
+
+/* gablota: puchar Króla Bałaganików zawsze na półce i powiększany po stuknięciu */
+const _puch4=ROUTES.puchary;ROUTES.puchary=function(){_puch4();const g=document.querySelector('.gab4');if(!g)return;
+  [...g.querySelectorAll('.shelf')].forEach(x=>{if(/Król Bałaganików/.test(x.textContent))x.remove()});
+  const n=S.trophies.length,on=n>0;const b=el('button','shelf king4'+(on?'':' lock'));b.type='button';
+  b.innerHTML=cupSVG()+'<b>Król Bałaganików</b><small>'+(on?'pokonany × '+n:'Wielki koncert · czeka')+'</small>';
+  b.onclick=()=>{if(!on){sBad();toastMsg('Pokonaj Króla Bałaganików na Wielkim koncercie!');return}
+    const o=el('div','ov4');const w=el('div','bigcup');w.innerHTML='<div class="cw">'+cupSVG()+'</div>';
+    w.append(el('h2',null,'Puchar Króla Bałaganików'),el('p',null,'Wielki koncert wygrany '+n+' '+(n===1?'raz':'razy')));
+    const z=B('Zamknij','sec');z.onclick=()=>o.remove();w.append(z);o.append(w);o.addEventListener('click',e=>{if(e.target===o)o.remove()});document.body.append(o);sWin()};
+  g.append(b)};
 
 boot();showIntro();
 </script>
