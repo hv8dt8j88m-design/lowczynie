@@ -1114,6 +1114,48 @@ html,body{height:100%}
 @keyframes cupxQ{0%,100%{transform:translateY(0);filter:drop-shadow(0 4px 12px rgba(255,200,90,.25)) saturate(.85)}50%{transform:translateY(-4px);filter:drop-shadow(0 6px 20px rgba(255,200,90,.55)) saturate(1)}}
 @media (prefers-reduced-motion:reduce){.cupxq .qq img{animation:none}}
 
+/* ===== WOW (16.12): odwracanie karty / odsłanianie pucharu ===== */
+.fw4{position:fixed;inset:0;width:100vw;height:100vh;z-index:130;pointer-events:none}
+.rev4{cursor:pointer;overflow:hidden;z-index:95}
+.rev4::after{content:'';position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,#fffbe8,#ffe39a 40%,rgba(255,214,120,0) 75%);opacity:0;pointer-events:none}
+.rev4.open::after{animation:flash4 .8s ease-out .3s}
+.rv4{position:relative;display:grid;justify-items:center;gap:18px;perspective:1400px}
+.rays4{position:absolute;left:50%;top:45%;width:160vmax;height:160vmax;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:.35;transition:opacity .5s;
+  background:repeating-conic-gradient(rgba(255,214,120,0) 0 8deg,rgba(255,214,120,.18) 8deg 14deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%);animation:spin4 16s linear infinite}
+.rev4.open .rays4{opacity:1}
+.rev4.lv3 .rays4{background:repeating-conic-gradient(rgba(255,45,135,0) 0 6deg,rgba(255,214,120,.3) 6deg 11deg,rgba(255,45,135,0) 11deg 18deg,rgba(255,95,162,.25) 18deg 23deg)}
+.flip4{position:relative;width:min(66vw,380px,calc(58dvh*2/3));aspect-ratio:2/3;transform-style:preserve-3d;animation:rvIn4 .6s cubic-bezier(.2,1.4,.4,1) both,rvShake4 .45s ease-in-out .7s infinite}
+.fb4,.ff4{position:absolute;inset:0;border-radius:18px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 2px rgba(255,214,120,.7),0 0 40px rgba(255,200,90,.35)}
+.fb4{background:#0c0718 url(v4/ui/cardback.webp) center/cover}
+.fb4::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,240,200,.55) 50%,transparent 65%);background-size:250% 100%;animation:gl4 1.3s linear infinite}
+.ff4{transform:rotateY(180deg)}.ff4 img{width:100%;height:100%;object-fit:cover;display:block}
+.rev4.open .flip4{animation:rvFlip4 .9s cubic-bezier(.3,1.3,.5,1) forwards}
+.uv4{position:relative;width:min(66vw,400px,50dvh);aspect-ratio:1;animation:rvIn4 .6s cubic-bezier(.2,1.4,.4,1) both}
+.uv4 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.uv4 .real{opacity:0;transform:scale(.6);filter:drop-shadow(0 20px 40px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(255,200,90,.5))}
+.uv4 .veil{animation:rvShake4 .45s ease-in-out .7s infinite;filter:drop-shadow(0 16px 30px rgba(0,0,0,.6))}
+.rev4.open .uv4 .veil{animation:veilOff4 .8s cubic-bezier(.5,0,.7,.4) forwards}
+.rev4.open .uv4 .real{animation:realIn4 .8s cubic-bezier(.2,1.5,.4,1) .35s forwards}
+.rvh4{margin:0;font-family:var(--d);color:#ffe39a;font-size:clamp(1.1rem,3.4vw,1.5rem);letter-spacing:.03em;text-shadow:0 0 18px rgba(255,200,90,.6);animation:hint4 1s ease-in-out infinite}
+.rvt4{margin:0;font-family:var(--d);font-size:clamp(1.7rem,6vw,2.8rem);letter-spacing:.04em;line-height:1.05;text-align:center;
+  background:linear-gradient(180deg,#fff6cf,#ffd76a 50%,#e09a2a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,200,90,.6));animation:pop4 .6s cubic-bezier(.2,1.5,.4,1)}
+.rvt4.lv3{background:linear-gradient(90deg,#ff7ac2,#ffd76a,#b98cff,#ffd76a,#ff7ac2);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:pop4 .6s cubic-bezier(.2,1.5,.4,1),gl4 2.4s linear infinite}
+.ov4.wow4{animation:none}
+.bigk .k4.wowin{animation:wowIn4 .7s cubic-bezier(.2,1.4,.4,1);box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 70px rgba(255,200,90,.55)}
+.shelf .new4{position:absolute;top:6px;right:6px;z-index:3;padding:3px 8px;border-radius:7px;background:linear-gradient(180deg,#ff5fa2,#d4246f);color:#fff;font-weight:900;font-size:.62rem;letter-spacing:.08em;box-shadow:0 0 0 1px #ffe39a,0 0 12px rgba(255,95,162,.8);animation:new4 1.6s ease-in-out infinite}
+.shelf.isnew img{filter:drop-shadow(0 0 16px rgba(255,200,90,.75)) drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+@keyframes rvIn4{from{transform:scale(.3) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes rvShake4{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.5deg) scale(1.02)}75%{transform:rotate(2.5deg) scale(1.02)}}
+@keyframes rvFlip4{0%{transform:rotateY(0)}45%{transform:rotateY(100deg) scale(1.15)}100%{transform:rotateY(180deg) scale(1.04)}}
+@keyframes veilOff4{0%{transform:none;opacity:1}30%{transform:translateY(4%) scale(1.04,.96)}100%{transform:translateY(-75%) rotate(-14deg) scale(1.1);opacity:0}}
+@keyframes realIn4{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes flash4{0%{opacity:0}18%{opacity:.9}100%{opacity:0}}
+@keyframes gl4{from{background-position:150% 0}to{background-position:-100% 0}}
+@keyframes spin4{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes hint4{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes wowIn4{from{transform:scale(.86)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.flip4,.rays4,.rvh4,.uv4,.uv4 .veil,.fb4::after,.shelf .new4{animation:none!important}.rev4.open .uv4 .real{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
@@ -2229,6 +2271,50 @@ const _puchX=ROUTES.puchary;ROUTES.puchary=function(){_puchX();const c=document.
   const left=CUPX.length-nn;if(left>0){const q=el('div','shelf lock cupxq');q.innerHTML='<span class="qq"><img src="v4/cupx/q2.webp" alt="Zakryty puchar" loading="lazy"></span><b>Jeszcze '+left+'</b><small>do zdobycia</small>';g.append(q)}
   sec.append(g);c.append(sec)};
 const _topX=topbar;topbar=function(back){_topX(back);const ch=topEl.querySelectorAll('.chip.tap');if(ch[1])ch[1].innerHTML='<small>Puchary</small>'+(Object.keys(S.cups4).length+S.cupx.length)};
+
+/* ===== WOW (16.12): pierwsze otwarcie nowej karty / pucharu – odwracanie, odsłanianie, fajerwerki ===== */
+const RM4=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function snd4(f,d,t,w){try{tone(f,d,t,w)}catch(_){}}
+function fw4(lvl){if(RM4)return;const cv=el('canvas','fw4');document.body.append(cv);const d=Math.min(2,devicePixelRatio||1),W=innerWidth,Hh=innerHeight;
+  cv.width=W*d;cv.height=Hh*d;const g=cv.getContext('2d');g.scale(d,d);const P=[];const COL=['#ffd76a','#fff1b8','#ff2d87','#ffb3d6','#b98cff','#7fe3ff'];
+  const boom=(x,y,n,sp)=>{const c=[pick(COL),pick(COL),'#fff6d8'];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=sp*(.35+Math.random()*.75);
+    P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,dc:.007+Math.random()*.009,c:c[i%3],s:1.3+Math.random()*2.2})}};
+  const nb=lvl>=3?9:lvl==2?5:3,gap=lvl>=3?260:340;boom(W/2,Hh*.42,lvl>=3?170:110,lvl>=3?9:7.5);
+  for(let i=1;i<=nb;i++)setTimeout(()=>{boom(W*(.12+Math.random()*.76),Hh*(.1+Math.random()*.45),lvl>=3?90:60,lvl>=3?7:5.5);snd4(700+Math.random()*500,.08,'sine')},i*gap);
+  const t0=performance.now(),dur=nb*gap+2400;
+  (function fr(t){g.clearRect(0,0,W,Hh);g.globalCompositeOperation='lighter';
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.vx*=.985;p.vy=p.vy*.985+.07;p.x+=p.vx;p.y+=p.vy;p.l-=p.dc;if(p.l<=0){P.splice(i,1);continue}
+      g.globalAlpha=p.l;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.s*(.5+p.l*.6),0,7);g.fill()}
+    if(t-t0<dur||P.length)requestAnimationFrame(fr);else cv.remove()})(t0)}
+function lastOv4(){const os=document.querySelectorAll('.ov4');return os[os.length-1]}
+/* wspólna scena: rozbieg (drży) -> stuknięcie/auto -> błysk + fajerwerki -> pokaz */
+function stage4(cls,lv,inner,hintTxt,show){const o=el('div','ov4 rev4 '+cls+' lv'+lv);const st=el('div','rv4');st.innerHTML='<div class="rays4"></div>'+inner;
+  const hint=el('p','rvh4',hintTxt);st.append(hint);o.append(st);document.body.append(o);
+  if(!RM4)for(let i=0;i<12;i++)snd4(110+i*16,.07,'square',i*.08);
+  let done=false;const go=()=>{if(done)return;done=true;hint.remove();o.classList.add('open');[392,523,659,784,1046].forEach((f,i)=>snd4(f,.14,'triangle',.25+i*.06));
+    setTimeout(()=>{fw4(lv);try{sWin()}catch(_){};if(lv>=3)setTimeout(()=>{try{sWin()}catch(_){}},500)},420);
+    setTimeout(()=>{o.remove();show();const n=lastOv4();if(n)n.classList.add('wow4')},RM4?300:(lv>=3?2200:1700))};
+  o.addEventListener('click',go);setTimeout(go,RM4?300:2600)}
+const RLV4=c=>c.rar==='u'?3:(c.rar==='r'||c.rar==='p')?2:1;
+const RTX4=['','Nowa karta!','Rzadka karta!','UNIKAT!'];
+const _bigW=bigCard;bigCard=function(cd){if(!isNew4(cd.id))return _bigW(cd);const lv=RLV4(cd);
+  stage4('card4',lv,'<div class="flip4"><div class="fb4"></div><div class="ff4"><img src="v4/card/'+cd.id+'.webp" alt=""></div></div>','Stuknij, żeby odkryć!',()=>{
+    _bigW(cd);const w=document.querySelector('.ov4.wow4 .bigk, .ov4:last-of-type .bigk')||(lastOv4()&&lastOv4().querySelector('.bigk'));
+    if(w){w.prepend(el('p','rvt4 lv'+lv,RTX4[lv]));const k=w.querySelector('.k4');if(k)k.classList.add('wowin')}})};
+/* puchary: odsłanianie spod jedwabiu */
+if(!S.seenC4)S.seenC4={};if(!S.seenX)S.seenX={};
+const unveil4=(src,lv,show)=>stage4('cup4',lv,'<div class="uv4"><img class="real" src="'+src+'" alt=""><img class="veil" src="v4/cupx/q2.webp" alt=""></div>','Stuknij, żeby odsłonić!',show);
+function unbadge4(key){document.querySelectorAll('.shelf[data-nk="'+key+'"] .new4').forEach(x=>x.remove())}
+const _bigCupW=bigCup;bigCup=function(n){if(!S.cups4[n]||S.seenC4[n])return _bigCupW(n);S.seenC4[n]=1;save();unbadge4('c'+n);
+  unveil4('v4/cup/'+n+'.webp',3,()=>{_bigCupW(n);const w=lastOv4()&&lastOv4().querySelector('.bigcup');if(w)w.prepend(el('p','rvt4 lv3','Puchar '+CITY_GEN[n]+'!'))})};
+const _bigXW=bigCupX;bigCupX=function(e){if(S.seenX[e.id])return _bigXW(e);S.seenX[e.id]=1;save();unbadge4('x'+e.id);
+  unveil4('v4/cupx/'+e.id+'.webp',2,()=>{_bigXW(e);const w=lastOv4()&&lastOv4().querySelector('.bigcup');if(w)w.prepend(el('p','rvt4 lv2','Nowy puchar!'))})};
+const _cxRevW=cupXReveal;cupXReveal=function(e,onDone){if(!e||S.seenX[e.id])return _cxRevW(e,onDone);S.seenX[e.id]=1;save();
+  unveil4('v4/cupx/'+e.id+'.webp',2,()=>_cxRevW(e,onDone))};
+const _puchW=ROUTES.puchary;ROUTES.puchary=function(){_puchW.apply(this,arguments);
+  document.querySelectorAll('#app .shelf img').forEach(im=>{const s=im.getAttribute('src')||'';let m=s.match(/v4\/cup\/(\w+)\.webp$/),key=null,isN=false;
+    if(m&&S.cups4[m[1]]){key='c'+m[1];isN=!S.seenC4[m[1]]}else if((m=s.match(/v4\/cupx\/(p\d+)\.webp$/))){key='x'+m[1];isN=!S.seenX[m[1]]}
+    const b=im.closest('.shelf');if(!key||!b)return;b.dataset.nk=key;if(isN&&!b.querySelector('.new4')){b.classList.add('isnew');b.append(el('span','new4','NOWY'))}})};
 
 boot();showIntro();
 </script>
