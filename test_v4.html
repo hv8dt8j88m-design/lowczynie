@@ -1097,6 +1097,17 @@ html,body{height:100%}
 @keyframes new4{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .newc4{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 10px;border-radius:10px;background:#d4246f;color:#fff;font-family:var(--f);font-size:.8rem;font-weight:800;letter-spacing:.03em;box-shadow:0 0 0 1px #ffe39a}
 @media (prefers-reduced-motion:reduce){.k4 .new4{animation:none}}
+/* kolekcja pucharów */
+.cupxsec{margin-top:18px}
+.cupxg{max-height:none!important;overflow:visible!important}
+.cupxg .shelf img{width:100%;max-width:120px;height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(245,196,81,.25))}
+.cupxq .qq{display:grid;place-items:center;width:100%;max-width:120px;aspect-ratio:1;font-family:var(--d);font-size:3rem;color:rgba(255,214,120,.4)}
+.cupx4 .cw img{animation:cupxIn .9s cubic-bezier(.2,1.3,.4,1) both;filter:drop-shadow(0 0 30px rgba(245,196,81,.55))}
+.cupx4 .cx4k{font-family:var(--d);color:#ff8fc8;letter-spacing:.06em;text-transform:uppercase;margin:0}
+@keyframes cupxIn{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.cupx4 .cw img{animation:none}}
+.v4 #app > .card:has(> .cupxsec){min-height:auto;flex-shrink:0}
+.v4 #app > .card:has(> .cupxsec) > .gab4{max-height:none;overflow:visible}
 
 </style>
 </head>
@@ -1819,7 +1830,7 @@ ROUTES.wyspa=function(n){n=+n;topbar(true);app.innerHTML='';const my=++token;set
     function finish(){const stars=ok===10&&slow===0?3:ok>=9?2:ok>=7?1:0;const old=S.stars[n]||0;if(stars>old){S.stars[n]=stars;save()}
       mis('conc');if(stars===3)mis('star3');
       const ids=[];if(stars>=1)ids.push('c'+n+'a');if(stars>=2)ids.push('c'+n+'b');if(stars>=3)ids.push('c'+n+'r');
-      const fresh=earnCards(ids);const firstWin=stars>=1&&!S.cups4[n];if(firstWin){S.cups4[n]=plDate();save()}
+      const fresh=earnCards(ids);const firstWin=stars>=1&&!S.cups4[n];if(firstWin){S.cups4[n]=plDate();save()}const ncx=stars>=1?winCupX(n):null;
       const nmx=NM()?' '+NM():'';
       c.innerHTML='';const r=el('div','result');
       r.append(head(),el('h2',null,stars?['','Udany koncert'+nmx+'!','Publiczność szaleje'+nmx+'!','Złoty koncert'+nmx+'!'][stars]:'Jeszcze jedna próba'+nmx+' – dasz radę!'),el('div','bigstars','★'.repeat(stars)+'☆'.repeat(3-stars)),el('p',null,ok+' / 10 dobrze'+(slow?' · '+slow+' za wolno':'')));
@@ -1828,9 +1839,9 @@ ROUTES.wyspa=function(n){n=+n;topbar(true);app.innerHTML='';const my=++token;set
       if(nx&&stars>=1){const a3=B('Jedź do: '+CITIES[nx],'big');a3.onclick=()=>go('wyspa',nx);rr.prepend(a3)}
       r.append(rr);c.append(r);topbar(true);
       const showCards=()=>{if(fresh.length)cardReveal(fresh,()=>{const u=checkUniques();if(u.length)cardReveal(u)});else{const u=checkUniques();if(u.length)cardReveal(u)}};
-      if(firstWin)cityFinale(n,nx,showCards);
-      else if(fresh.length)showCards();
-      else if(stars>=1){const T=['','Udany koncert'+nmx+'!','Publiczność szaleje'+nmx+'!','Złoty koncert'+nmx+'!'];celebrate({vo:['','n1_udany_koncert','n2_publicznosc','n3_zloty_koncert'][stars],level:stars,stars,title:T[stars],sub:stars<3?'Za 3 gwiazdki: karta rzadka!':'Mistrzostwo!'})}}
+      if(firstWin)cityFinale(n,nx,()=>cupXReveal(ncx,showCards));
+      else if(fresh.length)cupXReveal(ncx,showCards);
+      else if(stars>=1){const T=['','Udany koncert'+nmx+'!','Publiczność szaleje'+nmx+'!','Złoty koncert'+nmx+'!'];celebrate({vo:['','n1_udany_koncert','n2_publicznosc','n3_zloty_koncert'][stars],level:stars,stars,title:T[stars],sub:stars<3?'Za 3 gwiazdki: karta rzadka!':'Mistrzostwo!',onClose:()=>cupXReveal(ncx)})}}
     next()}};
 
 /* --- finał miasta: tłum, puchar, autobus --- */
@@ -2189,6 +2200,30 @@ const _albN=ROUTES.album;ROUTES.album=function(){
 const _mapN=ROUTES.mapa;ROUTES.mapa=function(){_mapN.apply(this,arguments);const n=newCount4();if(!n)return;
   const b=[...document.querySelectorAll('.menu4 .m4')].find(x=>/Album kart/.test(x.textContent));
   if(b&&!b.querySelector('.dot')){const d=el('span','dot',String(n));d.title='Nowe karty do obejrzenia';b.prepend(d)}};
+
+/* ===== kolekcja pucharów: za każdą wygraną w mieście losowy nowy puchar (99 wzorów, v4/cupx/pNN.webp) ===== */
+const CUPX_N=["Złoty mikrofon", "Nutka wiolinowa", "Kryształowa gitara", "Lira gwiazd", "Fortepianowy kielich", "Słuchawki gwiazdy", "Puchar perkusji", "Skrzypcowy kielich", "Winylowa płyta", "Półksiężyc", "Słońce", "Kometa", "Gwiazda polarna", "Saturn", "Zorza", "Tęcza", "Obłoczek", "Konstelacja", "Róża", "Lotos", "Sakura", "Tulipan", "Słonecznik", "Lilia", "Orchidea", "Piwonia", "Fiołek", "Feniks", "Smok", "Jednorożec", "Pegaz", "Łabędź", "Motyl", "Lis", "Paw", "Sowa", "Diament", "Rubin", "Szafir", "Szmaragd", "Ametyst", "Perła", "Opal", "Topaz", "Kryształ lodu", "Serce", "Podwójne serce", "Korona królowej", "Diadem", "Tiara", "Berło", "Wachlarz", "Kokarda", "Lusterko", "Reflektor", "Bilet VIP", "Gwiazda sceny", "Lightstick", "Brokatowa kula", "Kurtyna", "Konfetti", "Fajerwerk", "Balonik", "Płomień", "Fala", "Lodowy kielich", "Błyskawica", "Wicher", "Leśny kielich", "Wulkan", "Śnieżynka", "Kropla", "Tort", "Babeczka", "Lizak", "Lody", "Makaronik", "Cukierek", "Pączek", "Czekoladka", "Truskawka", "Zamek", "Złoty klucz", "Klepsydra", "Kompas", "Księga zaklęć", "Różdżka", "Kryształowa kula", "Lampion", "Kryształowy pantofelek", "Muszla", "Ogon syreny", "Kotwica", "Żaglowiec", "Latarnia morska", "Rozgwiazda", "Balon", "Papierowy samolot", "Globus"];
+const CUPX=CUPX_N.map((n,i)=>({id:'p'+String(i+1).padStart(2,'0'),n}));
+if(!Array.isArray(S.cupx))S.cupx=[];
+const cupxOwn=id=>S.cupx.some(x=>x.id===id);
+function winCupX(n){const free=CUPX.filter(c=>!cupxOwn(c.id));if(!free.length)return null;const c=free[Math.floor(Math.random()*free.length)];
+  const e={id:c.id,c:n,d:plDate()};S.cupx.push(e);save();return e}
+function cupXReveal(e,onDone){if(!e){onDone&&onDone();return}const cd=CUPX.find(x=>x.id===e.id);
+  const o=el('div','ov4 cupx4');const w=el('div','bigcup');w.innerHTML='<div class="cw"><img src="v4/cupx/'+e.id+'.webp" alt=""></div>';
+  w.append(el('p','cx4k','Nowy puchar do kolekcji!'),el('h2',null,cd.n),el('p',null,'Zdobyty w mieście '+CITIES[e.c]+' · '+S.cupx.length+' / '+CUPX.length+' w gablocie'));
+  const close=()=>{o.remove();onDone&&onDone()};const b=B('Dalej','big');b.onclick=close;w.append(b);o.append(w);document.body.append(o);
+  try{confetti()}catch(_){}sWin()}
+function bigCupX(e){const cd=CUPX.find(x=>x.id===e.id);const o=el('div','ov4');const w=el('div','bigcup');w.innerHTML='<div class="cw"><img src="v4/cupx/'+e.id+'.webp" alt=""></div>';
+  w.append(el('h2',null,cd.n),el('p',null,'Zdobyty '+e.d+' · '+CITIES[e.c]));const b=B('Zamknij','sec');b.onclick=()=>o.remove();w.append(b);o.append(w);
+  o.addEventListener('click',ev=>{if(ev.target===o)o.remove()});document.body.append(o);sWin()}
+const _puchX=ROUTES.puchary;ROUTES.puchary=function(){_puchX();const c=document.querySelector('#app > .card');if(!c)return;
+  const sec=el('section','cupxsec');const nn=S.cupx.length;
+  sec.append(H('h3','g4sub','Kolekcja pucharów · '+nn+' / '+CUPX.length),el('p','small',nn?'Za każdy wygrany koncert w mieście dostajesz losowy nowy puchar. Stuknij, żeby obejrzeć.':'Za każdy wygrany koncert w mieście dostaniesz losowy puchar – jest ich aż '+CUPX.length+'!'));
+  const g=el('div','gab4 cupxg');S.cupx.slice().reverse().forEach(e=>{const cd=CUPX.find(x=>x.id===e.id);if(!cd)return;const b=el('button','shelf');b.type='button';
+    b.innerHTML='<img src="v4/cupx/'+e.id+'.webp" alt="" loading="lazy"><b>'+cd.n+'</b><small>'+CITIES[e.c]+'</small>';b.onclick=()=>bigCupX(e);g.append(b)});
+  const left=CUPX.length-nn;if(left>0){const q=el('div','shelf lock cupxq');q.innerHTML='<span class="qq">?</span><b>Jeszcze '+left+'</b><small>do zdobycia</small>';g.append(q)}
+  sec.append(g);c.append(sec)};
+const _topX=topbar;topbar=function(back){_topX(back);const ch=topEl.querySelectorAll('.chip.tap');if(ch[1])ch[1].innerHTML='<small>Puchary</small>'+(Object.keys(S.cups4).length+S.cupx.length)};
 
 boot();showIntro();
 </script>
