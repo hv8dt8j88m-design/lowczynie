@@ -1076,6 +1076,12 @@ body.v4 .bgfx{display:none}
 .arena4 .hero.cast{animation:heroBob4 2.6s ease-in-out -1.3s infinite,heroCast4 .5s ease-out}
 .arena4 .hero.ouch{animation:heroBob4 2.6s ease-in-out -1.3s infinite,heroOuch4 .45s ease-out}
 @media (prefers-reduced-motion:reduce){.arena4 .hero,.arena4 .hero.cast,.arena4 .hero.ouch{animation:none}}
+/* Bałaganik lewituje cały czas, także po ciosie / uniku / pomyłce (efekt nakłada się na lewitację) */
+.arena4 .king{animation:bob4 2.6s ease-in-out infinite}
+.arena4 .king.hit{animation:bob4 2.6s ease-in-out infinite,hit4 .45s}
+.arena4 .king.dodge{animation:bob4 2.6s ease-in-out infinite,dodge4 .5s}
+.arena4 .king.grow{animation:bob4 2.6s ease-in-out infinite,grow4 .6s}
+@keyframes bob4{0%,100%{translate:0 0;rotate:0deg}25%{rotate:1.2deg}50%{translate:0 -7px;rotate:0deg}75%{rotate:-1.2deg}}
 
 </style>
 </head>
