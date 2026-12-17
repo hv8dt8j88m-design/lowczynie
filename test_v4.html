@@ -2426,7 +2426,7 @@ const EXTRA4=[
 const EXTRAID4=[];EXTRA4.forEach(e=>{const id='u'+(uN4++);EXTRAID4.push(id);CARDS4.push({id,rar:'u',city:0,name:e[0],how:e[1],chk:e[2]})});
 const FIN4=EXTRAID4[EXTRAID4.length-1];
 /* grafiki gotowe – reszta pokazuje złotą kartę z nazwą, dopóki nie dorobimy obrazka */
-const ART4=new Set(['u1','u2','u3','u4','u5','u6','u7','u8']);
+const ART4=new Set(CARDS4.filter(c=>c.rar==='u').map(c=>c.id));
 if(!S.rngW)S.rngW={};
 /* zapamiętaj najwyższy zakres, przy którym gra została zaliczona */
 const _gameRewardU=gameReward;gameReward=function(id,ok,then){if(ok&&STEPG4.some(g=>g[0]===id)){const r=+S.range||20;if(r>(S.rngW[id]||0)){S.rngW[id]=r;save()}}return _gameRewardU.apply(this,arguments)};
