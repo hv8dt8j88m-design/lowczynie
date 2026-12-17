@@ -1173,6 +1173,8 @@ html,body{height:100%}
 @media (prefers-reduced-motion:reduce){.tip4b,.tip4b .tg,.trick.tipin{animation:none}}
 .v4 .sett-row.ver4 .vinf{flex:1 1 220px;color:#e6d8ff;font-weight:700;font-size:.92rem;line-height:1.45}
 .v4 .sett-row.ver4 strong{color:#ffe39a}.v4 .sett-row.ver4 .ok{color:#7ff0a8;font-style:normal}.v4 .sett-row.ver4 .old{color:#ff8fb8;font-style:normal}
+.ov4.tilt4,.ov4.tilt4 .bigk,.ov4.tilt4 .k4{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ov4.tilt4 .bigk .k4 img{pointer-events:none;-webkit-user-drag:none}
 
 </style>
 </head>
@@ -2365,7 +2367,7 @@ const _rytmW=ROUTES.rytm;ROUTES.rytm=function(){if(!rhyUser4){try{const t=Math.m
   const _goU=go;go=function(id){if(pending&&(id==='mapa'||!id)){const t=pending;pending=null;reload(t);return}return _goU.apply(this,arguments)}})();
 
 /* ===== numer wersji w Ustawieniach (17.12) – przy każdej publikacji podbić VER4 ===== */
-const VER4='17.12.2026 · nr 1';
+const VER4='17.12.2026 · nr 2';
 const _openSettingsV=openSettings;openSettings=function(){_openSettingsV();const p=document.querySelector('.sett-panel');if(!p)return;
   const r=el('div','sett-row ver4');const info=el('span','vinf','Na tym urządzeniu: '+VER4+' · sprawdzam…');const ub=B('Sprawdź aktualizację','sec');
   r.append(el('b',null,'Wersja gry'),info,ub);const last=p.querySelector('.row:last-child');if(last&&last.previousSibling)p.insertBefore(r,last.previousSibling);else p.append(r);
@@ -2374,6 +2376,17 @@ const _openSettingsV=openSettings;openSettings=function(){_openSettingsV();const
     ub.textContent=srv===VER4?'Sprawdź ponownie':'Zaktualizuj teraz';ub.onclick=srv===VER4?chk:()=>location.replace(location.origin+location.pathname+'?v='+Date.now()+'#mapa')}
     catch(_){info.innerHTML='Na tym urządzeniu: <strong>'+VER4+'</strong><br>Brak internetu – nie mogę sprawdzić.'}};
   ub.onclick=chk;chk()};
+
+/* ===== obracanie dużej karty palcem na tablecie (17.12) ===== */
+const _bigTouch=bigCard;bigCard=function(cd){const r=_bigTouch(cd);const fix=()=>{const o=[...document.querySelectorAll('.ov4')].reverse().find(x=>x.querySelector('.bigk .k4'));
+    if(!o){return false}if(o.dataset.tch)return true;o.dataset.tch=1;o.classList.add('tilt4');const k=o.querySelector('.bigk .k4');
+    const tilt=e=>{const q=k.getBoundingClientRect();const x=Math.max(-.7,Math.min(.7,(e.clientX-q.left)/q.width-.5)),y=Math.max(-.7,Math.min(.7,(e.clientY-q.top)/q.height-.5));
+      k.style.transition='transform .08s ease-out';k.style.transform='rotateY('+(x*34)+'deg) rotateX('+(-y*34)+'deg)';const gl=k.querySelector('.gl');if(gl){gl.style.animation='none';gl.style.backgroundPosition=(50-x*120)+'% 0'}};
+    let down=false;o.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;down=true;tilt(e)});
+    o.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'&&down)tilt(e)});
+    const up=e=>{if(e.pointerType==='mouse')return;down=false;k.style.transition='transform .6s cubic-bezier(.2,1.4,.4,1)';k.style.transform=''};
+    o.addEventListener('pointerup',up);o.addEventListener('pointercancel',up);return true};
+  if(!fix()){let n=0;const iv=setInterval(()=>{if(fix()||++n>100)clearInterval(iv)},100)}return r};
 
 boot();showIntro();
 </script>
