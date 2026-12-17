@@ -1171,6 +1171,8 @@ html,body{height:100%}
 @keyframes tipBg4{from{background:rgba(5,2,12,0)}}
 @keyframes tipFlash4{0%{box-shadow:0 0 0 2px rgba(255,214,120,.95),0 0 44px rgba(255,200,90,.75);transform:scale(1.05)}100%{box-shadow:0 0 0 0 rgba(255,214,120,0);transform:none}}
 @media (prefers-reduced-motion:reduce){.tip4b,.tip4b .tg,.trick.tipin{animation:none}}
+.v4 .sett-row.ver4 .vinf{flex:1 1 220px;color:#e6d8ff;font-weight:700;font-size:.92rem;line-height:1.45}
+.v4 .sett-row.ver4 strong{color:#ffe39a}.v4 .sett-row.ver4 .ok{color:#7ff0a8;font-style:normal}.v4 .sett-row.ver4 .old{color:#ff8fb8;font-style:normal}
 
 </style>
 </head>
@@ -2361,6 +2363,17 @@ const _rytmW=ROUTES.rytm;ROUTES.rytm=function(){if(!rhyUser4){try{const t=Math.m
   document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else check(false)});
   window.addEventListener('pageshow',e=>{if(e.persisted)check(true)});
   const _goU=go;go=function(id){if(pending&&(id==='mapa'||!id)){const t=pending;pending=null;reload(t);return}return _goU.apply(this,arguments)}})();
+
+/* ===== numer wersji w Ustawieniach (17.12) – przy każdej publikacji podbić VER4 ===== */
+const VER4='17.12.2026 · nr 1';
+const _openSettingsV=openSettings;openSettings=function(){_openSettingsV();const p=document.querySelector('.sett-panel');if(!p)return;
+  const r=el('div','sett-row ver4');const info=el('span','vinf','Na tym urządzeniu: '+VER4+' · sprawdzam…');const ub=B('Sprawdź aktualizację','sec');
+  r.append(el('b',null,'Wersja gry'),info,ub);p.append(r);
+  const chk=async()=>{info.textContent='Na tym urządzeniu: '+VER4+' · sprawdzam…';try{const t=await (await fetch(location.origin+location.pathname+'?ver='+Date.now(),{cache:'no-store'})).text();
+    const m=t.match(/const VER4='([^']+)'/);const srv=m?m[1]:'?';info.innerHTML='Na tym urządzeniu: <strong>'+VER4+'</strong><br>Najnowsza w internecie: <strong>'+srv+'</strong> '+(srv===VER4?'<em class="ok">✓ aktualna</em>':'<em class="old">– do aktualizacji</em>');
+    ub.textContent=srv===VER4?'Sprawdź ponownie':'Zaktualizuj teraz';ub.onclick=srv===VER4?chk:()=>location.replace(location.origin+location.pathname+'?v='+Date.now()+'#mapa')}
+    catch(_){info.innerHTML='Na tym urządzeniu: <strong>'+VER4+'</strong><br>Brak internetu – nie mogę sprawdzić.'}};
+  ub.onclick=chk;chk()};
 
 boot();showIntro();
 </script>
