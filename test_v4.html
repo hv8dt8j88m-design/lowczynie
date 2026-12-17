@@ -2368,7 +2368,7 @@ const _rytmW=ROUTES.rytm;ROUTES.rytm=function(){if(!rhyUser4){try{const t=Math.m
 const VER4='17.12.2026 · nr 1';
 const _openSettingsV=openSettings;openSettings=function(){_openSettingsV();const p=document.querySelector('.sett-panel');if(!p)return;
   const r=el('div','sett-row ver4');const info=el('span','vinf','Na tym urządzeniu: '+VER4+' · sprawdzam…');const ub=B('Sprawdź aktualizację','sec');
-  r.append(el('b',null,'Wersja gry'),info,ub);p.append(r);
+  r.append(el('b',null,'Wersja gry'),info,ub);const last=p.querySelector('.row:last-child');if(last&&last.previousSibling)p.insertBefore(r,last.previousSibling);else p.append(r);
   const chk=async()=>{info.textContent='Na tym urządzeniu: '+VER4+' · sprawdzam…';try{const t=await (await fetch(location.origin+location.pathname+'?ver='+Date.now(),{cache:'no-store'})).text();
     const m=t.match(/const VER4='([^']+)'/);const srv=m?m[1]:'?';info.innerHTML='Na tym urządzeniu: <strong>'+VER4+'</strong><br>Najnowsza w internecie: <strong>'+srv+'</strong> '+(srv===VER4?'<em class="ok">✓ aktualna</em>':'<em class="old">– do aktualizacji</em>');
     ub.textContent=srv===VER4?'Sprawdź ponownie':'Zaktualizuj teraz';ub.onclick=srv===VER4?chk:()=>location.replace(location.origin+location.pathname+'?v='+Date.now()+'#mapa')}
