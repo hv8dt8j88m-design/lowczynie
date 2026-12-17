@@ -2383,7 +2383,7 @@ const _rytmW=ROUTES.rytm;ROUTES.rytm=function(){if(!rhyUser4){try{const t=Math.m
   const _goU=go;go=function(id){if(pending&&(id==='mapa'||!id)){const t=pending;pending=null;reload(t);return}return _goU.apply(this,arguments)}})();
 
 /* ===== numer wersji w Ustawieniach (17.12) – przy każdej publikacji podbić VER4 ===== */
-const VER4='17.12.2026 · nr 3 (test)';
+const VER4='17.12.2026 · nr 3';
 const _openSettingsV=openSettings;openSettings=function(){_openSettingsV();const p=document.querySelector('.sett-panel');if(!p)return;
   const r=el('div','sett-row ver4');const info=el('span','vinf','Na tym urządzeniu: '+VER4+' · sprawdzam…');const ub=B('Sprawdź aktualizację','sec');
   r.append(el('b',null,'Wersja gry'),info,ub);const last=p.querySelector('.row:last-child');if(last&&last.previousSibling)p.insertBefore(r,last.previousSibling);else p.append(r);
