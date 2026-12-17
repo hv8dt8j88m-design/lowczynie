@@ -1176,6 +1176,22 @@ html,body{height:100%}
 .ov4.tilt4,.ov4.tilt4 .bigk,.ov4.tilt4 .k4{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ov4.tilt4 .bigk .k4 img{pointer-events:none;-webkit-user-drag:none}
 
+/* ===== nowe unikaty (17.12) ===== */
+.k4 .noart4{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center;background:radial-gradient(circle at 50% 35%,rgba(255,214,120,.35),transparent 60%),linear-gradient(160deg,#2a1748,#0c0718 70%);border:2px solid #e8c36a;border-radius:inherit}
+.k4 .noart4{container-type:size}
+.k4 .noart4 i{font-style:normal;font-size:22cqw;color:#ffd77a;text-shadow:0 0 14px rgba(255,200,90,.8)}
+.k4 .noart4 b{color:#fff3d0;font-size:max(.8rem,11cqw);line-height:1.15}
+.k4 .noart4 small{color:#e6d8ff;font-size:max(.6rem,7cqw);line-height:1.25;opacity:.85}
+.alb4 .uni4 h3 small{white-space:normal}
+/* kopia osiągnięć */
+.bk4{z-index:140}
+.bk4w{width:min(92vw,520px);max-height:86dvh;overflow:auto;padding:22px;border-radius:22px;background:linear-gradient(170deg,#1d1036,#0b0616);border:1.5px solid #e8c36a;box-shadow:0 20px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:12px;text-align:center}
+.bk4w h2{margin:0;color:#ffe39a}.bk4w h3{margin:6px 0;color:#f3dfae;font-size:1rem;text-align:left}
+.bk4w section{display:flex;flex-direction:column;gap:8px}
+.bk4i{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(232,195,106,.45);background:rgba(255,255,255,.05);color:#fff;font:inherit;text-align:left;cursor:pointer}
+.bk4i b{color:#ffe39a;white-space:nowrap}.bk4i span{font-size:.85rem;color:#e6d8ff}
+.bk4pin{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid #e8c36a;background:#120a24;color:#fff;font:inherit;font-size:1.1rem;text-align:center}
+
 </style>
 </head>
 <body>
@@ -2367,7 +2383,7 @@ const _rytmW=ROUTES.rytm;ROUTES.rytm=function(){if(!rhyUser4){try{const t=Math.m
   const _goU=go;go=function(id){if(pending&&(id==='mapa'||!id)){const t=pending;pending=null;reload(t);return}return _goU.apply(this,arguments)}})();
 
 /* ===== numer wersji w Ustawieniach (17.12) – przy każdej publikacji podbić VER4 ===== */
-const VER4='17.12.2026 · nr 2';
+const VER4='17.12.2026 · nr 3 (test)';
 const _openSettingsV=openSettings;openSettings=function(){_openSettingsV();const p=document.querySelector('.sett-panel');if(!p)return;
   const r=el('div','sett-row ver4');const info=el('span','vinf','Na tym urządzeniu: '+VER4+' · sprawdzam…');const ub=B('Sprawdź aktualizację','sec');
   r.append(el('b',null,'Wersja gry'),info,ub);const last=p.querySelector('.row:last-child');if(last&&last.previousSibling)p.insertBefore(r,last.previousSibling);else p.append(r);
@@ -2387,6 +2403,119 @@ const _bigTouch=bigCard;bigCard=function(cd){const r=_bigTouch(cd);const fix=()=
     const up=e=>{if(e.pointerType==='mouse')return;down=false;k.style.transition='transform .6s cubic-bezier(.2,1.4,.4,1)';k.style.transform=''};
     o.addEventListener('pointerup',up);o.addEventListener('pointercancel',up);return true};
   if(!fix()){let n=0;const iv=setInterval(()=>{if(fix()||++n>100)clearInterval(iv)},100)}return r};
+
+/* ===== 36 nowych unikatów: schody zakresów + wyzwania (17.12) — tylko dopisywane, stare id bez zmian ===== */
+const STEP4=[30,40,50,60,80,100];
+const STEPN4={30:['Debiutancka','Debiutanckie'],40:['Srebrna','Srebrne'],50:['Neonowa','Neonowe'],60:['Złota','Złote'],80:['Gwiezdna','Gwiezdne'],100:['Diamentowa','Diamentowe']};
+const STEPG4=[['balony','Luna','Serca: zdobądź 15 punktów'],['sprint','Kiki','Sprint: 15 dobrych odpowiedzi'],['memory','Sora','Memory: ułóż planszę 4×4 lub większą'],['potwor','Trio','Wielki koncert: pokonaj Króla Bałaganików']];
+let uN4=5;
+STEP4.forEach(L=>STEPG4.forEach(g=>{const tr=g[1]==='Trio';CARDS4.push({id:'u'+(uN4++),rar:'u',city:0,step:L,game:g[0],name:STEPN4[L][tr?1:0]+' '+g[1],how:g[2]+' z tabliczką do '+L+' lub wyżej'})}));
+const EXTRA4=[
+ ['Pierwsza Iskra Luna','Pierwsze miasto na 3 gwiazdki',()=>ORDER.some(n=>(S.stars[n]||0)>=3)],
+ ['Pogromczyni Siódemek Kiki','Miasto z tabliczką ×7 na 3 gwiazdki',()=>ORDER.some(n=>tabsOf(n).includes(7)&&(S.stars[n]||0)>=3)],
+ ['Mistrzyni Dziewiątek Sora','Miasto z tabliczką ×9 na 3 gwiazdki',()=>ORDER.some(n=>tabsOf(n).includes(9)&&(S.stars[n]||0)>=3)],
+ ['Pogromczyni Bałaganików','Pokonaj Króla Bałaganików 3 razy',()=>S.trophies.length>=3],
+ ['Legenda Sceny','Pokonaj Króla Bałaganików 10 razy',()=>S.trophies.length>=10],
+ ['Kolekcjonerka','Zbierz 10 pucharów do gabloty',()=>S.cupx.length>=10],
+ ['Strażniczka Skarbca','Zbierz 50 pucharów do gabloty',()=>S.cupx.length>=50],
+ ['Królowa Gabloty','Zbierz wszystkie puchary do gabloty',()=>S.cupx.length>=CUPX.length],
+ ['Pół Albumu','Zbierz połowę wszystkich kart',()=>count4()>=Math.ceil(CARDS4.length/2)],
+ ['Wierna Fanka','Wykonaj misje dnia przez 14 dni',()=>S.misDays>=14],
+ ['Idolka Miesiąca','Wykonaj misje dnia przez 30 dni',()=>S.misDays>=30],
+ ['Wielki Finał','Zdobądź wszystkie inne unikaty',()=>CARDS4.filter(c=>c.rar==='u'&&c.id!==FIN4).every(c=>own4(c.id))]];
+const EXTRAID4=[];EXTRA4.forEach(e=>{const id='u'+(uN4++);EXTRAID4.push(id);CARDS4.push({id,rar:'u',city:0,name:e[0],how:e[1],chk:e[2]})});
+const FIN4=EXTRAID4[EXTRAID4.length-1];
+/* grafiki gotowe – reszta pokazuje złotą kartę z nazwą, dopóki nie dorobimy obrazka */
+const ART4=new Set(['u1','u2','u3','u4','u5','u6','u7','u8']);
+if(!S.rngW)S.rngW={};
+/* zapamiętaj najwyższy zakres, przy którym gra została zaliczona */
+const _gameRewardU=gameReward;gameReward=function(id,ok,then){if(ok&&STEPG4.some(g=>g[0]===id)){const r=+S.range||20;if(r>(S.rngW[id]||0)){S.rngW[id]=r;save()}}return _gameRewardU.apply(this,arguments)};
+const _checkU=checkUniques;checkUniques=function(){const a=_checkU()||[];const ids=[];
+  CARDS4.forEach(c=>{if(c.rar!=='u'||own4(c.id))return;
+    if(c.step&&(S.rngW[c.game]||0)>=c.step)ids.push(c.id);
+    else if(c.chk&&c.id!==FIN4){try{if(c.chk())ids.push(c.id)}catch(_){}}});
+  let b=earnCards(ids);const f=card4(FIN4);if(!own4(FIN4)&&f.chk())b=b.concat(earnCards([FIN4]));return a.concat(b)};
+/* karta bez obrazka: złota karta z nazwą */
+const _k4art=k4;k4=function(c,big){const b=_k4art(c,big);if(c.rar==='u'&&!ART4.has(c.id)){const im=b.querySelector('img');if(im){const s=el('span','noart4');s.innerHTML='<i>✦</i><b>'+c.name+'</b><small>'+c.how+'</small>';im.replaceWith(s)}}return b};
+/* album: unikaty w grupach + schody zakresów */
+const _albU=ROUTES.album;ROUTES.album=function(){const k0=k4;k4=function(c,big){const b=k0(c,big);b.dataset.cid=c.id;return b};
+  try{_albU.apply(this,arguments)}finally{k4=k0}
+  const a=document.querySelector('.alb4');if(!a)return;const s0=[...a.children].find(s=>/Unikaty/.test(s.querySelector('h3')?.textContent||''));
+  const sm=t=>' <small style="font-family:var(--f);color:#e6d8ff;font-size:.8rem">'+t+'</small>';
+  const mk=(t,list)=>{const s=el('section','uni4');s.append(H('h3',null,t));const g=el('div','row4');list.forEach(cd=>{const b=k4(cd);b.dataset.cid=cd.id;b.onclick=()=>bigCard(cd);g.append(b)});s.append(g);return s};
+  const base=CARDS4.filter(c=>c.rar==='u'&&!c.step);const all=CARDS4.filter(c=>c.rar==='u');
+  const parts=[mk('✦ Unikaty'+sm(all.filter(c=>own4(c.id)).length+' / '+all.length+' · wielkie wyzwania '+base.filter(c=>own4(c.id)).length+' / '+base.length),base)];
+  const h=el('section','uni4');h.append(H('h3',null,'✦ Schody zakresów'+sm('graj na wyższej tabliczce, żeby zdobyć kolejne unikaty')));parts.push(h);
+  STEP4.forEach(L=>{const l=CARDS4.filter(c=>c.step===L);parts.push(mk('Stopień do '+L+sm(l.filter(c=>own4(c.id)).length+' / '+l.length+(+S.range>=L?'':' · ustaw tabliczkę do '+L)),l))});
+  if(s0){parts.forEach(p=>a.insertBefore(p,s0));s0.remove()}else parts.forEach(p=>a.prepend(p))};
+/* nowe unikaty przyznawane też po wejściu na trasę (np. za puchary z gabloty albo zapisane wcześniej postępy) */
+const _mapU=ROUTES.mapa;ROUTES.mapa=function(){_mapU.apply(this,arguments);setTimeout(()=>{if(!document.querySelector('#app .menu4')||document.querySelector('.ov4,.rev4,.intro4,.film4,.tip4'))return;
+  const u=checkUniques();if(u.length)cardReveal(u,()=>go('mapa'),'Nowy unikat!')},700)};
+
+/* ===== kopia osiągnięć (17.12): 7 dni na tablecie + Dysk Google taty; przywracanie z kodem rodzica ===== */
+(function(){
+  const URL_BK='';               /* adres skryptu Google taty (Apps Script) – wpisać po wdrożeniu */
+  const WHO=/test/i.test(location.pathname)?'test':'hania';
+  const LK='lowczynie-kopie-v1';
+  const rd=()=>{try{return JSON.parse(localStorage.getItem(LK))||{}}catch(_){return {}}};
+  const wr=o=>{try{localStorage.setItem(LK,JSON.stringify(o))}catch(_){}};
+  const raw=()=>{try{return localStorage.getItem(SKEY)||''}catch(_){return ''}};
+  const day=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  const hsh=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h)};
+  const sumOf=o=>{try{const st=Object.values(o.stars||{}).reduce((a,b)=>a+(+b||0),0);const pl=(n,a,b,c)=>n+' '+(n===1?a:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?b:c);return pl(Object.keys(o.cards4||{}).length,'karta','karty','kart')+' · '+pl((o.cupx||[]).length,'puchar','puchary','pucharów')+' · '+st+'★'}catch(_){return '?'}};
+  const fresh=o=>!o||(!Object.keys(o.stars||{}).length&&!Object.keys(o.cards4||{}).length&&!(o.cupx||[]).length);
+  /* kopia na tablecie: jedna na dzień, 7 ostatnich */
+  function local(){const s=raw();if(!s)return;let o;try{o=JSON.parse(s)}catch(_){return}if(fresh(o))return;
+    const k=rd();k.days=k.days||{};k.days[day()]=s;Object.keys(k.days).sort().slice(0,-7).forEach(d=>delete k.days[d]);wr(k)}
+  /* kopia w chmurze: przy chowaniu gry, gdy coś się zmieniło (najwyżej co 10 min) */
+  function cloud(force){if(!URL_BK)return;const s=raw();if(!s)return;let o;try{o=JSON.parse(s)}catch(_){return}if(fresh(o))return;
+    const k=rd();const h=hsh(s);if(!force&&k.ch===h)return;if(!force&&k.ct&&Date.now()-k.ct<600000&&k.cd===day())return;
+    const body=JSON.stringify({id:WHO,day:day(),sum:sumOf(o),save:s});let ok=false;
+    try{ok=navigator.sendBeacon&&navigator.sendBeacon(URL_BK,new Blob([body],{type:'text/plain'}))}catch(_){}
+    if(!ok){try{fetch(URL_BK,{method:'POST',mode:'no-cors',body,keepalive:true,headers:{'Content-Type':'text/plain'}})}catch(_){}}
+    k.ch=h;k.ct=Date.now();k.cd=day();wr(k)}
+  local();
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){local();cloud(false)}});
+  addEventListener('pagehide',()=>{local();cloud(false)});
+  const restore=(s,label)=>{let o;try{o=JSON.parse(s)}catch(_){toastMsg('Ta kopia jest uszkodzona.');return}if(!o||typeof o!=='object'||!o.stars){toastMsg('Ta kopia jest uszkodzona.');return}
+    const k=rd();k.days=k.days||{};const cur=raw();if(cur){k.before=cur;k.beforeT=new Date().toLocaleString('pl-PL')}wr(k);
+    try{localStorage.setItem(SKEY,s)}catch(_){toastMsg('Nie udało się zapisać.');return}save=function(){};
+    location.replace(location.origin+location.pathname+'?r='+Date.now()+'#mapa')};
+  const ask=(t,sum,s)=>{const o=el('div','ov4 bk4');const w=el('div','bk4w');w.append(el('h2',null,'Przywrócić kopię?'),H('p',null,'<b>'+t+'</b><br>'+sum),el('p','small','Obecny stan zapiszę jako kopię awaryjną – można go potem odzyskać.'));
+    const r=el('div','row');const y=B('Przywróć','big'),n=B('Anuluj','sec');y.onclick=()=>restore(s,t);n.onclick=()=>o.remove();r.append(y,n);w.append(r);o.append(w);document.body.append(o)};
+  const fmtD=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d);return m?(+m[3])+'.'+m[2]+'.'+m[1]:d};
+  function panel(){const o=el('div','ov4 bk4');const w=el('div','bk4w');o.append(w);document.body.append(o);o.addEventListener('click',e=>{if(e.target===o)o.remove()});
+    w.append(el('h2',null,'Przywróć z kopii'));
+    const k=rd();const days=Object.keys(k.days||{}).sort().reverse();
+    const sl=el('section');sl.append(el('h3',null,'Na tym tablecie'));
+    if(!days.length&&!k.before)sl.append(el('p','small','Brak kopii na tym urządzeniu.'));
+    days.forEach(d=>{let o2={};try{o2=JSON.parse(k.days[d])}catch(_){}const b=el('button','bk4i');b.type='button';b.innerHTML='<b>'+fmtD(d)+'</b><span>'+sumOf(o2)+'</span>';b.onclick=()=>ask(fmtD(d),sumOf(o2),k.days[d]);sl.append(b)});
+    if(k.before){let o2={};try{o2=JSON.parse(k.before)}catch(_){}const b=el('button','bk4i');b.type='button';b.innerHTML='<b>Stan sprzed przywracania</b><span>'+(k.beforeT||'')+' · '+sumOf(o2)+'</span>';b.onclick=()=>ask('Stan sprzed przywracania',sumOf(o2),k.before);sl.append(b)}
+    w.append(sl);
+    const sc=el('section');sc.append(el('h3',null,'Z Dysku Google taty'));
+    if(!URL_BK)sc.append(el('p','small','Kopia w chmurze nie jest jeszcze włączona.'));
+    else{const f=el('div','row');const pin=document.createElement('input');pin.type='password';pin.inputMode='numeric';pin.autocomplete='off';pin.placeholder='Kod rodzica';pin.className='bk4pin';
+      const g=B('Pokaż kopie','sec');const out=el('div');f.append(pin,g);sc.append(f,out);
+      g.onclick=async()=>{out.innerHTML='<p class="small">Szukam kopii…</p>';try{const r=await (await fetch(URL_BK+'?act=list&id='+WHO+'&pin='+encodeURIComponent(pin.value),{cache:'no-store'})).json();
+        if(r.err){out.innerHTML='<p class="small">Zły kod rodzica.</p>';return}out.innerHTML='';if(!r.list||!r.list.length){out.innerHTML='<p class="small">Brak kopii w chmurze.</p>';return}
+        r.list.forEach(x=>{const b=el('button','bk4i');b.type='button';b.innerHTML='<b>'+fmtD(x.day)+'</b><span>'+x.sum+'</span>';
+          b.onclick=async()=>{b.disabled=true;try{const q=await (await fetch(URL_BK+'?act=get&id='+WHO+'&day='+x.day+'&pin='+encodeURIComponent(pin.value),{cache:'no-store'})).json();b.disabled=false;if(q.save)ask(fmtD(x.day),x.sum,q.save);else toastMsg('Nie udało się pobrać kopii.')}catch(_){b.disabled=false;toastMsg('Brak internetu.')}};out.append(b)})}
+        catch(_){out.innerHTML='<p class="small">Brak internetu albo skrypt nie odpowiada.</p>'}}}
+    w.append(sc);const z=B('Zamknij','sec');z.onclick=()=>o.remove();w.append(z)}
+  const _os=openSettings;openSettings=function(){_os.apply(this,arguments);const p=document.querySelector('.sett-panel');if(!p)return;
+    const k=rd();const n=Object.keys(k.days||{}).length;
+    const r=el('div','sett-row ver4 bk4row');const info=el('span','vinf');info.innerHTML='Na tablecie: <strong>'+n+' '+(n===1?'kopia':n>=2&&n<=4?'kopie':'kopii')+'</strong> (7 ostatnich dni)<br>W chmurze: <strong>'+(!URL_BK?'jeszcze nie włączona':k.ct?new Date(k.ct).toLocaleString('pl-PL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'czeka na pierwszą kopię')+'</strong>';
+    const b=B('Przywróć z kopii','sec');b.onclick=panel;r.append(el('b',null,'Kopia osiągnięć'),info,b);
+    const v=p.querySelector('.ver4');if(v&&v.nextSibling)p.insertBefore(r,v.nextSibling);else p.append(r)};
+  /* pusta gra (nowy tablet / wyczyszczone Safari): zaproponuj przywrócenie */
+  let offered=false;const _mp=ROUTES.mapa;ROUTES.mapa=function(){_mp.apply(this,arguments);if(offered)return;offered=true;
+    if(!fresh(S))return;const k=rd();const days=Object.keys(k.days||{}).sort();
+    const show=(t,sum)=>{const o=el('div','ov4 bk4');const w=el('div','bk4w');w.append(el('h2',null,'Znalazłam kopię osiągnięć!'),H('p',null,'<b>'+t+'</b><br>'+sum),el('p','small','Gra wygląda na nową. Przywrócić zapisane osiągnięcia?'));
+      const r=el('div','row');const y=B('Przywróć','big'),n=B('Zacznij od nowa','sec');y.onclick=()=>{o.remove();panel()};n.onclick=()=>o.remove();r.append(y,n);w.append(r);o.append(w);document.body.append(o)};
+    if(days.length){const d=days[days.length-1];let o2={};try{o2=JSON.parse(k.days[d])}catch(_){}show(fmtD(d),sumOf(o2));return}
+    if(URL_BK)fetch(URL_BK+'?act=last&id='+WHO,{cache:'no-store'}).then(r=>r.json()).then(x=>{if(x&&x.day&&fresh(S))show(fmtD(x.day),x.sum)}).catch(()=>{})};
+  window.__bk4={local,cloud,panel,rd,sumOf};
+})();
 
 boot();showIntro();
 </script>
