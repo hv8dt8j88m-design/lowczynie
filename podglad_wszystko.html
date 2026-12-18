@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Łowczynie Tabliczki – wszystkie karty i puchary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e7c67a;--gold2:#b8913f;--ink:#0a0710;--card:#140f1c;--mut:#a99bb8}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;color:#f3ecdf;font-family:Manrope,system-ui,sans-serif;background:radial-gradient(1200px 600px at 50% -200px,#3a2350 0%,transparent 70%),var(--ink);min-height:100vh}
+header{padding:28px 20px 8px;text-align:center}
+h1{font-family:Cinzel,serif;font-weight:800;letter-spacing:.06em;margin:0;font-size:clamp(26px,5vw,44px);background:linear-gradient(180deg,#fff3cf,var(--gold) 45%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:8px 0 0;font-size:15px}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:linear-gradient(180deg,rgba(10,7,16,.96),rgba(10,7,16,.85));backdrop-filter:blur(8px);border-bottom:1px solid rgba(231,198,122,.18);scrollbar-width:none}
+nav a{flex:none;color:var(--gold);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border:1px solid rgba(231,198,122,.35);border-radius:999px;white-space:nowrap}
+nav a:hover{background:rgba(231,198,122,.1)}
+main{max-width:1200px;margin:0 auto;padding:8px 16px 60px}
+section{padding-top:22px}
+h2{font-family:Cinzel,serif;color:var(--gold);font-size:22px;margin:18px 0 4px;letter-spacing:.04em}
+h2 small{font-family:Manrope,sans-serif;color:var(--mut);font-size:14px;font-weight:600;letter-spacing:0;margin-left:8px}
+h3{color:#f3ecdf;font-size:15px;margin:18px 0 8px;font-weight:700;opacity:.9}
+.desc{color:var(--mut);font-size:14px;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.grid.cups{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.it{background:var(--card);border:1px solid rgba(231,198,122,.16);border-radius:12px;padding:8px;cursor:zoom-in;transition:transform .15s,border-color .15s;text-align:left;color:inherit;font:inherit}
+.it:hover{transform:translateY(-2px);border-color:rgba(231,198,122,.5)}
+.it img{display:block;width:100%;aspect-ratio:640/953;object-fit:cover;border-radius:8px;background:#000}
+.cups .it img{aspect-ratio:1;object-fit:contain;background:radial-gradient(circle,#2a1d38,#0d0914)}
+.it b{display:block;font-size:13px;margin:8px 2px 2px;line-height:1.25}
+.it span{display:block;font-size:12px;color:var(--mut);margin:0 2px 2px;line-height:1.3}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;padding:2px 7px;border-radius:999px;margin:6px 2px 0}
+.t-z{background:#2b2236;color:#cfc3dd}.t-r{background:#1f3550;color:#9fd0ff}.t-u{background:linear-gradient(90deg,#b8913f,#e7c67a);color:#1a1206}.t-p{background:#3b1f45;color:#f0b8ff}
+.zoom{position:fixed;inset:0;z-index:20;background:rgba(5,3,9,.92);display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px;cursor:zoom-out}
+.zoom.on{display:flex}
+.zoom img{max-width:min(92vw,560px);max-height:78vh;border-radius:14px;box-shadow:0 0 60px rgba(231,198,122,.25)}
+.zoom p{margin:14px 0 0;text-align:center;max-width:560px}
+.zoom p b{font-family:Cinzel,serif;color:var(--gold);font-size:20px;display:block}
+.zoom p span{color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>Wszystkie karty i puchary</h1>
+<p class="sub" id="sum"></p>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<div class="zoom" id="zoom"><img alt=""><p><b></b><span></span></p></div>
+<script>
+const ORDER=[1,2,10,5,3,4,6,7,8,9];
+const CITIES={1:'Seul',2:'Busan',10:'Tokio',5:'Paryż',3:'Londyn',4:'Nowy Jork',6:'Rzym',7:'Sydney',8:'Rio',9:'Warszawa'};
+const CITY_GEN={1:'Seulu',2:'Busan',3:'Londynu',4:'Nowego Jorku',5:'Paryża',6:'Rzymu',7:'Sydney',8:'Rio',9:'Warszawy',10:'Tokio'};
+const C4N={1:['Luna pisze piosenkę','Sora z lampionem','Kiki na dachu pałacu'],2:['Kiki na plaży','Luna na moście','Sora i świetlisty delfin'],3:['Sora w deszczu','Kiki w piętrowym autobusie','Królowa Luna'],4:['Luna na dachu wieżowca','Sora na wrotkach','Pochodnia Kiki'],5:['Sora w garderobie','Luna w kawiarni','Kiki w płatkach róż'],6:['Kiki przy fontannie','Luna wśród kolumn','Bogini Sora'],7:['Luna i fajerwerki','Sora i koala','Kiki na złotej fali'],8:['Sora w karnawale','Luna w kolejce linowej','Królowa Karnawału Kiki'],9:['Kiki na Starym Mieście','Sora i lampiony na rzece','Strażniczka Warszawy Luna'],10:['Kiki tańczy','Luna pod wiśniami','Sora i papierowe żurawie']};
+const UNI=[{id:'u1',name:'Trio Legenda',how:'Wszystkie miasta na 3 gwiazdki'},{id:'u2',name:'Mistrzyni Koncertu Kiki',how:'Pokonaj Króla Bałaganików na Wielkim koncercie'},{id:'u3',name:'Gwiazda Tygodnia Luna',how:'Wykonaj misje dnia przez 7 dni'},{id:'u4',name:'Królowa Memory Sora',how:'Zagraj w Memory 5 razy'}];
+const PLEV=[40,50,60,80,100];
+const LVN={40:'Srebrna trasa',50:'Neonowa trasa',60:'Złota gala',80:'Gwiezdna trasa',100:'Diamentowy finał'};
+const STEP4=[30,40,50,60,80,100];
+const STEPN4={30:['Debiutancka','Debiutanckie'],40:['Srebrna','Srebrne'],50:['Neonowa','Neonowe'],60:['Złota','Złote'],80:['Gwiezdna','Gwiezdne'],100:['Diamentowa','Diamentowe']};
+const STEPG4=[['balony','Luna','Serca: zdobądź 15 punktów'],['sprint','Kiki','Sprint: 15 dobrych odpowiedzi'],['memory','Sora','Memory: ułóż planszę 4×4 lub większą'],['potwor','Trio','Wielki koncert: pokonaj Króla Bałaganików']];
+const CUPX_N=["Złoty mikrofon", "Nutka wiolinowa", "Kryształowa gitara", "Lira gwiazd", "Fortepianowy kielich", "Słuchawki gwiazdy", "Puchar perkusji", "Skrzypcowy kielich", "Winylowa płyta", "Półksiężyc", "Słońce", "Kometa", "Gwiazda polarna", "Saturn", "Zorza", "Tęcza", "Obłoczek", "Konstelacja", "Róża", "Lotos", "Sakura", "Tulipan", "Słonecznik", "Lilia", "Orchidea", "Piwonia", "Fiołek", "Feniks", "Smok", "Jednorożec", "Pegaz", "Łabędź", "Motyl", "Lis", "Paw", "Sowa", "Diament", "Rubin", "Szafir", "Szmaragd", "Ametyst", "Perła", "Opal", "Topaz", "Kryształ lodu", "Serce", "Podwójne serce", "Korona królowej", "Diadem", "Tiara", "Berło", "Wachlarz", "Kokarda", "Lusterko", "Reflektor", "Bilet VIP", "Gwiazda sceny", "Lightstick", "Brokatowa kula", "Kurtyna", "Konfetti", "Fajerwerk", "Balonik", "Płomień", "Fala", "Lodowy kielich", "Błyskawica", "Wicher", "Leśny kielich", "Wulkan", "Śnieżynka", "Kropla", "Tort", "Babeczka", "Lizak", "Lody", "Makaronik", "Cukierek", "Pączek", "Czekoladka", "Truskawka", "Zamek", "Złoty klucz", "Klepsydra", "Kompas", "Księga zaklęć", "Różdżka", "Kryształowa kula", "Lampion", "Kryształowy pantofelek", "Muszla", "Ogon syreny", "Kotwica", "Żaglowiec", "Latarnia morska", "Rozgwiazda", "Balon", "Papierowy samolot", "Globus"];
+const EXTRA4=[['Pierwsza Iskra Luna','Pierwsze miasto na 3 gwiazdki'], ['Pogromczyni Siódemek Kiki','Miasto z tabliczką ×7 na 3 gwiazdki'], ['Mistrzyni Dziewiątek Sora','Miasto z tabliczką ×9 na 3 gwiazdki'], ['Pogromczyni Bałaganików','Pokonaj Króla Bałaganików 3 razy'], ['Legenda Sceny','Pokonaj Króla Bałaganików 10 razy'], ['Kolekcjonerka','Zbierz 10 pucharów do gabloty'], ['Strażniczka Skarbca','Zbierz 50 pucharów do gabloty'], ['Królowa Gabloty','Zbierz wszystkie puchary do gabloty'], ['Pół Albumu','Zbierz połowę wszystkich kart'], ['Wierna Fanka','Wykonaj misje dnia przez 14 dni'], ['Idolka Miesiąca','Wykonaj misje dnia przez 30 dni'], ['Wielki Finał','Zdobądź wszystkie inne unikaty']];
+const RARN={z:'ZWYKŁA',r:'RZADKA',u:'UNIKAT',p:'KARTA TRASY'};
+const cityCards=[],tour=[],uni=[];
+ORDER.forEach(n=>['a','b','r'].forEach((s,i)=>cityCards.push({id:'c'+n+s,city:n,rar:i<2?'z':'r',name:C4N[n][i],how:(i+1)+' '+(i?'gwiazdki':'gwiazdka')+' w mieście '+CITIES[n]})));
+ORDER.forEach(n=>PLEV.forEach(L=>tour.push({id:'p'+L+'_'+n,city:n,rar:'p',name:LVN[L]+' · '+CITIES[n],how:'Wygraj koncert w mieście '+CITIES[n]+' z tabliczką do '+L+' lub wyżej'})));
+UNI.forEach(u=>uni.push({id:u.id,rar:'u',name:u.name,how:u.how,grp:'old'}));
+let k=5;STEP4.forEach(L=>STEPG4.forEach(g=>{const tr=g[1]==='Trio';uni.push({id:'u'+(k++),rar:'u',step:L,name:STEPN4[L][tr?1:0]+' '+g[1],how:g[2]+' z tabliczką do '+L+' lub wyżej',grp:'step'})}));
+EXTRA4.forEach(e=>uni.push({id:'u'+(k++),rar:'u',name:e[0],how:e[1],grp:'big'}));
+const cupx=CUPX_N.map((n,i)=>({id:'p'+String(i+1).padStart(2,'0'),n}));
+const total=cityCards.length+tour.length+uni.length;
+document.getElementById('sum').textContent=total+' kart · '+ORDER.length+' pucharów miast · '+cupx.length+' pucharów do gabloty. Stuknij, żeby powiększyć.';
+const main=document.getElementById('main'),nav=document.getElementById('nav');
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+function sec(id,title,count){nav.append(Object.assign(el('a',null,title),{href:'#'+id}));const s=el('section');s.id=id;s.append(el('h2',null,title+' <small>'+count+'</small>'));main.append(s);return s}
+function grid(s,cls){const g=el('div','grid'+(cls?' '+cls:''));s.append(g);return g}
+function card(g,c){const b=el('button','it');b.type='button';b.innerHTML='<img src="v4/card/'+c.id+'.webp" alt="" loading="lazy"><span class="tag t-'+c.rar+'">'+RARN[c.rar]+'</span><b>'+c.name+'</b><span>'+c.how+'</span>';b.onclick=()=>zoom('v4/card/'+c.id+'.webp',c.name,c.how);g.append(b)}
+function cup(g,src,name,how){const b=el('button','it');b.type='button';b.innerHTML='<img src="'+src+'" alt="" loading="lazy"><b>'+name+'</b>'+(how?'<span>'+how+'</span>':'');b.onclick=()=>zoom(src,name,how);g.append(b)}
+let s=sec('miasta','Karty miast',cityCards.length);s.append(el('p','desc','Za 1, 2 i 3 gwiazdki w każdym mieście.'));
+ORDER.forEach(n=>{s.append(el('h3',null,CITIES[n]));const g=grid(s);cityCards.filter(c=>c.city===n).forEach(c=>card(g,c))});
+s=sec('trasy','Karty trasy',tour.length);s.append(el('p','desc','Za wygrany koncert w mieście z wyższą tabliczką (do 40, 50, 60, 80, 100).'));
+ORDER.forEach(n=>{s.append(el('h3',null,CITIES[n]));const g=grid(s);tour.filter(c=>c.city===n).forEach(c=>card(g,c))});
+s=sec('unikaty','Unikaty',uni.length);
+s.append(el('h3',null,'Pierwsze unikaty'));let g=grid(s);uni.filter(c=>c.grp==='old').forEach(c=>card(g,c));
+STEP4.forEach(L=>{s.append(el('h3',null,'Schody zakresów · tabliczka do '+L));const g=grid(s);uni.filter(c=>c.step===L).forEach(c=>card(g,c))});
+s.append(el('h3',null,'Wielkie wyzwania'));g=grid(s);uni.filter(c=>c.grp==='big').forEach(c=>card(g,c));
+s=sec('puchary','Puchary miast',ORDER.length);s.append(el('p','desc','Za ukończenie miasta.'));g=grid(s,'cups');ORDER.forEach(n=>cup(g,'v4/cup/'+n+'.webp','Puchar '+CITY_GEN[n],'Tabliczka ×'+n));
+s=sec('gablota','Puchary do gabloty',cupx.length);s.append(el('p','desc','Losowy nowy puchar za każdą wygraną w mieście.'));g=grid(s,'cups');cupx.forEach(c=>cup(g,'v4/cupx/'+c.id+'.webp',c.n,''));
+const z=document.getElementById('zoom');
+function zoom(src,n,h){z.querySelector('img').src=src;z.querySelector('b').textContent=n;z.querySelector('span').textContent=h||'';z.classList.add('on')}
+z.onclick=()=>z.classList.remove('on');addEventListener('keydown',e=>{if(e.key==='Escape')z.classList.remove('on')});
+</script>
+</body>
+</html>
