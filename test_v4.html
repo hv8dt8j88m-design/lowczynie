@@ -2383,7 +2383,7 @@ const _rytmW=ROUTES.rytm;ROUTES.rytm=function(){if(!rhyUser4){try{const t=Math.m
   const _goU=go;go=function(id){if(pending&&(id==='mapa'||!id)){const t=pending;pending=null;reload(t);return}return _goU.apply(this,arguments)}})();
 
 /* ===== numer wersji w Ustawieniach (17.12) – przy każdej publikacji podbić VER4 ===== */
-const VER4='17.12.2026 · nr 3';
+const VER4='18.12.2026 · nr 4';
 const _openSettingsV=openSettings;openSettings=function(){_openSettingsV();const p=document.querySelector('.sett-panel');if(!p)return;
   const r=el('div','sett-row ver4');const info=el('span','vinf','Na tym urządzeniu: '+VER4+' · sprawdzam…');const ub=B('Sprawdź aktualizację','sec');
   r.append(el('b',null,'Wersja gry'),info,ub);const last=p.querySelector('.row:last-child');if(last&&last.previousSibling)p.insertBefore(r,last.previousSibling);else p.append(r);
@@ -2454,7 +2454,7 @@ const _mapU=ROUTES.mapa;ROUTES.mapa=function(){_mapU.apply(this,arguments);setTi
 
 /* ===== kopia osiągnięć (17.12): 7 dni na tablecie + Dysk Google taty; przywracanie z kodem rodzica ===== */
 (function(){
-  const URL_BK='';               /* adres skryptu Google taty (Apps Script) – wpisać po wdrożeniu */
+  const URL_BK='https://script.google.com/macros/s/AKfycbzvKF-wmvC1WTLPgvs-6ttOvmEgih1xxQv_1PXsQufAqWLNTtrgvW9NaT8mhqsAq-08/exec';               /* adres skryptu Google taty (Apps Script) – wpisać po wdrożeniu */
   const WHO=/test/i.test(location.pathname)?'test':'hania';
   const LK='lowczynie-kopie-v1';
   const rd=()=>{try{return JSON.parse(localStorage.getItem(LK))||{}}catch(_){return {}}};
